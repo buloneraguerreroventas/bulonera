@@ -677,6 +677,41 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .dd-f input{font-size:18px;text-align:center;padding:6px}.dd-f select{padding:6px}.dd-f .num{text-align:right}
 @media (max-width:700px){.stk-bar{grid-template-columns:100px 1fr 90px}.dd-f{grid-template-columns:1fr 70px auto;}.dd-f .num{grid-column:1/3}}
 
+/* ---------- Vender limpio ---------- */
+/* casas: el botón entero con el color de la casa */
+.vd-casa{background:var(--cc);border-color:var(--cc);padding:16px 18px}
+.vd-casa::before{display:none}
+.vd-casa b{color:#fff}
+.vd-casa:hover{filter:brightness(1.08);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.vd-casa[aria-pressed="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--cc)}
+.vd-casa[aria-pressed="true"]::after{content:"✓";position:absolute;right:12px;top:8px;color:#fff;font-weight:700;font-size:18px}
+.vd-casas.con-elegida .vd-casa[aria-pressed="false"]{opacity:.42}
+.vd-casas.con-elegida .vd-casa[aria-pressed="false"]:hover{opacity:1}
+/* la lista se apaga cuando no se usa */
+.vd-izq{transition:opacity .25s,filter .25s}
+.vd-izq.quieto{opacity:.5;filter:saturate(.5)}
+.vd-izq.quieto:hover,.vd-izq.quieto:focus-within{opacity:1;filter:none}
+.vd-desplegar{width:100%;background:transparent;border:2px dashed var(--linea);border-radius:12px;padding:16px;font-size:17px;color:var(--gris);font-weight:600}
+.vd-desplegar:hover{border-color:var(--verde-2);color:var(--verde)}
+/* balance del día plegado */
+.vd-hoy-pl{display:block;margin:18px 0 0 auto;background:none;border:0;color:var(--gris);font-size:15px;padding:6px 4px}
+.vd-hoy-pl:hover{color:var(--verde)}
+.vd-izq .vd-hoy{margin:16px 0 0}
+/* formas de pago */
+.vd-medios .vd-btn{min-height:72px;font-size:21px}
+.vd-otros .vd-btn{min-height:52px;font-size:17px}
+.vd-masp{min-height:40px;font-size:15.5px;color:var(--gris)}
+/* menú izquierdo escondido en Vender */
+#lat-tab{display:none}
+@media (min-width:981px){
+  body.foco-vender .adm{grid-template-columns:minmax(0,1fr)}
+  body.foco-vender .lat{position:fixed;left:0;top:0;width:232px;z-index:60;transform:translateX(-100%);transition:transform .2s;box-shadow:none}
+  body.foco-vender.lat-ver .lat{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+  body.foco-vender #lat-tab{display:flex;position:fixed;left:0;top:14px;z-index:55;align-items:center;gap:6px;background:var(--verde-osc);color:#fff;border:0;border-radius:0 10px 10px 0;padding:10px 12px 10px 10px;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  body.foco-vender .cont{padding-left:96px}
+  body.foco-vender .demo{margin-left:-96px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1218,6 +1253,10 @@ function pintarLat() {
 }
 function pintarPanel() {
   if (!esDueno() && !VISTAS_VENDEDOR.includes(A.vista)) A.vista = "vender";
+  document.body.classList.toggle("foco-vender", A.vista === "vender"); document.body.classList.remove("lat-ver");
+  if (!$("#lat-tab")) { const t = document.createElement("button"); t.id = "lat-tab"; t.setAttribute("aria-label", "Abrir el menú"); t.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span>`;
+    t.onclick = () => document.body.classList.toggle("lat-ver"); t.onmouseenter = () => document.body.classList.add("lat-ver"); document.body.appendChild(t);
+    document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover")) document.body.classList.remove("lat-ver"); }); }
   pintarLat(); avisoRed();
   const V = { stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
   $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
@@ -2226,14 +2265,13 @@ function pVender() {
   const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()), th = vh.reduce((s, p) => s + num(p.total), 0);
   const bot = (k, nombre, color) => `<button class="vd-casa" data-x="vd-casa" data-v="${k}" aria-pressed="${VD.casa === k}" style="--cc:${color}"><span class="vd-casa-color" aria-hidden="true"></span><b>${esc(nombre)}</b></button>`;
   return `<div class="vd">
-  <section class="vd-izq">
+  <section class="vd-izq ${VD.lineas.length && !VD.q && VD.pago !== "listo" ? "quieto" : ""}">
     ${htmlAperturaCaja()}
-    <button class="vd-hoy" ${esDueno() ? 'data-x="ir-caja-hoy"' : "disabled"}><span>Hoy</span><b>${plata(th)}</b><span>${vh.length} venta${vh.length === 1 ? "" : "s"}</span>${esDueno() ? "<em>Ver el balance del día ›</em>" : ""}</button>
-    ${!VD.casa ? htmlFavoritos() : ""}
-    <div class="vd-casas">${D.proveedores.map(c => bot(c.id, c.nombre, colorCasa(c))).join("")}${bot("prod", "Del local", "#5B6168")}${bot("todas", "Buscar en todas", "#16191C")}</div>
+    <div class="vd-casas ${VD.casa ? "con-elegida" : ""}">${D.proveedores.map(c => bot(c.id, c.nombre, colorCasa(c))).join("")}${bot("prod", "Del local", "#5B6168")}${bot("todas", "Buscar en todas", "#16191C")}</div>
     ${htmlListaVieja()}
     ${VD.casa ? `<div class="vd-busca" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(VD.casa))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q">${VD.q ? `<button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda">Borrar</button>` : ""}</div>
     <div id="vd-res">${htmlResultados()}</div>` : `<div class="vd-elegi"><b>Elegí una casa para buscar</b><span>o «Buscar en todas» si no sabés de cuál es</span></div>`}
+    ${VD.verHoy ? `<button class="vd-hoy" ${esDueno() ? 'data-x="ir-caja-hoy"' : "disabled"}><span>Hoy</span><b>${plata(th)}</b><span>${vh.length} venta${vh.length === 1 ? "" : "s"}</span>${esDueno() ? "<em>Ver el balance del día ›</em>" : ""}</button><button class="vd-hoy-pl" data-x="vd-hoy">Ocultar ventas de hoy ▴</button>` : `<button class="vd-hoy-pl" data-x="vd-hoy">Ventas de hoy ▾</button>`}
   </section>
   <section class="vd-der" id="vd-cuenta">${htmlCuenta()}</section></div>`;
 }
@@ -2241,6 +2279,7 @@ const chipCasa = c => c ? `<span class="vd-chip" style="--cc:${colorCasa(c)}">${
 function htmlResultados() {
   const casa = provDe(VD.casa);
   if (casa && !D.lista_precios.some(l => l.proveedor_id === casa.id)) return `<div class="vd-vacio"><p>Todavía no está la lista de <b>${esc(casa.nombre)}</b>.</p>${esDueno() ? `<button class="vd-btn vd-verde" data-x="importar" data-id="${casa.id}">Subir la lista (Excel o PDF)</button>` : "<p>Avisale al dueño que la suba.</p>"}</div>`;
+  if (VD.plegado && !VD.q) return `<button class="vd-desplegar" data-x="vd-desplegar">Ver toda la lista${casa ? " de " + esc(casa.nombre) : ""} ▾</button>`;
   const r = resultadosVender(), vis = r.slice(0, VD.ver || 60);
   if (!r.length) return `<div class="vd-vacio"><p>No hay nada con «${esc(VD.q)}».</p><p class="sub" style="font-size:17px">Probá con menos palabras${VD.casa !== "todas" ? " o tocá «Buscar en todas»" : ""}.</p></div>`;
   const ayuda = !VD.q ? `<div class="vd-cnt">Escribí una palabra (ej.: <b>acople</b>) y sumá detalles para achicar: <b>acople 1/2</b>, <b>acople 1/2 bronce</b>.</div>` : r.length > 15 ? `<div class="vd-cnt">Muchos resultados: agregá otra palabra (medida, material, marca).</div>` : "";
@@ -2265,9 +2304,12 @@ function htmlCuenta() {
       <div class="vd-medios">
         <button class="vd-btn vd-verde" data-x="vd-pago" data-v="Efectivo">${IC.transf.replace('width="26" height="26"', 'width="28" height="28"')}Efectivo</button>
         <button class="vd-btn vd-azul" data-x="vd-pago" data-v="Transferencia"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transferencia</button>
+</div>
+      ${VD.masPagos ? `<div class="vd-medios vd-otros">
         <button class="vd-btn vd-claro" data-x="vd-pago" data-v="Débito">Débito</button><button class="vd-btn vd-claro" data-x="vd-pago" data-v="Crédito">Crédito</button>
         <button class="vd-btn vd-claro" data-x="vd-pago" data-v="Mercado Pago">Mercado Pago</button><button class="vd-btn vd-claro" data-x="vd-pago" data-v="Fiado">Fiado</button></div>
-      <button class="vd-btn vd-claro" data-x="vd-pago" data-v="Mixto" style="width:100%">Pago mixto (paga con dos formas)</button></div>`;
+      <button class="vd-btn vd-claro" data-x="vd-pago" data-v="Mixto" style="width:100%">Pago mixto (paga con dos formas)</button>` : ""}
+      <button class="vd-btn vd-texto vd-masp" data-x="vd-masp">${VD.masPagos ? "Menos opciones ▴" : "Otras formas: débito, crédito, fiado, mixto ▾"}</button></div>`;
   if (VD.pago === "Efectivo") { const rec = num(VD.recibido), vuelto = rec - t;
     pago = `<div class="vd-panel"><div class="vd-pregunta">¿Con cuánto paga?</div>
       <input type="number" inputmode="numeric" id="vd-rec" class="vd-input-grande" value="${esc(VD.recibido)}" placeholder="0" data-c="vd-rec" aria-label="Con cuánto paga">
@@ -2312,7 +2354,7 @@ function preguntarCuantos(r, cantIni, alAceptar, uniIni) {
     ${ops.length > 1 ? `<div class="vd-unis" role="group" aria-label="Unidad">${ops.map(([k]) => `<button data-u="${k}" aria-pressed="${k === uk}">${UNI[k].n}</button>`).join("")}</div>` : ""}
     <div class="vd-q-n" id="q-n"></div><div class="vd-q-sub" id="q-sub"></div>
     <div class="vd-teclado">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-t="${n}">${n}</button>`).join("")}<button data-t="borrar" aria-label="Borrar" class="vd-t-gris">⌫</button><button data-t="0">0</button><button data-t="extra" class="vd-t-gris" id="q-extra"></button></div></div>`,
-    `${r.k && esDueno() ? `<button class="vd-btn vd-texto" id="q-fav" style="width:100%;min-height:40px;font-size:15px">${esFav(r.k) ? "★ Quitar de «Lo de siempre»" : "☆ Fijar en «Lo de siempre»"}</button>` : ""}<button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-verde" id="q-ok" style="flex:1">Agregar</button>`);
+    `<button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-verde" id="q-ok" style="flex:1">Agregar</button>`);
   $(".modal").classList.add("vd-modal");
   if ($("#q-fav")) $("#q-fav").onclick = async () => { await alternarFav(r.k); $("#q-fav").textContent = esFav(r.k) ? "★ Quitar de «Lo de siempre»" : "☆ Fijar en «Lo de siempre»"; };
   const valor = () => parseFloat(txt.replace(",", ".")) || 0;
@@ -2333,7 +2375,8 @@ function preguntarCuantos(r, cantIni, alAceptar, uniIni) {
     if (/^\d$/.test(e.key)) { e.preventDefault(); tecla(e.key); } else if ((e.key === "," || e.key === ".") && decimales()) { e.preventDefault(); tecla("extra"); } else if (e.key === "Backspace") { e.preventDefault(); tecla("borrar"); } else if (e.key === "Enter") { e.preventDefault(); ok(); } };
   window._kdCuantos = kd; document.addEventListener("keydown", kd); pintar();
 }
-function refrescarVender(soloCuenta) { if (A.vista !== "vender") return; if (VD.pago === "listo") { const h = $(".vd-hoy"); if (h) { const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()); h.querySelector("b").textContent = plata(vh.reduce((s, p) => s + num(p.total), 0)); h.querySelectorAll("span")[1].textContent = `${vh.length} venta${vh.length === 1 ? "" : "s"}`; } } $("#vd-cuenta").innerHTML = htmlCuenta(); if (!soloCuenta && $("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); pintarLat(); }
+function quietud() { $(".vd-izq")?.classList.toggle("quieto", !!VD.lineas.length && !VD.q && VD.pago !== "listo"); }
+function refrescarVender(soloCuenta) { if (A.vista !== "vender") return; setTimeout(quietud); if (VD.pago === "listo") { const h = $(".vd-hoy"); if (h) { const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()); h.querySelector("b").textContent = plata(vh.reduce((s, p) => s + num(p.total), 0)); h.querySelectorAll("span")[1].textContent = `${vh.length} venta${vh.length === 1 ? "" : "s"}`; } } $("#vd-cuenta").innerHTML = htmlCuenta(); if (!soloCuenta && $("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); pintarLat(); }
 async function cobrarVender() {
   const t0 = totalCuenta(); if (!VD.lineas.length) return;
   if (VD.lineas.some(l => l.precio == null)) return toast("Hay un artículo sin precio");
@@ -2354,11 +2397,14 @@ async function cobrarVender() {
 }
 const enfocar = sel => setTimeout(() => { const q = $(sel); if (q) { q.focus({ preventScroll: true }); if (q.setSelectionRange && q.type === "text") q.setSelectionRange(q.value.length, q.value.length); } }, 30);
 Object.assign(X, {
-  "vd-casa": el => { if (VD.casa !== el.dataset.v) VD.q = ""; VD.casa = el.dataset.v; VD.ver = 60; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
+  "vd-hoy": () => { VD.verHoy = !VD.verHoy; pintarPanel(); },
+  "vd-masp": () => { VD.masPagos = !VD.masPagos; refrescarVender(true); },
+  "vd-desplegar": () => { VD.plegado = false; refrescarVender(); quietud(); },
+  "vd-casa": el => { VD.plegado = false; if (VD.casa !== el.dataset.v) VD.q = ""; VD.casa = el.dataset.v; VD.ver = 60; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
   "vd-limpiar": () => { VD.q = ""; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
   "vd-mas": () => { VD.ver = (VD.ver || 60) + 60; $("#vd-res").innerHTML = htmlResultados(); },
   "vd-elegir": el => { const r = rDeK(el.dataset.k); if (!r) return; if (r.precio == null) return toast("Este artículo no tiene precio: cargalo en Productos");
-    preguntarCuantos(r, "1", (n, uk, f) => { const ya = VD.lineas.find(l => l.k === r.k && (l.uni || "u") === uk); if (ya) ya.cant = Math.round((ya.cant + n) * 1000) / 1000; else VD.lineas.push({ k: r.k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: r.titulo, cant: n, uni: uk, f, casaId: r.casa?.id || null, precio: null }); const l = VD.lineas.find(x => x.k === r.k && (x.uni || "u") === uk); l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; guardarVD(); refrescarVender(true); enfocar("#vd-q"); }); },
+    preguntarCuantos(r, "1", (n, uk, f) => { const ya = VD.lineas.find(l => l.k === r.k && (l.uni || "u") === uk); if (ya) ya.cant = Math.round((ya.cant + n) * 1000) / 1000; else VD.lineas.push({ k: r.k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: r.titulo, cant: n, uni: uk, f, casaId: r.casa?.id || null, precio: null }); const l = VD.lineas.find(x => x.k === r.k && (x.uni || "u") === uk); l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const qi = $("#vd-q"); if (qi) { qi.value = ""; } $(".vd-borrar")?.remove(); quietud(); enfocar("#vd-q"); }); },
   "vd-editar": el => { const l = VD.lineas[+el.dataset.i]; const r = rDeK(l.k) || { titulo: l.titulo, precio: l.precio / (l.f || 1), uni: { base: "u" } }; preguntarCuantos(r, String(l.cant).replace(".", ","), (n, uk, f) => { l.cant = n; l.uni = uk; l.f = f; l.precio = r.k ? precioUnidad(r, n, f) : l.precio; guardarVD(); refrescarVender(true); }, l.uni); },
   "vd-quitar": el => { VD.lineas.splice(+el.dataset.i, 1); guardarVD(); refrescarVender(true); },
   "vd-vaciar": () => { if (!confirm("¿Borrar toda la cuenta?")) return; VD.lineas = []; VD.pago = null; VD.desc = null; VD.presId = null; guardarVD(); refrescarVender(true); },
@@ -2372,10 +2418,10 @@ Object.assign(X, {
   "vd-mix-del": el => { VD.mix.splice(+el.dataset.i, 1); refrescarVender(true); },
   "vd-mix-resto": el => { const i = +el.dataset.i; const otros = VD.mix.reduce((a, x, j) => a + (j === i ? 0 : num(x.monto)), 0); VD.mix[i].monto = String(Math.max(0, totalCuenta() - otros)); refrescarVender(true); },
   "vd-cobrar": () => cobrarVender(),
-  "vd-nueva": () => { VD.pago = null; VD.vueltoFinal = 0; VD.casa = null; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
+  "vd-nueva": () => { VD.pago = null; VD.masPagos = false; VD.plegado = false; VD.vueltoFinal = 0; VD.casa = null; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
 });
 function inputVender(el, c) {
-  if (c === "vd-q") { VD.q = el.value; VD.ver = 60; guardarVD(); clearTimeout(_tBus); _tBus = setTimeout(() => { $("#vd-res").innerHTML = htmlResultados(); }, 150); return true; }
+  if (c === "vd-q") { VD.q = el.value; VD.ver = 60; VD.plegado = false; guardarVD(); quietud(); clearTimeout(_tBus); _tBus = setTimeout(() => { $("#vd-res").innerHTML = htmlResultados(); }, 150); return true; }
   if (c === "vd-rec") { VD.recibido = el.value; const t = totalCuenta(), rec = num(el.value), v = rec - t; const box = $("#vd-vuelto"); box.className = "vd-vuelto" + (rec && v < 0 ? " falta" : ""); box.innerHTML = htmlVuelto(rec, v); const b = $('[data-x="vd-cobrar"]'); if (b) b.disabled = rec && v < 0; return true; }
   if (c === "vd-mix-n") { VD.mix[+el.dataset.i].monto = el.value; const t = totalCuenta(), falta = t - VD.mix.reduce((a, x) => a + num(x.monto), 0); const box = $("#vd-mix-est"); box.className = "vd-vuelto " + (falta ? "falta" : "ok"); box.innerHTML = falta > 0 ? `<span>Falta</span><b>${plata(falta)}</b>` : falta < 0 ? `<span>Sobra</span><b>${plata(-falta)}</b>` : `<span>Completo</span><b>✓</b>`; const b = $('[data-x="vd-cobrar"]'); if (b) b.disabled = !!falta; return true; }
   return false;
