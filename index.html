@@ -1253,7 +1253,7 @@ function pintarLat() {
 }
 function pintarPanel() {
   if (!esDueno() && !VISTAS_VENDEDOR.includes(A.vista)) A.vista = "vender";
-  document.body.classList.toggle("foco-vender", A.vista === "vender"); document.body.classList.remove("lat-ver");
+  document.body.classList.remove("foco-vender"); document.body.classList.remove("lat-ver");
   if (!$("#lat-tab")) { const t = document.createElement("button"); t.id = "lat-tab"; t.setAttribute("aria-label", "Abrir el menú"); t.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span>`;
     t.onclick = () => document.body.classList.toggle("lat-ver"); t.onmouseenter = () => document.body.classList.add("lat-ver"); document.body.appendChild(t);
     document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover")) document.body.classList.remove("lat-ver"); }); }
@@ -2279,7 +2279,7 @@ const chipCasa = c => c ? `<span class="vd-chip" style="--cc:${colorCasa(c)}">${
 function htmlResultados() {
   const casa = provDe(VD.casa);
   if (casa && !D.lista_precios.some(l => l.proveedor_id === casa.id)) return `<div class="vd-vacio"><p>Todavía no está la lista de <b>${esc(casa.nombre)}</b>.</p>${esDueno() ? `<button class="vd-btn vd-verde" data-x="importar" data-id="${casa.id}">Subir la lista (Excel o PDF)</button>` : "<p>Avisale al dueño que la suba.</p>"}</div>`;
-  if (VD.plegado && !VD.q) return `<button class="vd-desplegar" data-x="vd-desplegar">Ver toda la lista${casa ? " de " + esc(casa.nombre) : ""} ▾</button>`;
+  if (VD.plegado !== false && !VD.q) return `<button class="vd-desplegar" data-x="vd-desplegar">Ver toda la lista${casa ? " de " + esc(casa.nombre) : ""} ▾</button>`;
   const r = resultadosVender(), vis = r.slice(0, VD.ver || 60);
   if (!r.length) return `<div class="vd-vacio"><p>No hay nada con «${esc(VD.q)}».</p><p class="sub" style="font-size:17px">Probá con menos palabras${VD.casa !== "todas" ? " o tocá «Buscar en todas»" : ""}.</p></div>`;
   const ayuda = !VD.q ? `<div class="vd-cnt">Escribí una palabra (ej.: <b>acople</b>) y sumá detalles para achicar: <b>acople 1/2</b>, <b>acople 1/2 bronce</b>.</div>` : r.length > 15 ? `<div class="vd-cnt">Muchos resultados: agregá otra palabra (medida, material, marca).</div>` : "";
@@ -2400,7 +2400,7 @@ Object.assign(X, {
   "vd-hoy": () => { VD.verHoy = !VD.verHoy; pintarPanel(); },
   "vd-masp": () => { VD.masPagos = !VD.masPagos; refrescarVender(true); },
   "vd-desplegar": () => { VD.plegado = false; refrescarVender(); quietud(); },
-  "vd-casa": el => { VD.plegado = false; if (VD.casa !== el.dataset.v) VD.q = ""; VD.casa = el.dataset.v; VD.ver = 60; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
+  "vd-casa": el => { VD.plegado = true; if (VD.casa !== el.dataset.v) VD.q = ""; VD.casa = el.dataset.v; VD.ver = 60; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
   "vd-limpiar": () => { VD.q = ""; guardarVD(); pintarPanel(); enfocar("#vd-q"); },
   "vd-mas": () => { VD.ver = (VD.ver || 60) + 60; $("#vd-res").innerHTML = htmlResultados(); },
   "vd-elegir": el => { const r = rDeK(el.dataset.k); if (!r) return; if (r.precio == null) return toast("Este artículo no tiene precio: cargalo en Productos");
@@ -2418,7 +2418,7 @@ Object.assign(X, {
   "vd-mix-del": el => { VD.mix.splice(+el.dataset.i, 1); refrescarVender(true); },
   "vd-mix-resto": el => { const i = +el.dataset.i; const otros = VD.mix.reduce((a, x, j) => a + (j === i ? 0 : num(x.monto)), 0); VD.mix[i].monto = String(Math.max(0, totalCuenta() - otros)); refrescarVender(true); },
   "vd-cobrar": () => cobrarVender(),
-  "vd-nueva": () => { VD.pago = null; VD.masPagos = false; VD.plegado = false; VD.vueltoFinal = 0; VD.casa = null; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
+  "vd-nueva": () => { VD.pago = null; VD.masPagos = false; VD.plegado = true; VD.vueltoFinal = 0; VD.casa = null; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
 });
 function inputVender(el, c) {
   if (c === "vd-q") { VD.q = el.value; VD.ver = 60; VD.plegado = false; guardarVD(); quietud(); clearTimeout(_tBus); _tBus = setTimeout(() => { $("#vd-res").innerHTML = htmlResultados(); }, 150); return true; }
