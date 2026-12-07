@@ -701,15 +701,21 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .vd-medios .vd-btn{min-height:72px;font-size:21px}
 .vd-otros .vd-btn{min-height:52px;font-size:17px}
 .vd-masp{min-height:40px;font-size:15.5px;color:var(--gris)}
-/* menú izquierdo escondido en Vender */
-#lat-tab{display:none}
+/* Vender: menú de costado escondido + barra verde arriba */
+#top-verde,#lat-tab{display:none}
 @media (min-width:981px){
   body.foco-vender .adm{grid-template-columns:minmax(0,1fr)}
-  body.foco-vender .lat{position:fixed;left:0;top:0;width:232px;z-index:60;transform:translateX(-100%);transition:transform .2s;box-shadow:none}
+  body.foco-vender .lat{position:fixed;left:0;top:0;width:232px;z-index:60;transform:translateX(-100%);transition:transform .2s}
   body.foco-vender.lat-ver .lat{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.25)}
-  body.foco-vender #lat-tab{display:flex;position:fixed;left:0;top:14px;z-index:55;align-items:center;gap:6px;background:var(--verde-osc);color:#fff;border:0;border-radius:0 10px 10px 0;padding:10px 12px 10px 10px;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-  body.foco-vender .cont{padding-left:96px}
-  body.foco-vender .demo{margin-left:-96px!important}
+  body.foco-vender #top-verde{display:flex;position:sticky;top:0;z-index:50;height:60px;align-items:center;gap:18px;padding:0 24px 0 12px;background:var(--verde-osc);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  body.foco-vender #top-verde::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--rojo) 33.3% 66.6%,var(--azul) 66.6%)}
+  body.foco-vender #lat-tab{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:16px;font-weight:600}
+  body.foco-vender #lat-tab:hover{background:rgba(255,255,255,.2)}
+  .tv-marca{display:flex;align-items:center;gap:10px}.tv-marca b{font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+  .tv-logo{width:26px;display:block;color:#fff;--fl:var(--verde-osc)}
+  .tv-der{margin-left:auto;font-size:15px;opacity:.85;text-transform:none}
+  body.foco-vender #top-verde{order:-1}
+  body.foco-vender .adm{min-height:calc(100vh - 60px)}
 }
 
 </style>
@@ -1253,10 +1259,12 @@ function pintarLat() {
 }
 function pintarPanel() {
   if (!esDueno() && !VISTAS_VENDEDOR.includes(A.vista)) A.vista = "vender";
-  document.body.classList.remove("foco-vender"); document.body.classList.remove("lat-ver");
-  if (!$("#lat-tab")) { const t = document.createElement("button"); t.id = "lat-tab"; t.setAttribute("aria-label", "Abrir el menú"); t.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span>`;
-    t.onclick = () => document.body.classList.toggle("lat-ver"); t.onmouseenter = () => document.body.classList.add("lat-ver"); document.body.appendChild(t);
-    document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover")) document.body.classList.remove("lat-ver"); }); }
+  document.body.classList.toggle("foco-vender", A.vista === "vender"); document.body.classList.remove("lat-ver");
+  if (!$("#top-verde")) { const t = document.createElement("header"); t.id = "top-verde";
+    t.innerHTML = `<button id="lat-tab" aria-label="Abrir el menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><span class="tv-marca"><span class="tv-logo">${BULON_LOGO}</span><b>${esc(NEG.nombre || "Bulonera Guerrero")}</b></span><span class="tv-der" id="tv-der"></span>`;
+    const pa = $("#panel"); pa.parentNode.insertBefore(t, pa); $("#lat-tab").onclick = () => document.body.classList.toggle("lat-ver");
+    document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6 && e.clientY > 70) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover") && !$("#lat-tab")?.matches(":hover")) document.body.classList.remove("lat-ver"); }); }
+  const tv = $("#tv-der"); if (tv) tv.innerHTML = `${new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}${quien() ? ` · Atiende <b>${esc(quien().nombre)}</b>` : ""}`;
   pintarLat(); avisoRed();
   const V = { stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
   $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
