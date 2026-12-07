@@ -701,21 +701,36 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .vd-medios .vd-btn{min-height:72px;font-size:21px}
 .vd-otros .vd-btn{min-height:52px;font-size:17px}
 .vd-masp{min-height:40px;font-size:15.5px;color:var(--gris)}
-/* Vender: menú de costado escondido + barra verde arriba */
+/* Vender: menú de costado escondido + cabecera verde con «Mi día» */
 #top-verde,#lat-tab{display:none}
 @media (min-width:981px){
   body.foco-vender .adm{grid-template-columns:minmax(0,1fr)}
   body.foco-vender .lat{position:fixed;left:0;top:0;width:232px;z-index:60;transform:translateX(-100%);transition:transform .2s}
   body.foco-vender.lat-ver .lat{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.25)}
-  body.foco-vender #top-verde{display:flex;position:sticky;top:0;z-index:50;height:60px;align-items:center;gap:18px;padding:0 24px 0 12px;background:var(--verde-osc);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-  body.foco-vender #top-verde::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--rojo) 33.3% 66.6%,var(--azul) 66.6%)}
-  body.foco-vender #lat-tab{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:16px;font-weight:600}
-  body.foco-vender #lat-tab:hover{background:rgba(255,255,255,.2)}
-  .tv-marca{display:flex;align-items:center;gap:10px}.tv-marca b{font-size:19px;letter-spacing:.04em;text-transform:uppercase}
-  .tv-logo{width:26px;display:block;color:#fff;--fl:var(--verde-osc)}
-  .tv-der{margin-left:auto;font-size:15px;opacity:.85;text-transform:none}
-  body.foco-vender #top-verde{order:-1}
-  body.foco-vender .adm{min-height:calc(100vh - 60px)}
+  body.foco-vender #top-verde{display:block;position:sticky;top:0;z-index:50;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.14)}
+  .tv-1{display:flex;align-items:center;gap:22px;height:84px;padding:0 32px 0 20px;background:linear-gradient(100deg,var(--verde-osc) 0%,var(--verde) 100%);position:relative}
+  .tv-1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--verde-2,#3C8A5E) 0 33.3%,var(--rojo) 33.3% 66.6%,var(--azul) 66.6%)}
+  body.foco-vender #lat-tab{display:flex;align-items:center;gap:9px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:11px 18px;font-size:17px;font-weight:600}
+  body.foco-vender #lat-tab:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .tv-marca{display:flex;align-items:center;gap:14px;padding-left:22px;border-left:1px solid rgba(255,255,255,.2)}
+  .tv-logo{width:38px;display:block;color:#fff;--fl:var(--verde-osc)}
+  .tv-marca b{display:block;font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+  .tv-marca small{display:block;font-size:14px;opacity:.75;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+  .tv-der{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .tv-quien{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;background:rgba(0,0,0,.16);padding:6px 14px 6px 6px;border-radius:999px}
+  .tv-quien i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--verde);display:grid;place-items:center;font-weight:800;text-transform:uppercase}
+  .tv-reloj{text-align:right;line-height:1.1}.tv-reloj b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.tv-reloj small{display:block;font-size:14px;opacity:.8}.tv-reloj small::first-letter{text-transform:uppercase}
+  body.foco-vender .vd-der{top:166px;max-height:calc(100vh - 182px)}
+  .tv-dia{display:flex;align-items:stretch;gap:0;background:#fff;color:var(--tinta);border-bottom:1px solid var(--linea);padding:0 32px 0 20px;min-height:64px}
+  .md-t{display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);padding-right:22px;margin-right:4px;border-right:3px solid var(--verde)}
+  .md-d{display:flex;flex-direction:column;justify-content:center;padding:0 22px;border-right:1px solid var(--linea-2)}
+  .md-d span{font-size:13px;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+  .md-d b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .md-d.md-g b{font-size:24px;color:var(--verde)}
+  .md-sin{color:#B4500A}
+  .md-ver{margin-left:auto;align-self:center;background:var(--verde-tinte,#E8F1EC);color:var(--verde);border:0;border-radius:10px;padding:10px 16px;font-size:15.5px;font-weight:700}
+  .md-ver:hover{background:var(--verde);color:#fff}
+  body.foco-vender .cont{padding-top:22px}
 }
 
 </style>
@@ -1250,6 +1265,19 @@ async function entrarPanel() {
   if ((NEG.usuarios || []).length && !quien()) { pantallaQuien(() => { $("#panel").innerHTML = `<div class="adm"><nav class="lat" id="lat"></nav><main class="cont" id="cont"></main></div>`; pintarPanel(); scrollTo(0, 0); }); return; }
   pintarPanel(); scrollTo(0, 0); if (!DEMO) OFF.subir && OFF.subir();
 }
+function pintarTop() {
+  const t = $("#top-verde"); if (!t || A.vista !== "vender") return;
+  const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()), tot = vh.reduce((a, p) => a + num(p.total), 0);
+  const efe = sumaMedio(vh, "Efectivo"), tra = sumaMedio(vh, "Transferencia"), otros = tot - efe - tra, cj = cajaDe(hoy()), ahora = new Date();
+  const dato = (etq, val, cls = "") => `<div class="md-d ${cls}"><span>${etq}</span><b>${val}</b></div>`;
+  t.innerHTML = `<div class="tv-1"><button id="lat-tab" aria-label="Abrir el menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button>
+      <div class="tv-marca"><span class="tv-logo">${BULON_LOGO}</span><div><b>${esc(NEG.nombre || "Bulonera Guerrero")}</b><small>Mostrador · Vender</small></div></div>
+      <div class="tv-der">${quien() ? `<span class="tv-quien"><i>${esc(quien().nombre.trim()[0] || "?")}</i>${esc(quien().nombre)}</span>` : ""}<div class="tv-reloj"><b id="tv-hora">${ahora.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false })}</b><small>${ahora.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}</small></div></div></div>
+    <div class="tv-dia"><span class="md-t">Mi día</span>
+      ${dato("Vendido", plata(tot), "md-g")}${dato("Ventas", vh.length)}${dato("Efectivo", plata(efe))}${dato("Transferencia", plata(tra))}${otros > 0 ? dato("Otras formas", plata(otros)) : ""}
+      ${cj ? dato("Caja abrió con", plata(cj.apertura)) : `<div class="md-d"><span>Caja</span><b class="md-sin">sin abrir</b></div>`}
+      ${esDueno() ? `<button class="md-ver" data-x="ir-caja-hoy">Ver el balance ›</button>` : ""}</div>`;
+}
 function pintarLat() {
   const nuevos = D.pedidos.filter(p => p.canal === "online" && p.estado === "nuevo").length;
   $("#lat").innerHTML = `<div class="marca"><span style="width:28px;display:block;color:#F5F3EE;--fl:#163B2B">${BULON_LOGO}</span><div><b style="font-size:18px">${esc(NEG.nombre)}</b><span>Panel</span></div></div>
@@ -1260,11 +1288,11 @@ function pintarLat() {
 function pintarPanel() {
   if (!esDueno() && !VISTAS_VENDEDOR.includes(A.vista)) A.vista = "vender";
   document.body.classList.toggle("foco-vender", A.vista === "vender"); document.body.classList.remove("lat-ver");
-  if (!$("#top-verde")) { const t = document.createElement("header"); t.id = "top-verde";
-    t.innerHTML = `<button id="lat-tab" aria-label="Abrir el menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><span class="tv-marca"><span class="tv-logo">${BULON_LOGO}</span><b>${esc(NEG.nombre || "Bulonera Guerrero")}</b></span><span class="tv-der" id="tv-der"></span>`;
-    const pa = $("#panel"); pa.parentNode.insertBefore(t, pa); $("#lat-tab").onclick = () => document.body.classList.toggle("lat-ver");
-    document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6 && e.clientY > 70) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover") && !$("#lat-tab")?.matches(":hover")) document.body.classList.remove("lat-ver"); }); }
-  const tv = $("#tv-der"); if (tv) tv.innerHTML = `${new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}${quien() ? ` · Atiende <b>${esc(quien().nombre)}</b>` : ""}`;
+  if (!$("#top-verde")) { const t = document.createElement("header"); t.id = "top-verde"; const pa = $("#panel"); pa.parentNode.insertBefore(t, pa);
+    t.addEventListener("click", e => { if (e.target.closest("#lat-tab")) document.body.classList.toggle("lat-ver"); });
+    document.addEventListener("mousemove", e => { if (!document.body.classList.contains("foco-vender")) return; if (e.clientX < 6 && e.clientY > 140) document.body.classList.add("lat-ver"); else if (e.clientX > 250 && document.body.classList.contains("lat-ver") && !$("#lat")?.matches(":hover") && !$("#lat-tab")?.matches(":hover")) document.body.classList.remove("lat-ver"); });
+    setInterval(() => { const r = $("#tv-hora"); if (r) r.textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }); }, 20000); }
+  pintarTop();
   pintarLat(); avisoRed();
   const V = { stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
   $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
@@ -1855,7 +1883,7 @@ function pCaja() {
     <div class="kpi"><span class="ceja">Por medio de pago</span><small style="font-size:13.5px;color:var(--tinta);line-height:1.7">${Object.entries(porMedio).map(([k, v]) => `${esc(k)} <span class="num" style="float:right;font-weight:600">${plata(v)}</span>`).join("<br>") || "—"}</small></div></div>`}
   <div class="barra"><div class="seg">${[["ventas", "Ventas"], ["gastos", "Gastos e ingresos"], ["productos", "Por producto"]].map(([k, n]) => `<button data-x="cajaTab" data-v="${k}" aria-pressed="${tab === k}">${n}</button>`).join("")}</div></div>
   ${tab === "ventas" ? `<div class="caja tbl-w"><table class="tbl"><thead><tr><th>Fecha</th><th>N.º</th><th>Canal</th><th>Cliente</th><th>Detalle</th><th>Pago</th><th>Comprob.</th><th class="n">Vendido</th><th class="n">Costo</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody>
-    ${ven.map(p => `<tr><td style="white-space:nowrap">${dia ? new Date(p.pagado_en).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }) : fechaHora(p.pagado_en)}</td><td><button class="b-link" data-x="recibo" data-id="${p.id}">#${p.numero}</button></td><td><span class="etq e-${p.canal}">${p.canal === "presencial" ? "Local" : "Web"}</span></td><td>${esc(p.cliente_nombre || "—")}</td><td class="sub" style="max-width:240px">${(p.items || []).map(i => `${i.cant} × ${esc(i.codigo)}`).join(", ")}</td><td>${esc(p.medio_pago || "—")}</td>
+    ${ven.map(p => `<tr><td style="white-space:nowrap">${dia ? new Date(p.pagado_en).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }) : fechaHora(p.pagado_en)}</td><td><button class="b-link" data-x="recibo" data-id="${p.id}">#${p.numero}</button></td><td><span class="etq e-${p.canal}">${p.canal === "presencial" ? "Local" : "Web"}</span></td><td>${esc(p.cliente_nombre || "—")}</td><td class="sub" style="max-width:240px">${(p.items || []).map(i => `${i.cant} × ${esc(i.codigo)}`).join(", ")}</td><td>${esc(p.medio_pago || "—")}</td>
       <td>${p.comprobante ? `<button class="b-link" data-x="ver-comp" data-ref="${esc(p.comprobante)}" aria-label="Ver comprobante">${IC.clip}</button>` : `<button class="b-link sub" data-x="adj-comp" data-id="${p.id}">Adjuntar</button>`}</td>
       <td class="n">${plata(p.total)}</td><td class="n">${plata(p.costo_total)}</td><td class="n ${num(p.ganancia) >= 0 ? "pos" : "neg"}">${plata(p.ganancia)}</td><td class="n">${num(p.total) ? pct(num(p.ganancia) / num(p.total) * 100) : "—"}</td></tr>`).join("") || `<tr><td colspan="11" class="vacio">Sin ventas ${dia ? "este día" : "este mes"}.</td></tr>`}
     </tbody>${ven.length ? `<tfoot><tr><td colspan="7">Total ${dia ? "del día" : "del mes"}</td><td class="n">${plata(vend)}</td><td class="n">${plata(cmv)}</td><td class="n">${plata(gb)}</td><td class="n">${vend ? pct(gb / vend * 100) : ""}</td></tr></tfoot>` : ""}</table></div>` : ""}
@@ -1921,7 +1949,7 @@ function imprimirCierre(d) {
     <div class="r-d"><div><span>Ventas</span>${ven.length}</div><div><span>Total vendido</span><b>${plata(S(ven, "total"))}</b></div><div><span>Ganancia</span>${plata(S(ven, "ganancia"))}</div><div><span>Gastos del día</span>${plata(S(movs.filter(m => m.tipo === "egreso"), "monto"))}</div></div>
     <table class="r-t"><thead><tr><th>Medio de pago</th><th class="n">Importe</th></tr></thead><tbody>${Object.entries(por).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${plata(v)}</td></tr>`).join("") || `<tr><td colspan="2">Sin ventas</td></tr>`}</tbody></table>
     <div class="r-tot" style="width:320px">${cajaDe(d) ? `<div><span>Cambio inicial</span><span>${plata(cajaDe(d).apertura)}</span></div>` : ""}<div><span>Efectivo cobrado</span><span>${plata(efe)}</span></div>${gEfe ? `<div><span>Gastos en efectivo</span><span>−${plata(gEfe)}</span></div>` : ""}<div class="g"><span>Tiene que haber</span><span>${plata(efectivoEsperado(d).total)}</span></div>${cajaDe(d)?.contado != null ? `<div><span>Contado</span><span>${plata(cajaDe(d).contado)}</span></div><div><span>Diferencia</span><span>${plata(cajaDe(d).contado - efectivoEsperado(d).total)}</span></div>` : ""}</div>
-    <table class="r-t" style="margin-top:20px"><thead><tr><th>Hora</th><th>N.º</th><th>Detalle</th><th>Pago</th><th class="n">Total</th></tr></thead><tbody>${ven.map(p => `<tr><td>${new Date(p.pagado_en).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}</td><td>${p.numero}</td><td>${(p.items || []).map(i => `${i.cant} × ${esc(i.titulo || i.codigo)}`).join("<br>")}</td><td>${esc(p.medio_pago || "")}</td><td class="n">${plata(p.total)}</td></tr>`).join("")}</tbody></table>
+    <table class="r-t" style="margin-top:20px"><thead><tr><th>Hora</th><th>N.º</th><th>Detalle</th><th>Pago</th><th class="n">Total</th></tr></thead><tbody>${ven.map(p => `<tr><td>${new Date(p.pagado_en).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false })}</td><td>${p.numero}</td><td>${(p.items || []).map(i => `${i.cant} × ${esc(i.titulo || i.codigo)}`).join("<br>")}</td><td>${esc(p.medio_pago || "")}</td><td class="n">${plata(p.total)}</td></tr>`).join("")}</tbody></table>
     <div class="r-pie"><span>Contado por: ${esc(cajaDe(d)?.contado_por || "____________________")}</span><span>${cajaDe(d) ? "" : "No se anotó el cambio inicial"}</span></div></div>`;
   window.print();
 }
@@ -2279,7 +2307,6 @@ function pVender() {
     ${htmlListaVieja()}
     ${VD.casa ? `<div class="vd-busca" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(VD.casa))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q">${VD.q ? `<button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda">Borrar</button>` : ""}</div>
     <div id="vd-res">${htmlResultados()}</div>` : `<div class="vd-elegi"><b>Elegí una casa para buscar</b><span>o «Buscar en todas» si no sabés de cuál es</span></div>`}
-    ${VD.verHoy ? `<button class="vd-hoy" ${esDueno() ? 'data-x="ir-caja-hoy"' : "disabled"}><span>Hoy</span><b>${plata(th)}</b><span>${vh.length} venta${vh.length === 1 ? "" : "s"}</span>${esDueno() ? "<em>Ver el balance del día ›</em>" : ""}</button><button class="vd-hoy-pl" data-x="vd-hoy">Ocultar ventas de hoy ▴</button>` : `<button class="vd-hoy-pl" data-x="vd-hoy">Ventas de hoy ▾</button>`}
   </section>
   <section class="vd-der" id="vd-cuenta">${htmlCuenta()}</section></div>`;
 }
@@ -2384,7 +2411,7 @@ function preguntarCuantos(r, cantIni, alAceptar, uniIni) {
   window._kdCuantos = kd; document.addEventListener("keydown", kd); pintar();
 }
 function quietud() { $(".vd-izq")?.classList.toggle("quieto", !!VD.lineas.length && !VD.q && VD.pago !== "listo"); }
-function refrescarVender(soloCuenta) { if (A.vista !== "vender") return; setTimeout(quietud); if (VD.pago === "listo") { const h = $(".vd-hoy"); if (h) { const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()); h.querySelector("b").textContent = plata(vh.reduce((s, p) => s + num(p.total), 0)); h.querySelectorAll("span")[1].textContent = `${vh.length} venta${vh.length === 1 ? "" : "s"}`; } } $("#vd-cuenta").innerHTML = htmlCuenta(); if (!soloCuenta && $("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); pintarLat(); }
+function refrescarVender(soloCuenta) { if (A.vista !== "vender") return; setTimeout(quietud); if (VD.pago === "listo") { const h = $(".vd-hoy"); if (h) { const vh = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()); h.querySelector("b").textContent = plata(vh.reduce((s, p) => s + num(p.total), 0)); h.querySelectorAll("span")[1].textContent = `${vh.length} venta${vh.length === 1 ? "" : "s"}`; } } $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop(); if (!soloCuenta && $("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); pintarLat(); }
 async function cobrarVender() {
   const t0 = totalCuenta(); if (!VD.lineas.length) return;
   if (VD.lineas.some(l => l.precio == null)) return toast("Hay un artículo sin precio");
