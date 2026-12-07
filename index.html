@@ -900,6 +900,27 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .imp-copiar{margin-top:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--verde-2);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.4}
 .imp-copiar input{margin-top:3px}
 
+/* Volver */
+.volver{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:9px 16px 9px 10px;font-size:16px;font-weight:700;color:var(--verde);margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,20,.05)}
+.volver span{font-weight:500;color:var(--gris)}
+.volver:hover{border-color:var(--verde-2);background:var(--verde-tinte)}
+/* Para quién / retiró */
+.vd-quien{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px;border-top:1px solid var(--linea-2);background:#FAFAF8}
+.vd-pq{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:7px 12px;text-align:left;position:relative;min-width:0}
+.vd-pq span,.vd-ret span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.vd-pq b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vd-pq em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--azul);background:#E7EAF1;border-radius:6px;padding:1px 6px}
+.vd-pq i{position:absolute;right:10px;top:8px;font-style:normal;font-size:12px;color:var(--verde);font-weight:600}
+.vd-pq:hover{border-color:var(--verde-2)}
+.vd-ret{display:flex;flex-direction:column;gap:2px;background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:7px 12px}
+.vd-ret input{border:0;padding:0;font-size:15.5px;background:transparent;outline:none}
+.vd-armando{margin:10px 14px 0;color:var(--azul);background:#E7EAF1;border-radius:10px;padding:10px 12px;font-size:15px}
+.ec-f{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--linea-2);padding:11px 14px}
+.ec-f:hover{background:var(--verde-tinte)}
+.ec-f b{display:block;font-size:16px}.ec-f small{font-size:13.5px;color:var(--gris)}
+.ec-i{width:38px;height:38px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;text-transform:uppercase}
+.ec-i.emp{background:#E7EAF1;font-size:19px}
+
 </style>
 </head>
 <body>
@@ -1472,7 +1493,9 @@ function pintarPanel() {
   pintarTop();
   pintarLat(); avisoRed();
   const V = { stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
-  $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
+  A.hist = A.hist || []; if (A._ult && A._ult !== A.vista && !A._volviendo) { A.hist.push(A._ult); if (A.hist.length > 20) A.hist.shift(); } A._ult = A.vista; A._volviendo = false;
+  const atras = A.hist[A.hist.length - 1] || "vender", nomAtras = (VISTAS.find(v => v[0] === atras) || [, "Vender"])[1];
+  $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + (A.vista !== "vender" ? `<button class="volver" data-x="volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver<span>a ${esc(nomAtras)}</span></button>` : "") + vistaConPortada(A.vista, V[A.vista]);
   if (A.vista === "mostrador") setTimeout(() => $("#pos-q")?.focus(), 30);
   if (A.vista === "vender" && !VD.pago) enfocar("#vd-q");
   if (A.vista === "inventario" && A.det.inventario) setTimeout(() => (INV.pidiendo ? $("#inv-n") : $("#inv-q"))?.focus(), 30);
@@ -2156,7 +2179,7 @@ function htmlRecibo(p) {
   <div class="r-cab"><span style="width:66px;display:block;color:var(--verde);--fl:#fff">${BULON_LOGO}</span><div><b class="nom">${esc(NEG.nombre)}</b><small>${[NEG.direccion, NEG.cuit && "CUIT " + NEG.cuit, "@" + NEG.instagram].filter(Boolean).map(esc).join(" · ")}</small></div>
     <div class="der"><b>Recibo</b>N.º ${String(p.recibo_num || 0).padStart(6, "0")}<br>${fecha(p.pagado_en || p.creado)}</div></div>
   <div class="r-d"><div><span>Cliente</span>${esc(p.cliente_nombre) || "Consumidor final"}</div><div><span>${p.canal === "presencial" ? "Venta" : "Pedido online"}</span>${p.canal === "presencial" ? "En el local" : "#" + p.numero}</div>
-    ${p.cliente_tel ? `<div><span>Celular</span>${esc(p.cliente_tel)}</div>` : ""}${p.entrega && p.canal !== "presencial" ? `<div><span>Entrega</span>${esc(p.entrega)}${p.direccion ? " · " + esc(p.direccion) : ""}</div>` : ""}</div>
+    ${p.cliente_tel ? `<div><span>Celular</span>${esc(p.cliente_tel)}</div>` : ""}${p.retiro ? `<div><span>Retiró</span>${esc(p.retiro)}</div>` : ""}${(() => { const c = p.cliente_id && D.clientes.find(x => x.id === p.cliente_id); return c?.cuit ? `<div><span>CUIT / razón social</span>${esc(c.cuit)}</div>` : ""; })()}${p.entrega && p.canal !== "presencial" ? `<div><span>Entrega</span>${esc(p.entrega)}${p.direccion ? " · " + esc(p.direccion) : ""}</div>` : ""}</div>
   <table class="r-t"><thead><tr><th>Cant.</th><th>Descripción</th><th class="n">Precio u.</th><th class="n">Importe</th></tr></thead><tbody>${(p.items || []).map(i => `<tr><td>${i.cant}</td><td>${esc(i.titulo || i.codigo)}<br><span style="color:var(--gris);font-size:11.5px">${esc(i.codigo)}</span></td><td class="n">${plata(i.precio)}</td><td class="n">${plata(num(i.precio) * num(i.cant))}</td></tr>`).join("")}</tbody></table>
   <div class="r-tot"><div><span>Subtotal</span><span>${plata(sub)}</span></div>${num(p.envio) ? `<div><span>Envío</span><span>${plata(p.envio)}</span></div>` : ""}${num(p.descuento) ? `<div><span>Descuento</span><span>−${plata(p.descuento)}</span></div>` : ""}<div class="g"><span>Total</span><span>${plata(totalPed(p))}</span></div></div>
   <div class="r-pie"><span>Pagado · ${pagosDe(p).length > 1 ? pagosDe(p).map(x => `${esc(x.medio)} ${plata(x.monto)}`).join(" + ") : esc(p.medio_pago || "")}${pagosDe(p).some(x => x.medio === "Transferencia") ? " · Alias " + esc(NEG.alias) : ""}</span><span>Documento no válido como factura</span></div></div>`;
@@ -2574,10 +2597,12 @@ function htmlCuenta() {
   const nPres = D.pedidos.filter(p => p.estado === "presupuesto").length, dsc = descuentoCuenta();
   return `<div class="vd-cab"><h2>La cuenta</h2>${VD.lineas.length && !VD.pago ? `<button class="vd-btn vd-texto" data-x="vd-vaciar">Empezar de nuevo</button>` : !VD.lineas.length && nPres ? `<button class="vd-btn vd-texto" data-x="pres-lista">Presupuestos guardados (${nPres})</button>` : ""}</div>
     ${VD.presId ? `<div class="vd-aviso" style="margin:10px 14px 0;color:var(--azul);background:#E7EAF1">Presupuesto N.º ${esc(VD.presNum || "")} pasado a la cuenta</div>` : ""}
+    ${VD.modoPres ? `<div class="vd-aviso vd-armando">Estás armando un <b>presupuesto nuevo</b>. Agregá los artículos y tocá «Guardar presupuesto».</div>` : ""}
     <div class="vd-lineas">${lineas || `<div class="vd-vacio" style="padding:30px 10px"><p>Tocá un artículo de la lista para agregarlo.</p></div>`}</div>
+    ${VD.pago !== "listo" ? htmlParaQuien() : ""}
     ${dsc ? `<div class="vd-sub"><span>Subtotal</span><span>${plata(subtotalCuenta())}</span></div><div class="vd-sub vd-dsc"><span>Descuento${VD.desc.tipo === "pct" ? " " + pct(VD.desc.v) : ""} <button class="vd-btn vd-texto" data-x="vd-desc-quitar" style="min-height:30px;font-size:14px;padding:0 6px">quitar</button></span><span>− ${plata(dsc)}</span></div>` : ""}
     <div class="vd-total"><span>Total</span><b>${plata(t)}</b></div>
-    ${VD.lineas.length && !VD.pago ? `<div class="vd-extra"><button class="vd-btn vd-claro" data-x="vd-desc">${dsc ? "Cambiar descuento" : "Hacer descuento"}</button><button class="vd-btn vd-claro" data-x="pres-nuevo">Presupuesto</button></div>` : ""}${pago}`;
+    ${VD.lineas.length && !VD.pago ? `<div class="vd-extra"><button class="vd-btn vd-claro" data-x="vd-desc">${dsc ? "Cambiar descuento" : "Hacer descuento"}</button><button class="vd-btn vd-claro" data-x="pres-nuevo">Presupuesto</button></div>` : ""}${VD.modoPres ? `<div class="vd-pagos"><button class="vd-btn vd-azul vd-grande" data-x="pres-nuevo" ${VD.lineas.length ? "" : "disabled"}>Guardar presupuesto</button><button class="vd-btn vd-texto" data-x="pres-cancelar">Cancelar el presupuesto</button></div>` : pago}`;
 }
 const htmlVuelto = (rec, v) => !rec ? `<span>Vuelto</span><b>—</b>` : v < 0 ? `<span>Faltan</span><b>${plata(-v)}</b>` : `<span>Vuelto</span><b>${plata(v)}</b>`;
 const htmlAlias = () => `<div class="vd-alias" style="font-size:${Math.min(46, Math.floor(490 / Math.max(8, NEG.alias.length)))}px">${esc(NEG.alias)}</div>${NEG.titular ? `<div class="vd-titular">A nombre de ${esc(NEG.titular)}${NEG.banco ? " · " + esc(NEG.banco) : ""}</div>` : ""}`;
@@ -2626,7 +2651,8 @@ async function cobrarVender() {
   try { if (fl) comprobante = await DB.subir("comprobantes", fl.type.startsWith("image/") ? await achicar(fl, 1600, .8) : fl, fl.name); } catch (e) { toast("No se pudo guardar el comprobante, la venta sí"); }
   const items = VD.lineas.map(l => ({ producto_id: l.tipo === "p" ? l.id : null, lista_id: l.tipo === "l" ? l.id : null, codigo: l.codigo, titulo: l.titulo + (l.uni && l.uni !== "u" ? ` (${fmtCant(l.cant, l.uni)})` : ""), cant: l.cant, precio: l.precio, f: l.f || 1, uni: l.uni || "u" }));
   if (recargo) items.push({ producto_id: null, lista_id: null, codigo: "RECARGO", titulo: `Recargo tarjeta de crédito ${pct(recargoCredito())}`, cant: 1, precio: recargo, f: 1, uni: "u", costo: 0 });
-  const venta = { canal: "presencial", estado: "entregado", cliente_nombre: cli ? cli.nombre : "", items, envio: 0, descuento: descuentoCuenta(), notas: "", pagos, vendedor: quien()?.nombre || "" };
+  const cpar = !cli && VD.cliId ? D.clientes.find(c => c.id === VD.cliId) : null;
+  const venta = { canal: "presencial", estado: "entregado", cliente_nombre: cli ? cli.nombre : cpar ? cpar.nombre : "", cliente_id: (cli || cpar)?.id || null, retiro: (VD.retiro || "").trim(), items, envio: 0, descuento: descuentoCuenta(), notas: "", pagos, vendedor: quien()?.nombre || "" };
   try { const r = await registrarVenta(venta, { medio: VD.pago === "Mixto" ? "Mixto" : medio, comprobante });
     if (cli) { cli.movs = [...(cli.movs || []), { fecha: hoy(), tipo: "debe", monto: t, nota: `Venta N.º ${r.numero}`, venta_id: r.id, items: VD.lineas.filter(l => l.k).map(l => ({ k: l.k, titulo: l.titulo, cant: l.cant, uni: l.uni || "u", f: l.f || 1, precio: l.precio })) }]; await DB.update("clientes", { id: cli.id, movs: cli.movs }); VD.fcli = null; VD.fq = ""; }
     const efe = pagos.filter(x => x.medio === "Efectivo").reduce((a, x) => a + x.monto, 0);
@@ -2657,7 +2683,7 @@ Object.assign(X, {
   "vd-mix-del": el => { VD.mix.splice(+el.dataset.i, 1); refrescarVender(true); },
   "vd-mix-resto": el => { const i = +el.dataset.i; const otros = VD.mix.reduce((a, x, j) => a + (j === i ? 0 : num(x.monto)), 0); VD.mix[i].monto = String(Math.max(0, totalCuenta() - otros)); refrescarVender(true); },
   "vd-cobrar": () => cobrarVender(),
-  "vd-nueva": () => { VD.pago = null; VD.masPagos = false; VD.plegado = true; VD.vueltoFinal = 0; VD.casa = "todas"; VD.verCasas = false; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
+  "vd-nueva": () => { VD.cliId = null; VD.retiro = ""; VD.modoPres = false; VD.pago = null; VD.masPagos = false; VD.plegado = true; VD.vueltoFinal = 0; VD.casa = "todas"; VD.verCasas = false; VD.q = ""; guardarVD(); pintarPanel(); scrollTo(0, 0); },
 });
 function inputVender(el, c) {
   if (c === "vd-q") { VD.q = el.value; VD.ver = 60; VD.plegado = false; guardarVD(); quietud(); clearTimeout(_tBus); _tBus = setTimeout(() => { $("#vd-res").innerHTML = htmlResultados(); }, 150); return true; }
@@ -2870,13 +2896,16 @@ PORTADAS.clientes = () => { const deben = D.clientes.filter(c => deudaDe(c) > 0)
       { ic: "plata", etq: "Te deben en total", valor: plata(tot), nota: `${deben.length} cliente${deben.length === 1 ? "" : "s"}`, tono: tot ? "rojo" : "gris", x: "c-ver", attrs: 'data-v="deben"' }],
     acciones: [{ ic: "mas", txt: "Anotar cliente", x: "c-ed", primario: true }, { ic: "pedido", txt: "Mandar un aviso a varios", x: "c-masivo" }] }; };
 function edCliente(c0, alGuardar) {
-  const c = c0 ? { ...c0 } : { nombre: "", telefono: "", notas: "", movs: [] };
+  const c = c0 ? { ...c0 } : { nombre: "", telefono: "", notas: "", movs: [], tipo: "particular" };
   abrirModal(c.id ? "Editar cliente" : "Anotar cliente", `<div class="pila vd-form"><label class="f"><span>Nombre</span><input type="text" id="cl-n" value="${esc(c.nombre)}" placeholder="Ej.: Raúl del taller"></label>
+    <div class="opc"><button type="button" data-ct="particular" aria-pressed="${c.tipo !== "empresa"}"><b>Particular</b><span>Una persona</span></button><button type="button" data-ct="empresa" aria-pressed="${c.tipo === "empresa"}"><b>Empresa</b><span>Corporativo, taller, comercio</span></button></div>
+    <label class="f"><span>CUIT y razón social (si es empresa, opcional)</span><input type="text" id="cl-cuit" value="${esc(c.cuit || "")}" placeholder="Ej.: 30-12345678-9 · Transportes Ruta 2 SRL"></label>
     <label class="f"><span>WhatsApp</span><input type="tel" id="cl-t" value="${esc(c.telefono)}" placeholder="Ej.: 11 2345 6789"><small>Con código de área, sin el 0 ni el 15 adelante si podés.</small></label>
     <label class="f"><span>Nota (opcional)</span><input type="text" id="cl-o" value="${esc(c.notas)}" placeholder="Ej.: mecánico, viene los sábados"></label></div>`,
     `${c.id ? `<button class="vd-btn vd-texto izq" style="color:var(--rojo)" id="cl-del">Borrar</button>` : ""}<button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-verde" id="cl-ok">Guardar</button>`);
   $(".modal").classList.add("vd-modal");
-  $("#cl-ok").onclick = async () => { c.nombre = $("#cl-n").value.trim(); if (!c.nombre) return toast("Poné el nombre"); c.telefono = $("#cl-t").value.trim(); c.notas = $("#cl-o").value.trim(); c.movs = c.movs || [];
+  $$("[data-ct]").forEach(b => b.onclick = () => { c.tipo = b.dataset.ct; $$("[data-ct]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  $("#cl-ok").onclick = async () => { c.cuit = $("#cl-cuit").value.trim(); c.nombre = $("#cl-n").value.trim(); if (!c.nombre) return toast("Poné el nombre"); c.telefono = $("#cl-t").value.trim(); c.notas = $("#cl-o").value.trim(); c.movs = c.movs || [];
     const r = await DB.save("clientes", c); cerrarModal(); await cargarTodo(); alGuardar ? alGuardar(r) : pintarPanel(); toast("Cliente guardado"); };
   if ($("#cl-del")) $("#cl-del").onclick = async () => { if (deudaDe(c) > 0 && !confirm(`${c.nombre} todavía debe ${plata(deudaDe(c))}. ¿Borrar igual?`)) return; if (!confirm(`¿Borrar a ${c.nombre}?`)) return; await DB.del("clientes", c.id); cerrarModal(); await recargar(); };
   setTimeout(() => $("#cl-n").focus(), 30);
@@ -3174,18 +3203,20 @@ function nuevoPresupuesto() {
     <label class="f"><span>Válido por</span><select id="pr-v"><option value="3">3 días</option><option value="7" selected>7 días</option><option value="15">15 días</option><option value="30">30 días</option></select></label></div>`,
     `<button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-claro" id="pr-wa">Mandar por WhatsApp</button><button class="vd-btn vd-verde" id="pr-imp">Guardar e imprimir</button>`);
   $(".modal").classList.add("vd-modal");
+  { const cs = VD.cliId && D.clientes.find(x => x.id === VD.cliId); if (cs) { $("#pr-n").value = cs.nombre; if (cs.telefono) $("#pr-t").value = cs.telefono; } }
   $("#pr-n").oninput = e => { const c = D.clientes.find(x => x.nombre === e.target.value); if (c && c.telefono) $("#pr-t").value = c.telefono; };
   const guardar = async () => { const pr = { canal: "presencial", estado: "presupuesto", creado: new Date().toISOString(), cliente_nombre: $("#pr-n").value.trim(), cliente_tel: $("#pr-t").value.trim(), validez: +$("#pr-v").value, notas: `Válido ${$("#pr-v").value} días`, envio: 0, descuento: descuentoCuenta(), vendedor: quien()?.nombre || "",
       items: VD.lineas.map(l => ({ producto_id: l.tipo === "p" ? l.id : null, lista_id: l.tipo === "l" ? l.id : null, k: l.k, tipo: l.tipo, casaId: l.casaId, codigo: l.codigo, titulo: l.titulo, titulo_base: l.titulo, cant: l.cant, precio: l.precio, f: l.f || 1, uni: l.uni || "u" })) };
-    pr.total = totalPed(pr); const r = await DB.save("pedidos", pr); VD.lineas = []; VD.desc = null; guardarVD(); await cargarTodo(); refrescarVender(true); cerrarModal(); return D.pedidos.find(x => x.id === r.id) || r; };
+    pr.total = totalPed(pr); const r = await DB.save("pedidos", pr); VD.lineas = []; VD.desc = null; VD.modoPres = false; VD.cliId = null; VD.retiro = ""; guardarVD(); await cargarTodo(); refrescarVender(true); cerrarModal(); return D.pedidos.find(x => x.id === r.id) || r; };
   $("#pr-imp").onclick = async () => { const p = await guardar(); $("#imprimir").innerHTML = htmlPresupuesto(p); window.print(); toast("Presupuesto guardado"); };
   $("#pr-wa").onclick = async () => { const tel = $("#pr-t").value.trim(); const p = await guardar(); if (tel) abrirWA(tel, textoPresupuesto(p)); else { await copiar(textoPresupuesto(p)); toast("Presupuesto copiado: pegalo en el chat"); } };
 }
 function listaPresupuestos() {
   const ps = D.pedidos.filter(p => p.estado === "presupuesto").sort((a, b) => (b.creado || "").localeCompare(a.creado || ""));
-  abrirModal("Presupuestos guardados", ps.length ? `<div class="caja">${ps.map(p => { const vence = new Date(new Date(p.creado).getTime() + num(p.validez || 7) * 864e5); const vencido = vence < new Date();
+  abrirModal("Presupuestos guardados", `<button class="vd-btn vd-azul" id="pres-n" style="width:100%;margin-bottom:12px">+ Nuevo presupuesto</button><p class="sub" style="margin:0 0 10px">Se guardan 3 meses; después se borran solos.</p>` + (ps.length ? `<div class="caja">${ps.map(p => { const vence = new Date(new Date(p.creado).getTime() + num(p.validez || 7) * 864e5); const vencido = vence < new Date();
     return `<div class="pres-fila"><div><b>N.º ${esc(p.numero || "")} · ${esc(p.cliente_nombre || "Sin nombre")}</b><span class="sub">${fecha(p.creado)} · ${(p.items || []).length} artículos · ${vencido ? '<span class="neg">vencido</span>' : "vale hasta " + fecha(vence.toISOString())}</span></div><b class="num" style="font-size:20px">${plata(p.total)}</b>
-      <div class="pres-b"><button class="vd-btn vd-verde" data-pres="cuenta" data-id="${p.id}">Pasar a la cuenta</button><button class="vd-btn vd-claro" data-pres="imp" data-id="${p.id}">Imprimir</button>${p.cliente_tel ? `<button class="vd-btn vd-claro" data-pres="wa" data-id="${p.id}">WhatsApp</button>` : ""}<button class="vd-btn vd-texto" style="color:var(--rojo)" data-pres="del" data-id="${p.id}">Borrar</button></div></div>`; }).join("")}</div>` : `<div class="vacio">No hay presupuestos guardados.</div>`, `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`, true);
+      <div class="pres-b"><button class="vd-btn vd-verde" data-pres="cuenta" data-id="${p.id}">✓ Lo aceptó: cargarlo como venta</button><button class="vd-btn vd-claro" data-pres="imp" data-id="${p.id}">Imprimir</button>${p.cliente_tel ? `<button class="vd-btn vd-claro" data-pres="wa" data-id="${p.id}">WhatsApp</button>` : ""}<button class="vd-btn vd-texto" style="color:var(--rojo)" data-pres="del" data-id="${p.id}">Borrar</button></div></div>`; }).join("")}</div>` : `<div class="vacio">No hay presupuestos guardados.</div>`), `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`, true);
+  $("#pres-n").onclick = () => { if (VD.lineas.length && !confirm("La cuenta actual se borra para empezar el presupuesto. ¿Seguimos?")) return; VD.lineas = []; VD.desc = null; VD.presId = null; VD.modoPres = true; VD.pago = null; guardarVD(); cerrarModal(); A.vista = "vender"; pintarPanel(); toast("Agregá los artículos del presupuesto"); };
   $$("[data-pres]").forEach(b => b.onclick = async () => { const p = D.pedidos.find(x => x.id === b.dataset.id), a = b.dataset.pres;
     if (a === "imp") { $("#imprimir").innerHTML = htmlPresupuesto(p); window.print(); }
     if (a === "wa") abrirWA(p.cliente_tel, textoPresupuesto(p));
@@ -3246,6 +3277,7 @@ Object.assign(X, {
   "devolver": el => devolverArticulos(D.pedidos.find(p => p.id === el.dataset.id)),
   "pres-nuevo": () => nuevoPresupuesto(),
   "pres-lista": () => listaPresupuestos(),
+  "pres-cancelar": () => { VD.modoPres = false; guardarVD(); refrescarVender(true); },
   "vd-desc": () => pedirDescuento(),
   "vd-desc-quitar": () => { VD.desc = null; guardarVD(); refrescarVender(true); },
   "us-nuevo": () => edUsuario(null),
@@ -3565,8 +3597,7 @@ function sumarUno(k) {
   const [uk, f] = (r.uni ? opcionesUnidad(r) : [["u", 1]])[0];
   let l = VD.lineas.find(x => x.k === r.k && (x.uni || "u") === uk);
   if (l) l.cant = Math.round((l.cant + 1) * 1000) / 1000; else { l = { k: r.k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: r.titulo, cant: 1, uni: uk, f, casaId: r.casa?.id || null, precio: null }; VD.lineas.push(l); }
-  l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; guardarVD();
-  $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop();
+  l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; limpiarBusqueda();
   $$(`[data-encuenta="${CSS.escape(k)}"]`).forEach(b => { const n = enCuenta(k); b.textContent = n ? `${fmtCant(n, "u")} en la cuenta` : ""; b.closest(".vd-fila")?.classList.toggle("en", !!n); });
   const lin = $$(".vd-linea")[VD.lineas.indexOf(l)]; if (lin) { lin.classList.remove("flash"); void lin.offsetWidth; lin.classList.add("flash"); }
 }
@@ -3673,7 +3704,43 @@ function cuentasGuia(fila, colPrecio, hojaCel) {
 X["vd-alt"] = el => { const r = rDeK(el.dataset.k); const a = r?.alts?.[+el.dataset.i]; if (!a) return;
   const k = r.k + "#" + el.dataset.i; let l = VD.lineas.find(x => x.k === k);
   if (l) l.cant = Math.round((l.cant + 1) * 1000) / 1000; else { l = { k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: `${r.titulo} (${a.e || "otro precio"})`, cant: 1, uni: "u", f: 1, casaId: r.casa?.id || null, precio: a.p, fijo: true }; VD.lineas.push(l); }
-  if (VD.pago === "listo") VD.pago = null; guardarVD(); $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop(); toast(`${a.e || "Otro precio"}: ${plata2(a.p)}`); };
+  if (VD.pago === "listo") VD.pago = null; limpiarBusqueda(); toast(`${a.e || "Otro precio"}: ${plata2(a.p)}`); };
+
+/* Después de elegir un artículo: se borra lo escrito y la lista se pliega */
+function limpiarBusqueda() { VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const q = $("#vd-q"); if (q) { q.value = ""; q.focus(); } $(".vd-borrar")?.remove(); quietud(); }
+
+/* ---------- Volver ---------- */
+X.volver = () => { A.hist = A.hist || []; const v = A.hist.pop() || "vender"; A._volviendo = true; A.vista = v; pintarPanel(); scrollTo(0, 0); };
+
+/* ---------- Para quién es la venta (particular o empresa) y quién retiró ---------- */
+function htmlParaQuien() {
+  const c = VD.cliId && D.clientes.find(x => x.id === VD.cliId);
+  return `<div class="vd-quien"><button class="vd-pq" data-x="vd-cliente"><span>Para</span><b>${c ? esc(c.nombre) : "Consumidor final"}</b>${c?.tipo === "empresa" ? `<em>Empresa</em>` : ""}<i>Cambiar</i></button>
+    <label class="vd-ret"><span>Retiró</span><input type="text" data-c="vd-retiro" value="${esc(VD.retiro || "")}" placeholder="Nombre de quien se lo lleva"></label></div>`;
+}
+function elegirCliente() {
+  let q = "";
+  abrirModal("¿Para quién es?", `<div class="pila vd-form"><input type="search" id="ec-q" placeholder="Buscá cliente o empresa" style="font-size:18px;padding:13px">
+    <div id="ec-l" class="caja" style="max-height:320px;overflow:auto"></div>
+    <div class="g2"><button class="vd-btn vd-claro" id="ec-cf">Consumidor final</button><button class="vd-btn vd-verde" id="ec-nuevo">+ Cargar cliente o empresa</button></div></div>`, `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`);
+  $(".modal").classList.add("vd-modal");
+  const pinta = () => { const ws = norm(q).split(/\s+/).filter(Boolean); const cs = D.clientes.filter(c => ws.every(w => norm(c.nombre + " " + (c.cuit || "") + " " + (c.notas || "")).includes(w))).sort((a, b) => (b.tipo === "empresa") - (a.tipo === "empresa") || a.nombre.localeCompare(b.nombre)).slice(0, 60);
+    $("#ec-l").innerHTML = cs.length ? cs.map(c => `<button class="ec-f" data-ec="${c.id}"><span class="ec-i ${c.tipo === "empresa" ? "emp" : ""}">${c.tipo === "empresa" ? "🏢" : esc(c.nombre.trim()[0] || "?")}</span><span><b>${esc(c.nombre)}</b><small>${c.tipo === "empresa" ? "Empresa" : "Particular"}${c.cuit ? " · " + esc(c.cuit) : ""}${deudaDe(c) > 0 ? ` · <span class="neg">debe ${plata(deudaDe(c))}</span>` : ""}</small></span></button>`).join("") : `<div class="vacio" style="padding:14px">No hay nadie con ese nombre. Cargalo con el botón de abajo.</div>`;
+    $$("[data-ec]").forEach(b => b.onclick = () => { VD.cliId = b.dataset.ec; guardarVD(); cerrarModal(); refrescarVender(true); }); };
+  $("#ec-q").oninput = e => { q = e.target.value; pinta(); };
+  $("#ec-cf").onclick = () => { VD.cliId = null; guardarVD(); cerrarModal(); refrescarVender(true); };
+  $("#ec-nuevo").onclick = () => edCliente(null, r => { VD.cliId = r?.id || D.clientes[D.clientes.length - 1]?.id; guardarVD(); refrescarVender(true); });
+  pinta(); setTimeout(() => $("#ec-q").focus(), 30);
+}
+X["vd-cliente"] = () => elegirCliente();
+{ const _iv = inputVender; inputVender = function (el, c) { if (c === "vd-retiro") { VD.retiro = el.value; guardarVD(); return true; } return _iv(el, c); }; }
+
+/* ---------- Presupuestos: se borran solos a los 3 meses ---------- */
+let _presLimpios = false;
+async function limpiarPresupuestos() { if (_presLimpios || !esDueno()) return; _presLimpios = true;
+  const lim = new Date(Date.now() - 90 * 864e5).toISOString(); const viejos = D.pedidos.filter(p => p.estado === "presupuesto" && (p.creado || "") < lim);
+  for (const p of viejos) await DB.del("pedidos", p.id); if (viejos.length) await cargarTodo(); }
+{ const _pt = pintarTop; pintarTop = function () { _pt(); limpiarPresupuestos(); }; }
 
 /* =====================================================================
    6) ARRANQUE
