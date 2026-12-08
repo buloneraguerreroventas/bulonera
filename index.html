@@ -1040,6 +1040,43 @@ body:not(.en-panel) #top-verde{display:none!important}
 .vh-pie .vd-btn{min-height:38px;font-size:14.5px}
 .vd-ok .vd-ok-ic{color:#fff;font-size:18px}
 
+/* ===== Finanzas ===== */
+.fn-mes{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.fn-mes h1{margin:0;font-size:34px;min-width:280px;text-align:center}
+.fn-nav{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;font-size:30px;font-weight:700;color:var(--verde)}
+.fn-nav:disabled{opacity:.3}
+.fn-cuenta{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.fn-k{flex:1;min-width:170px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.fn-k span{font-size:14px;color:var(--gris);font-weight:600}.fn-k b{font-size:26px;font-weight:800}.fn-k small{font-size:13px;color:var(--gris)}
+.fn-k.fn-mas b{color:var(--verde)}
+.fn-k.fn-neto{background:var(--verde);border-color:var(--verde)}.fn-k.fn-neto *{color:#fff!important}.fn-k.fn-neto b{font-size:32px}
+.fn-k.fn-neg{background:#FBEDEE;border-color:#EBC3C6}.fn-k.fn-neg b{color:var(--rojo)}
+.fn-op{align-self:center;font-size:28px;font-weight:800;color:var(--gris)}
+.fn-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:1000px){.fn-cols{grid-template-columns:1fr}.fn-op{display:none}}
+.fn-ayuda{margin:0;padding:0 18px 8px;font-size:14px}
+.fn-f{display:grid;grid-template-columns:minmax(0,1fr) 150px 110px 36px;gap:10px;align-items:center;padding:8px 18px;border-top:1px solid var(--linea-2)}
+.fn-v .fn-f{grid-template-columns:minmax(0,1fr) 120px 44px 36px}
+.fn-n{font-size:16px;font-weight:600;text-align:left;background:none;border:0;padding:0;color:var(--tinta)}
+.fn-n small{color:var(--gris);font-weight:500}
+.fn-in{display:flex;align-items:center;gap:4px;border:1.5px solid var(--linea);border-radius:10px;padding:0 10px;background:#fff}
+.fn-in span{color:var(--gris)}.fn-in input{border:0;width:100%;font-size:17px;font-weight:700;padding:8px 0;text-align:right;outline:none;background:transparent}
+.fn-in:focus-within{border-color:var(--verde-2)}
+.fn-est{font-size:12.5px;color:var(--gris)}
+.fn-mini{width:34px;height:34px;border-radius:8px;border:0;background:transparent;color:var(--gris);font-size:20px;font-weight:800}
+.fn-mini:hover{background:#F1EFEA}
+.fn-vt{text-align:right;font-size:17px}
+.fn-add{width:42px;height:42px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:24px;font-weight:700;box-shadow:0 3px 0 #0F3A24}
+.fn-mov{list-style:none;margin:0;padding:0 18px 10px 30px;background:#FAFAF8}
+.fn-mov li{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:10px;padding:6px 0;font-size:14.5px;border-bottom:1px dashed var(--linea-2)}
+.fn-tot{display:flex;justify-content:space-between;padding:14px 18px;border-top:2px solid var(--tinta);font-size:17px}.fn-tot b{font-size:21px}
+/* secciones de una lista */
+.sec-caja{margin:6px 0 16px}
+.sec-cab{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:14px 16px;text-align:left}
+.sec-cab b{font-size:17px}.sec-cab span{color:var(--gris);font-size:14.5px}
+.sec-tbl input.sec-in{width:90px;padding:6px 8px;font-size:15px}
+.sec-tbl select{padding:6px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -1584,11 +1621,11 @@ const ESTADOS = { nuevo: "Nuevo", confirmado: "Confirmado", pagado: "Pagado", en
 const MEDIOS = ["Efectivo", "Transferencia", "Mercado Pago", "Débito", "Crédito"];
 const CAT_G = ["Compra de mercadería", "Flete / envíos", "Alquiler", "Servicios", "Impuestos", "Sueldos", "Publicidad", "Otros gastos"];
 const CAT_I = ["Otros ingresos", "Aporte de capital"];
-const VISTAS = [["vender", "Vender", IC.mostr], ["stock", "Cargar stock", IC.inv], ["faltantes", "Lista de pedido", IC.pedidos], ["clientes", "Clientes", I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/>', 18)], ["resumen", "Resumen", IC.inicio], ["pedidos", "Pedidos online", IC.pedidos], ["productos", "Productos y stock", IC.prod], ["inventario", "Inventario", IC.inv], ["etiquetas", "Etiquetas", IC.etq], ["familias", "Familias y fichas", IC.fam], ["casas", "Casas y listas", IC.casas], ["caja", "Ventas y caja", IC.caja], ["ajustes", "Ajustes", IC.ajustes]];
+const VISTAS = [["vender", "Vender", IC.mostr], ["finanzas", "Finanzas", I('<path d="M4 19h16M6 16V9M10 16V6M14 16v-4M18 16V8"/>', 18)], ["stock", "Cargar stock", IC.inv], ["faltantes", "Lista de pedido", IC.pedidos], ["clientes", "Clientes", I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/>', 18)], ["resumen", "Resumen", IC.inicio], ["pedidos", "Pedidos online", IC.pedidos], ["productos", "Productos y stock", IC.prod], ["inventario", "Inventario", IC.inv], ["etiquetas", "Etiquetas", IC.etq], ["familias", "Familias y fichas", IC.fam], ["casas", "Casas y listas", IC.casas], ["caja", "Ventas y caja", IC.caja], ["ajustes", "Ajustes", IC.ajustes]];
 let TK = ls.get("bg-ticket", { lineas: [], cliente: "" });
 
 async function cargarTodo() {
-  const ts = ["familias", "productos", "proveedores", "lista_precios", "pedidos", "movimientos", "faltantes", "clientes", "cajas"];
+  const ts = ["familias", "productos", "proveedores", "lista_precios", "pedidos", "movimientos", "faltantes", "clientes", "cajas", "finanzas"];
   const rs = await Promise.all(ts.map(t => DB.all(t, false)));
   ts.forEach((t, i) => D[t] = rs[i]);
   D.familias.sort((a, b) => (a.orden || 0) - (b.orden || 0));
@@ -1643,7 +1680,7 @@ function pintarPanel() {
     setInterval(() => { const r = $("#tv-hora"); if (r) r.textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }); }, 20000); }
   pintarTop();
   pintarLat(); avisoRed();
-  const V = { stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
+  const V = { finanzas: pFinanzas, stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
   A.hist = A.hist || []; if (A._ult && A._ult !== A.vista && !A._volviendo) { A.hist.push(A._ult); if (A.hist.length > 20) A.hist.shift(); } A._ult = A.vista; A._volviendo = false;
   const atras = A.hist[A.hist.length - 1] || "vender", nomAtras = (VISTAS.find(v => v[0] === atras) || [, "Vender"])[1];
   $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + (A.vista !== "vender" ? `<div class="barra-volver"><button class="volver" data-x="volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver<span>a ${esc(nomAtras)}</span></button>${atras !== "vender" ? `<button class="volver-ventas" data-x="ir-ventas">VENTAS</button>` : ""}</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
@@ -2052,13 +2089,13 @@ function pCasaDet(c) {
   let l = D.lista_precios.filter(x => x.proveedor_id === c.id && q.every(w => norm(x.codigo_prov + " " + x.descripcion).includes(w)));
   if (A.casaF === "sin") l = l.filter(x => !x.producto_id); if (A.casaF === "con") l = l.filter(x => x.producto_id); if (A.casaF === "cambio") l = l.filter(x => x.costo_anterior != null && num(x.costo_anterior) !== num(x.costo));
   const tot = l.length; A._lote = l.filter(x => !x.producto_id); A._filtradas = l; l = l.slice(0, 300);
-  return `<div class="migas" style="margin-bottom:6px"><button class="b-link" data-x="casa" data-id="">‹ Casas</button></div>` + cab(`Casa · ${c.descuento ? `bonificación ${c.descuento}%` : "sin bonificación"} · ${c.suma_iva ? "lista sin IVA" : "lista con IVA"}`, esc(c.nombre), `<button class="b b-3" data-x="ed-casa" data-id="${c.id}">Condiciones</button><button class="b b-1" data-x="importar" data-id="${c.id}">Importar lista (Excel o PDF)</button>`) + `
+  return `<div class="migas" style="margin-bottom:6px"><button class="b-link" data-x="casa" data-id="">‹ Casas</button></div>` + cab(`Casa · ${c.descuento ? `bonificación ${c.descuento}%` : "sin bonificación"} · ${c.suma_iva ? "lista sin IVA" : "lista con IVA"}`, esc(c.nombre), `<button class="b b-3" data-x="ed-casa" data-id="${c.id}">Condiciones</button><button class="b b-1" data-x="importar" data-id="${c.id}">Importar lista (Excel o PDF)</button>`) + `${htmlSecciones(c)}
   <div class="barra"><input type="search" placeholder="Buscar en la lista…" data-c="casaBusq" value="${esc(A.casaBusq)}" id="casa-busq"><div class="seg">${[["todas", "Todas"], ["sin", "Sin vincular"], ["con", "Vinculadas"], ["cambio", "Cambiaron de precio"]].map(([k, n]) => `<button data-x="casaF" data-v="${k}" aria-pressed="${A.casaF === k}">${n}</button>`).join("")}</div><span class="sub" style="margin-left:auto">${tot.toLocaleString("es-AR")} fila${tot === 1 ? "" : "s"}${tot > 300 ? " · mostrando 300: usá el buscador" : ""}</span>${A._lote.length && (A.casaBusq || A._lote.length <= 300) ? `<button class="b b-2 b-sm" data-x="lote">Crear productos con estas ${A._lote.length} sin vincular</button>` : ""}</div>
   <div class="barra"><span class="sub">Se vende por:</span><select id="uni-masiva" style="width:auto"><option value="">— cambiar a todas las de esta búsqueda —</option>${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><button class="b b-3 b-sm" data-x="uni-masiva">Aplicar a las ${tot}</button></div>
-  <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th>Se vende por</th><th class="n">Lista</th><th class="n">Antes</th><th class="n">Costo real</th><th>Producto</th></tr></thead><tbody>
+  <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th>Se vende por</th><th class="n">Lista</th><th class="n">Antes</th><th class="n">Costo real</th><th class="n">Precio de venta</th><th>En mis productos</th></tr></thead><tbody>
   ${l.map(x => { const p = x.producto_id ? prod(x.producto_id) : null; const vari = x.costo_anterior != null && num(x.costo_anterior) ? (num(x.costo) - num(x.costo_anterior)) / num(x.costo_anterior) * 100 : null;
-    const un = unidadFila(x); return `<tr><td><b>${esc(x.codigo_prov)}</b></td><td>${esc(x.descripcion)}</td><td><select data-c="uni-fila" data-id="${x.id}" style="width:auto;padding:5px 6px;font-size:13.5px">${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}" ${un.base === k ? "selected" : ""}>${n}${k === "caja" && un.base === "caja" && un.pack ? " x" + un.pack : ""}</option>`).join("")}</select></td><td class="n">${plata2(x.costo)}</td><td class="n">${x.costo_anterior != null ? `${plata2(x.costo_anterior)}${vari ? `<div class="sub ${vari > 0 ? "neg" : "pos"}">${vari > 0 ? "+" : ""}${pct(vari)}</div>` : ""}` : "—"}</td><td class="n">${plata2(costoEf(x))}</td>
-    <td style="white-space:nowrap">${p ? `<button class="b-link" data-x="ed-prod" data-id="${p.id}">${esc(p.codigo)}</button>` : `<button class="b b-2 b-sm" data-x="crear-de-lista" data-id="${x.id}">Crear producto</button> <button class="b b-3 b-sm" data-x="vincular" data-id="${x.id}">Vincular</button>`}</td></tr>`; }).join("") || `<tr><td colspan="7" class="vacio">${D.lista_precios.some(x => x.proveedor_id === c.id) ? "Nada con ese filtro." : "Todavía no importaste la lista de esta casa."}</td></tr>`}
+    const un = unidadFila(x); return `<tr><td><b>${esc(x.codigo_prov)}</b></td><td>${esc(x.descripcion)}</td><td><select data-c="uni-fila" data-id="${x.id}" style="width:auto;padding:5px 6px;font-size:13.5px">${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}" ${un.base === k ? "selected" : ""}>${n}${k === "caja" && un.base === "caja" && un.pack ? " x" + un.pack : ""}</option>`).join("")}</select></td><td class="n">${plata2(x.costo)}</td><td class="n">${x.costo_anterior != null ? `${plata2(x.costo_anterior)}${vari ? `<div class="sub ${vari > 0 ? "neg" : "pos"}">${vari > 0 ? "+" : ""}${pct(vari)}</div>` : ""}` : "—"}</td><td class="n">${plata2(costoEf(x))}</td><td class="n">${(v => v != null ? plata2(v) : "—")(precioFila(x))}<div class="sub" style="font-size:12.5px">${origenPrecio(x)}</div></td>
+    <td style="white-space:nowrap">${p ? `<button class="b-link" data-x="ed-prod" data-id="${p.id}">${esc(p.codigo)}</button>` : `<button class="b b-2 b-sm" data-x="crear-de-lista" data-id="${x.id}" title="Lo agrega a tus productos para la tienda online, etiquetas y stock">Pasar a mis productos</button> <button class="b b-3 b-sm" data-x="vincular" data-id="${x.id}" title="Si ya lo tenés cargado con otro nombre, lo unís para que tome este precio">Ya lo tengo</button>`}</td></tr>`; }).join("") || `<tr><td colspan="7" class="vacio">${D.lista_precios.some(x => x.proveedor_id === c.id) ? "Nada con ese filtro." : "Todavía no importaste la lista de esta casa."}</td></tr>`}
   </tbody></table></div>`;
 }
 function edCasa(c0) {
@@ -2658,9 +2695,18 @@ function poolVender() {
   else D.lista_precios.filter(l => l.proveedor_id === VD.casa && l.costo != null).forEach(l => { const p = l.producto_id && prod(l.producto_id); out.push(p ? { ...rDeProd(p), casa: provDe(l.proveedor_id) } : rDeFila(l)); });
   return out;
 }
+/* Abreviaturas de las listas: «adh.» = adhesivo, «tca» = tuerca, «bce» = bronce, «c/» = con…
+   Una palabra buscada coincide si en la lista aparece abreviada (las primeras 3 letras o más) o con su abreviatura conocida. */
+const ABREV = { tuerca: ["tca", "tcas", "tue"], bronce: ["bce", "brce", "bc"], chapa: ["ch"], acero: ["ac", "acer"], con: ["c/"], sin: ["s/"], para: ["p/"], cabeza: ["cab", "cza"], galvanizado: ["galv", "glv"], zincado: ["zinc", "zn", "z"], hexagonal: ["hex", "hexag"], autoperforante: ["autop", "aut", "a/p"], autorroscante: ["autor", "a/r"], tornillo: ["torn", "tor", "tno"], arandela: ["arand", "ar"], redonda: ["red", "rdo"], fresada: ["fres", "frez", "fz"], plastico: ["plast", "pl"], inoxidable: ["inox", "ix"], madera: ["mad"], hembra: ["h"], macho: ["m"], adhesivo: ["adh"], pegamento: ["peg"], esferica: ["esf"], valvula: ["valv", "vlv"], manguera: ["mang"], abrazadera: ["abraz", "abr"], bateria: ["bat"], aluminio: ["alum", "al"], electrico: ["elec", "electr"], negro: ["neg", "ngo"], blanco: ["bco", "blco"], grande: ["gde", "gr"], chico: ["ch", "chc"], unidad: ["un", "u"], unidades: ["un", "uds"], paquete: ["paq", "pqt"], caja: ["cj"], metro: ["mt", "mts"], rollo: ["rll", "rol"], cilindrica: ["cil"], philips: ["ph"], allen: ["all"] };
+function abrevCoincide(r, w) {
+  if (w.length < 4 || /\d/.test(w)) return (ABREV[w] || []).some(a => r.txt.includes(" " + a + " ") || r.txt.includes(" " + a + ".") || r.txt.startsWith(a + " "));
+  const tk = r._tk || (r._tk = (" " + r.txt + " ").split(/[^a-zñ/]+/).filter(t => t.length >= 2));
+  if ((ABREV[w] || []).some(a => tk.includes(a))) return true;
+  return tk.some(t => t.length >= 3 && t.length < w.length && w.startsWith(t));
+}
 function resultadosVender() {
   const ws = normB(VD.q).split(" ").filter(Boolean); if (!ws.length) return poolVender();
-  const res = poolVender().filter(r => ws.every(w => r.txt.includes(w)));
+  const res = poolVender().filter(r => ws.every(w => r.txt.includes(w) || abrevCoincide(r, w)));
   const exactos = ws.map(w => new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\d/.,])"));
   return res.map((r, i) => ({ r, i, s: exactos.filter(re => re.test(r.txt)).length })).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.r);
 }
@@ -2924,7 +2970,7 @@ const PORTADAS = {
         { ic: "web", etq: "Publicados en la web", valor: act.filter(p => p.online).length, nota: "Los ven los clientes", tono: "azul", x: "prod-det", attrs: 'data-f="online"' },
         { ic: "alerta", etq: "Con poco stock", valor: bajos, nota: bajos ? "Para reponer" : "Todo bien", tono: bajos ? "ambar" : "gris", x: "prod-det", attrs: 'data-f="bajo"' },
         { ic: "plata", etq: "Sin precio", valor: sinp, nota: sinp ? "Falta la casa o el costo" : "Todos tienen precio", tono: sinp ? "rojo" : "gris", x: "prod-det", attrs: 'data-f="sinprecio"' }],
-      acciones: [{ ic: "mas", txt: "Cargar producto", x: "nuevo-prod", primario: true }, { ic: "caja2", txt: "Llegó mercadería", x: "ingreso" }, { ic: "refrescar", txt: "Actualizar precios", x: "recalc" }] }; },
+      acciones: [{ ic: "caja2", txt: "Llegó mercadería", x: "ingreso" }, { ic: "refrescar", txt: "Actualizar precios", x: "recalc" }] }; },
   inventario: () => { const f = Object.entries(INV.conteo).map(([id, n]) => ({ p: prod(id), n })).filter(x => x.p); const dif = f.filter(x => x.n !== x.p.stock).length;
     return { titulo: "Contar el stock", frase: "Con la pistola: escaneás cada producto o cajón y anotás cuántos hay. Al final lo pasás al sistema.", det: f.length ? "Seguir contando" : "Empezar a contar",
       tarjetas: [
@@ -3588,7 +3634,7 @@ PORTADAS.stock = () => { const c = capital(), gan = c.venta - c.costo;
       { ic: "caja2", etq: "Artículos con stock", valor: c.arts.toLocaleString("es-AR"), nota: c.sinCosto ? `${c.sinCosto} sin costo (no suman)` : "Todos con costo", tono: c.sinCosto ? "ambar" : "gris", x: "prod-det", attrs: 'data-f="todos"' },
       { ic: "caja", etq: "Cargado hoy", valor: plata(STK.hechos.reduce((a, h) => a + num(h.capital), 0)), nota: `${STK.hechos.length} carga${STK.hechos.length === 1 ? "" : "s"}`, tono: "gris", x: "det-abrir", attrs: 'data-v="stock"' }],
     extra: casas.length ? `<div class="stk-casas2">${casas.map(([id, v]) => { const pr = provDe(id); return `<div class="stk-c2" style="--cc:${pr ? colorCasa(pr) : "#5B6168"}"><span>${pr ? esc(pr.nombre) : "Cargados a mano"}</span><b class="num">${plata(Math.round(v))}</b></div>`; }).join("")}</div>` : "",
-    acciones: [{ ic: "lapiz", txt: "Cargar a mano (no está en listas)", x: "stk-manual" }, { ic: "barras", txt: "Contar con la pistola", x: "vista", attrs: 'data-v="inventario"' }] }; };
+    acciones: [{ ic: "lapiz", txt: "Cargar a mano (no está en listas)", x: "stk-manual" }, { ic: "mas", txt: "Producto nuevo con ficha completa", x: "nuevo-prod" }, { ic: "barras", txt: "Contar con la pistola", x: "vista", attrs: 'data-v="inventario"' }] }; };
 
 /* ---------- DEUDAS con artículos y a precio de hoy ---------- */
 const precioHoyItem = i => { const r = rDeK(i.k); if (!r || r.precio == null) return null; return precioUnidad(r, num(i.cant), num(i.f) || 1); };
@@ -3770,12 +3816,12 @@ const GRUPOS = [
   { n: "Mostrador", c: "#1E5C3A", vs: ["vender", "clientes", "faltantes"] },
   { n: "Stock", c: "#2F6F8F", vs: ["stock", "productos", "inventario", "etiquetas"] },
   { n: "Venta online", c: "#B4500A", vs: ["pedidos", "familias"] },
-  { n: "Plata y caja", c: "#1F2B4A", vs: ["caja", "resumen"] },
+  { n: "Plata y caja", c: "#1F2B4A", vs: ["caja", "finanzas", "resumen"] },
   { n: "Listas de precios", c: "#8B1E24", vs: ["casas"] },
   { n: "Configuración", c: "#5B6168", vs: ["ajustes"] },
 ];
 const ICONO_VISTA = { vender: "vender", clientes: "clientes", faltantes: "lista", productos: "productos", inventario: "pistola", etiquetas: "etiquetas", pedidos: "web", caja: "caja", resumen: "resumen" };
-const NOMBRE_MENU = { faltantes: "Lista de pedido", stock: "Cargar stock", productos: "Productos y precios", inventario: "Contar con la pistola", etiquetas: "Etiquetas", pedidos: "Pedidos de la web", familias: "Familias, fotos y fichas", caja: "Ventas y caja", resumen: "Resumen del negocio", casas: "Casas y sus listas", ajustes: "Ajustes" };
+const NOMBRE_MENU = { faltantes: "Lista de pedido", stock: "Cargar stock", productos: "Productos y precios", inventario: "Contar con la pistola", etiquetas: "Etiquetas", pedidos: "Pedidos de la web", familias: "Familias, fotos y fichas", caja: "Ventas y caja", finanzas: "Finanzas del mes", resumen: "Resumen del negocio", casas: "Casas y sus listas", ajustes: "Ajustes" };
 function gruposMenu() {
   const ok = k => esDueno() || VISTAS_VENDEDOR.includes(k);
   return GRUPOS.map(g => ({ ...g, vs: g.vs.filter(ok).map(k => { const v = VISTAS.find(x => x[0] === k); return v ? [k, NOMBRE_MENU[k] || v[1], IMG_MENU[ICONO_VISTA[k]] ? `<span class="mm-img" style="--img:url(${IMG_MENU[ICONO_VISTA[k]]})"></span>` : v[2]] : null; }).filter(Boolean) })).filter(g => g.vs.length);
@@ -3959,6 +4005,148 @@ function verVentasHoy() {
       <div class="vh-pie">${p.retiro ? `<span class="sub">Retiró: ${esc(p.retiro)}</span>` : "<span></span>"}<button class="vd-btn vd-claro" data-x="recibo" data-id="${p.id}">Ver recibo</button></div></div>`; }).join("")}</div>` : `<div class="vacio" style="padding:30px">Todavía no hay ventas hoy.</div>`, `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`, true);
 }
 X["ventas-hoy"] = () => verVentasHoy();
+
+/* =====================================================================
+   5i) FINANZAS DEL MES: ganancia de las ventas − gastos = lo que queda
+   · Fijos: se cargan una vez y se repiten cada mes (se pueden actualizar)
+   · Variables: cada monto que anotás se suma en el mes, con nota
+   ===================================================================== */
+const FIN_DEF = {
+  fijos: ["Luz local", "Luz casa", "Internet", "AVC", "Celular mami", "Celular papi", "Tarjeta COTO", "Tarjeta NARANJA", "Tarjeta HSBC", "Tarjeta VISA", "Patente"],
+  vars: ["COTO", "Supermercado", "Verdulería", "Carnicería / pollería", "Contador", "Salidas", "Combustible camioneta", "Combustible campo", "Regalos", "Vivero", "Comida perritos", "Gastos campo"],
+};
+const FN = { mes: hoy().slice(0, 7), abierta: null };
+const finCats = () => ({ fijos: [...(NEG.fin?.fijos || FIN_DEF.fijos)], vars: [...(NEG.fin?.vars || FIN_DEF.vars)] });
+const nombreMes = m => { const [a, b] = m.split("-").map(Number); const s = new Date(a, b - 1, 1).toLocaleDateString("es-AR", { month: "long", year: "numeric" }); return s[0].toUpperCase() + s.slice(1); };
+const mesMas = (m, d) => { const [a, b] = m.split("-").map(Number); const x = new Date(a, b - 1 + d, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; };
+const finFilas = () => D.finanzas || [];
+/* El fijo de un mes: el que se cargó ese mes, o si no, el último que se cargó antes */
+function fijoDe(cat, mes) {
+  const f = finFilas().filter(x => x.tipo === "fijo" && x.cat === cat && x.mes <= mes).sort((a, b) => b.mes.localeCompare(a.mes))[0];
+  return f ? { monto: num(f.monto), propio: f.mes === mes, fila: f } : { monto: 0, propio: false, fila: null };
+}
+const varsDe = (cat, mes) => finFilas().filter(x => x.tipo === "var" && x.cat === cat && x.mes === mes).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+function cuentasMes(mes) {
+  const ven = vendidas().filter(p => (diaLocal(p.pagado_en) || "").slice(0, 7) === mes);
+  const ganancia = ven.reduce((a, p) => a + num(p.ganancia), 0), vendido = ven.reduce((a, p) => a + num(p.total), 0);
+  const local = D.movimientos.filter(m => m.tipo === "egreso" && (m.fecha || "").slice(0, 7) === mes && m.categoria !== "Compra de mercadería").reduce((a, m) => a + num(m.monto), 0);
+  const cs = finCats();
+  const fijos = cs.fijos.reduce((a, c) => a + fijoDe(c, mes).monto, 0);
+  const vars = cs.vars.reduce((a, c) => a + varsDe(c, mes).reduce((s, x) => s + num(x.monto), 0), 0);
+  return { vendido, ganancia, local, fijos, vars, neto: ganancia - local - fijos - vars, nVentas: ven.length };
+}
+
+function pFinanzas() {
+  const m = FN.mes, k = cuentasMes(m), cs = finCats(), esHoy = m === hoy().slice(0, 7);
+  const tarj = (etq, val, nota, cls = "") => `<div class="fn-k ${cls}"><span>${etq}</span><b class="num">${val}</b>${nota ? `<small>${nota}</small>` : ""}</div>`;
+  return `<div class="fn">
+  <div class="fn-mes"><button class="fn-nav" data-x="fn-mes" data-d="-1" aria-label="Mes anterior">‹</button><h1>${nombreMes(m)}</h1><button class="fn-nav" data-x="fn-mes" data-d="1" aria-label="Mes siguiente" ${esHoy ? "disabled" : ""}>›</button>${esHoy ? "" : `<button class="b b-3 b-sm" data-x="fn-hoy">Ir a este mes</button>`}</div>
+  <div class="fn-cuenta">
+    ${tarj("Ganancia de las ventas", plata(k.ganancia), `${k.nVentas} venta${k.nVentas === 1 ? "" : "s"} · se vendió ${plata(k.vendido)}`, "fn-mas")}
+    <span class="fn-op">−</span>${tarj("Gastos fijos", plata(k.fijos), "Luz, internet, tarjetas…")}
+    <span class="fn-op">−</span>${tarj("Gastos variables", plata(k.vars), "Super, combustible, salidas…")}
+    <span class="fn-op">−</span>${tarj("Gastos del local", plata(k.local), "Los anotados en la caja")}
+    <span class="fn-op">=</span>${tarj(k.neto >= 0 ? "Ganancia neta" : "Faltó", plata(Math.abs(k.neto)), "Lo que queda en el mes", k.neto >= 0 ? "fn-neto" : "fn-neg")}
+  </div>
+  <div class="fn-cols">
+    <section class="caja fn-sec"><div class="caja-h"><h2>Gastos fijos</h2><div class="der"><button class="b b-3 b-sm" data-x="fn-cat" data-t="fijos">+ Agregar</button></div></div>
+      <p class="sub fn-ayuda">Se cargan una vez y se repiten todos los meses. Si cambia el monto, lo corregís y queda desde este mes.</p>
+      <div class="fn-lista">${cs.fijos.map(c => { const f = fijoDe(c, m); return `<div class="fn-f"><span class="fn-n">${esc(c)}</span>
+        <label class="fn-in"><span>$</span><input type="text" inputmode="decimal" data-c="fn-fijo" data-cat="${esc(c)}" value="${f.monto ? f.monto.toLocaleString("es-AR") : ""}" placeholder="0"></label>
+        <span class="fn-est">${f.fila && !f.propio ? "como el mes pasado" : f.propio ? "actualizado" : ""}</span>
+        <button class="fn-mini" data-x="fn-catmenu" data-t="fijos" data-cat="${esc(c)}" aria-label="Cambiar o borrar ${esc(c)}">⋯</button></div>`; }).join("")}</div>
+      <div class="fn-tot"><span>Total fijos</span><b class="num">${plata(k.fijos)}</b></div></section>
+    <section class="caja fn-sec"><div class="caja-h"><h2>Gastos variables</h2><div class="der"><button class="b b-3 b-sm" data-x="fn-cat" data-t="vars">+ Agregar</button></div></div>
+      <p class="sub fn-ayuda">Cada vez que gastás, tocá <b>+</b> y anotá el monto. Se va sumando en el mes.</p>
+      <div class="fn-lista">${cs.vars.map(c => { const xs = varsDe(c, m), t = xs.reduce((a, x) => a + num(x.monto), 0), ab = FN.abierta === c;
+        return `<div class="fn-v ${ab ? "ab" : ""}"><div class="fn-f"><button class="fn-n fn-abre" data-x="fn-abrir" data-cat="${esc(c)}" ${xs.length ? "" : "disabled"}>${esc(c)}${xs.length ? ` <small>(${xs.length}) ${ab ? "▴" : "▾"}</small>` : ""}</button><b class="num fn-vt">${t ? plata(t) : "—"}</b>
+          <button class="fn-add" data-x="fn-gasto" data-cat="${esc(c)}" aria-label="Anotar gasto en ${esc(c)}">+</button><button class="fn-mini" data-x="fn-catmenu" data-t="vars" data-cat="${esc(c)}" aria-label="Cambiar o borrar ${esc(c)}">⋯</button></div>
+          ${ab ? `<ul class="fn-mov">${xs.map(x => `<li><span>${fecha(x.fecha)}</span><span>${esc(x.nota || "")}</span><b class="num">${plata(x.monto)}</b><button class="b-link" data-x="fn-gasto" data-cat="${esc(c)}" data-id="${x.id}">Cambiar</button></li>`).join("")}</ul>` : ""}</div>`; }).join("")}</div>
+      <div class="fn-tot"><span>Total variables</span><b class="num">${plata(k.vars)}</b></div></section>
+  </div></div>`;
+}
+
+async function guardarFin(row) { await DB.save("finanzas", row); D.finanzas = await DB.all("finanzas"); }
+function gastoVar(cat, id) {
+  const x = id ? finFilas().find(r => r.id === id) : { tipo: "var", cat, mes: FN.mes, fecha: FN.mes === hoy().slice(0, 7) ? hoy() : FN.mes + "-01", monto: "", nota: "" };
+  abrirModal(`${id ? "Cambiar" : "Anotar"} gasto · ${cat}`, `<div class="pila vd-form"><label class="f"><span>Monto $</span><input type="text" inputmode="decimal" id="fg-m" value="${x.monto ? num(x.monto).toLocaleString("es-AR") : ""}" style="font-size:30px;font-weight:800;text-align:center" placeholder="0"></label>
+    <label class="f"><span>Nota (opcional)</span><input type="text" id="fg-n" value="${esc(x.nota || "")}" placeholder="Ej.: compra del sábado"></label>
+    <label class="f"><span>Fecha</span><input type="date" id="fg-f" value="${esc(x.fecha || hoy())}"></label></div>`,
+    `${id ? `<button class="vd-btn vd-texto izq" style="color:var(--rojo)" id="fg-del">Borrar</button>` : ""}<button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-verde" id="fg-ok">Guardar</button>`);
+  $(".modal").classList.add("vd-modal");
+  $("#fg-m").oninput = e => { const d = e.target.value.replace(/[^\d,]/g, ""); const [e1, c1] = d.split(","); e.target.value = (e1 ? Number(e1).toLocaleString("es-AR") : "") + (c1 !== undefined ? "," + c1.slice(0, 2) : ""); };
+  setTimeout(() => $("#fg-m").focus(), 30);
+  const ok = async () => { const mo = num(String($("#fg-m").value).replace(/\./g, "").replace(",", ".")); if (!mo) return toast("Poné el monto");
+    const f = $("#fg-f").value || hoy(); await guardarFin({ ...x, monto: mo, nota: $("#fg-n").value.trim(), fecha: f, mes: f.slice(0, 7) }); FN.abierta = cat; cerrarModal(); pintarPanel(); toast(`Anotado en ${cat}: ${plata(mo)}`); };
+  $("#fg-ok").onclick = ok; $("#fg-m").onkeydown = e => { if (e.key === "Enter") ok(); };
+  if ($("#fg-del")) $("#fg-del").onclick = async () => { if (!(await confirmar(`¿Borrar este gasto de ${plata(x.monto)}?`))) return; await DB.del("finanzas", x.id); D.finanzas = await DB.all("finanzas"); cerrarModal(); pintarPanel(); };
+}
+async function guardarCats(cs) { NEG = { ...NEG, fin: cs }; await DB.saveNegocio(NEG); pintarPanel(); }
+async function menuCat(tipo, cat) {
+  abrirModal(cat, `<div class="pila vd-form"><label class="f"><span>Nombre</span><input type="text" id="fc-n" value="${esc(cat)}"></label></div>`,
+    `<button class="vd-btn vd-texto izq" style="color:var(--rojo)" id="fc-del">Borrar</button><button class="vd-btn vd-claro" data-x="cerrar">Cancelar</button><button class="vd-btn vd-verde" id="fc-ok">Guardar</button>`);
+  $(".modal").classList.add("vd-modal");
+  $("#fc-ok").onclick = async () => { const n = $("#fc-n").value.trim(); if (!n) return; const cs = finCats(); cs[tipo] = cs[tipo].map(c => c === cat ? n : c);
+    for (const r of finFilas().filter(r => r.cat === cat)) await DB.save("finanzas", { ...r, cat: n }); D.finanzas = await DB.all("finanzas"); cerrarModal(); await guardarCats(cs); };
+  $("#fc-del").onclick = async () => { if (!(await confirmar(`¿Borrar «${cat}» de la lista? Los montos ya anotados se borran también.`))) return; const cs = finCats(); cs[tipo] = cs[tipo].filter(c => c !== cat);
+    for (const r of finFilas().filter(r => r.cat === cat)) await DB.del("finanzas", r.id); D.finanzas = await DB.all("finanzas"); cerrarModal(); await guardarCats(cs); };
+}
+Object.assign(X, {
+  "fn-mes": el => { FN.mes = mesMas(FN.mes, +el.dataset.d); FN.abierta = null; pintarPanel(); },
+  "fn-hoy": () => { FN.mes = hoy().slice(0, 7); pintarPanel(); },
+  "fn-abrir": el => { FN.abierta = FN.abierta === el.dataset.cat ? null : el.dataset.cat; pintarPanel(); },
+  "fn-gasto": el => gastoVar(el.dataset.cat, el.dataset.id),
+  "fn-catmenu": el => menuCat(el.dataset.t, el.dataset.cat),
+  "fn-cat": async el => { const n = await dialogoPropio({ msg: el.dataset.t === "fijos" ? "Nombre del gasto fijo nuevo" : "Nombre del gasto variable nuevo", campo: true, si: "Agregar" }); if (!n || !n.trim()) return; const cs = finCats(); if (!cs[el.dataset.t].includes(n.trim())) cs[el.dataset.t].push(n.trim()); await guardarCats(cs); },
+});
+/* El monto fijo se guarda al salir del casillero */
+document.addEventListener("change", async e => {
+  const el = e.target; if (el.dataset?.c !== "fn-fijo") return;
+  const cat = el.dataset.cat, mo = num(String(el.value).replace(/\./g, "").replace(",", ".")), f = fijoDe(cat, FN.mes);
+  if (f.propio) await guardarFin({ ...f.fila, monto: mo }); else await guardarFin({ tipo: "fijo", cat, mes: FN.mes, fecha: FN.mes + "-01", monto: mo, nota: "" });
+  pintarPanel(); toast(`${cat}: ${plata(mo)} desde ${nombreMes(FN.mes).toLowerCase()}`);
+});
+document.addEventListener("keydown", e => { if (e.target?.dataset?.c === "fn-fijo" && e.key === "Enter") e.target.blur(); });
+
+/* =====================================================================
+   CUENTAS POR SECCIÓN de cada lista: qué se le sumó o quitó, y cambiarlo
+   ===================================================================== */
+const secDe = l => String(l.descripcion || "").split(" · ")[0].trim() || "General";
+const ovDe = l => { const o = provDe(l.proveedor_id)?.secciones?.[secDe(l)]; return o && (o.desc != null || o.iva != null || o.margen != null) ? o : null; };
+{ const _ce = costoEf, _pf = precioFila, _rf = rDeFila;
+  costoEf = l => { const o = ovDe(l); if (!o) return _ce(l); const c = provDe(l.proveedor_id) || {}; return num(l.costo) * (1 - num(o.desc ?? c.descuento) / 100) * ((o.iva ?? !!c.suma_iva) ? 1.21 : 1); };
+  precioFila = l => { const o = ovDe(l); if (!o) return _pf(l); const c = provDe(l.proveedor_id); return redondear(costoEf(l) * (1 + num(o.margen ?? margenCasa(c)) / 100)); };
+  rDeFila = l => { const r = _rf(l); if (ovDe(l)) { r.precio = precioFila(l); r.alts = null; r.etq = ""; r.guia = false; } return r; }; }
+function origenPrecio(l) {
+  const c = provDe(l.proveedor_id), o = ovDe(l);
+  if (o) return `sección: ${o.desc != null ? `bonif. ${pct(o.desc)} · ` : ""}${(o.iva ?? !!c?.suma_iva) ? "+IVA 21% · " : ""}margen ${pct(o.margen ?? margenCasa(c))}`;
+  if (!c?.calcula && l.precios?.length) { const m = l.precios[0].m; return `de tu Excel${m ? ` (+${pct((m - 1) * 100)})` : ""}`; }
+  return `margen de la casa ${pct(margenCasa(c))}`;
+}
+function htmlSecciones(c) {
+  const filas = D.lista_precios.filter(l => l.proveedor_id === c.id); if (!filas.length) return "";
+  const g = {}; filas.forEach(l => { const s = secDe(l); (g[s] = g[s] || []).push(l); });
+  const secs = Object.entries(g).sort((a, b) => b[1].length - a[1].length);
+  const ab = A.verSecs === c.id;
+  const fila = ([s, ls]) => { const o = c.secciones?.[s] || {}, tieneOv = o.desc != null || o.iva != null || o.margen != null;
+    const ms = ls.map(l => l.precios?.[0]?.m).filter(Boolean).sort((a, b) => a - b), med = ms.length ? ms[Math.floor(ms.length / 2)] : null;
+    const ahora = tieneOv ? "Cambiado acá" : (!c.calcula && med) ? `Excel: ${med >= 1 ? "+" : ""}${pct((med - 1) * 100)} sobre el precio de lista` : `Casa: margen ${pct(margenCasa(c))}`;
+    return `<tr><td><b>${esc(s)}</b><div class="sub">${ls.length} artículo${ls.length === 1 ? "" : "s"}</div></td><td>${ahora}</td>
+      <td><input type="text" inputmode="decimal" class="sec-in" data-c="sec" data-k="desc" data-s="${esc(s)}" value="${o.desc ?? ""}" placeholder="${c.descuento ?? 0}"></td>
+      <td><select data-c="sec" data-k="iva" data-s="${esc(s)}"><option value="" ${o.iva == null ? "selected" : ""}>Como la casa (${c.suma_iva ? "suma" : "no suma"})</option><option value="1" ${o.iva === true ? "selected" : ""}>Suma IVA 21%</option><option value="0" ${o.iva === false ? "selected" : ""}>No suma IVA</option></select></td>
+      <td><input type="text" inputmode="decimal" class="sec-in" data-c="sec" data-k="margen" data-s="${esc(s)}" value="${o.margen ?? ""}" placeholder="${(!c.calcula && med) ? "Excel" : margenCasa(c)}"></td>
+      <td>${tieneOv ? `<button class="b-link" data-x="sec-reset" data-s="${esc(s)}" data-id="${c.id}">Volver ${!c.calcula && med ? "al Excel" : "a la casa"}</button>` : ""}</td></tr>`; };
+  return `<div class="caja sec-caja"><button class="sec-cab" data-x="sec-ver" data-id="${c.id}" aria-expanded="${ab}"><b>Cuentas por sección</b><span>${secs.length} secciones · qué % se sumó o se quitó en cada una ${ab ? "▴" : "▾"}</span></button>
+    ${ab ? `<p class="sub" style="margin:0 16px 10px">Si dejás un casillero vacío, usa lo de tu Excel o lo de la casa. Si ponés un número, esa sección se calcula con lo que pusiste.</p><div class="tbl-w"><table class="tbl sec-tbl"><thead><tr><th>Sección</th><th>Ahora</th><th>Bonificación %</th><th>IVA</th><th>Margen %</th><th></th></tr></thead><tbody>${secs.map(fila).join("")}</tbody></table></div>` : ""}</div>`;
+}
+X["sec-ver"] = el => { A.verSecs = A.verSecs === el.dataset.id ? null : el.dataset.id; pintarPanel(); };
+X["sec-reset"] = async el => { const c = provDe(el.dataset.id); const s = { ...(c.secciones || {}) }; delete s[el.dataset.s]; c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast("Esa sección vuelve a como estaba"); };
+document.addEventListener("change", async e => {
+  const el = e.target; if (el.dataset?.c !== "sec" || !A.casa) return;
+  const c = provDe(A.casa); if (!c) return; const s = { ...(c.secciones || {}) }, o = { ...(s[el.dataset.s] || {}) }, k = el.dataset.k;
+  if (k === "iva") o.iva = el.value === "" ? null : el.value === "1"; else { const v = String(el.value).trim(); o[k] = v === "" ? null : num(v.replace(",", ".")); }
+  s[el.dataset.s] = o; c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast(`Sección «${el.dataset.s}» actualizada`);
+});
 
 /* =====================================================================
    6) ARRANQUE
