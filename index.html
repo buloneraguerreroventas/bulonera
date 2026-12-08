@@ -720,7 +720,7 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
   .tv-quien{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;background:rgba(0,0,0,.16);padding:6px 14px 6px 6px;border-radius:999px}
   .tv-quien i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--verde);display:grid;place-items:center;font-weight:800;text-transform:uppercase}
   .tv-reloj{text-align:right;line-height:1.1}.tv-reloj b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.tv-reloj small{display:block;font-size:14px;opacity:.8}.tv-reloj small::first-letter{text-transform:uppercase}
-  body.foco-vender .vd-der{top:166px;max-height:calc(100vh - 182px)}
+  
   .tv-dia{display:flex;align-items:stretch;gap:0;background:#fff;color:var(--tinta);border-bottom:1px solid var(--linea);padding:0 32px 0 20px;min-height:64px}
   .md-t{display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);padding-right:22px;margin-right:4px;border-right:3px solid var(--verde)}
   .md-d{display:flex;flex-direction:column;justify-content:center;padding:0 22px;border-right:1px solid var(--linea-2)}
@@ -875,7 +875,7 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .vd-busca input{font-family:'Inter',sans-serif}
 /* la cuenta ocupa toda la altura disponible */
 @media (min-width:981px){
-  body.foco-vender .vd-der{height:calc(100vh - 226px);max-height:none;top:190px}
+  body.foco-vender .vd-der{max-height:none}
   .vd-der .vd-lineas{flex:1 1 auto;min-height:0;overflow-y:auto}
   .vd-der .vd-lineas .vd-vacio{height:100%;display:flex;align-items:center;justify-content:center}
 }
@@ -920,6 +920,8 @@ button.pt-card:hover .pt-flecha{color:var(--c)}
 .ec-f b{display:block;font-size:16px}.ec-f small{font-size:13.5px;color:var(--gris)}
 .ec-i{width:38px;height:38px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;text-transform:uppercase}
 .ec-i.emp{background:#E7EAF1;font-size:19px}
+.t-dueno{display:inline-flex;align-items:center;gap:6px;opacity:.75}
+.t-dueno:hover{opacity:1}
 
 </style>
 </head>
@@ -1238,7 +1240,7 @@ function pintarMarcoTienda() {
     <div><h4>Cómo comprar</h4><p>1. Armá tu pedido acá</p><p>2. Te confirmamos stock y precio</p><p>3. Transferís y lo retirás o te lo enviamos</p></div>
     <div><h4>Pago</h4><p>Transferencia bancaria</p><p>Alias <b style="color:var(--tinta)">${esc(NEG.alias)}</b></p>${NEG.titular ? `<p>Titular: ${esc(NEG.titular)}</p>` : ""}</div>
     <div><h4>Contacto</h4>${NEG.direccion ? `<p>${esc(NEG.direccion)}</p>` : ""}${NEG.horario ? `<p>${esc(NEG.horario)}</p>` : ""}<p><a href="https://instagram.com/${esc(NEG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(NEG.instagram)}</a></p>${NEG.whatsapp ? `<p><a href="https://wa.me/${esc(NEG.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></p>` : ""}</div>
-  </div><div class="t-pie-b"><span>© ${new Date().getFullYear()} ${esc(NEG.nombre)}</span><a href="#admin">Acceso dueño</a></div>`;
+  </div><div class="t-pie-b"><span>© ${new Date().getFullYear()} ${esc(NEG.nombre)}</span></div>`;
   guardarCarrito();
 }
 function marcarNav(fid) { $$("#t-nav-in a").forEach(a => a.classList.toggle("act", a.dataset.fam === fid)); }
@@ -3597,9 +3599,11 @@ function sumarUno(k) {
   const [uk, f] = (r.uni ? opcionesUnidad(r) : [["u", 1]])[0];
   let l = VD.lineas.find(x => x.k === r.k && (x.uni || "u") === uk);
   if (l) l.cant = Math.round((l.cant + 1) * 1000) / 1000; else { l = { k: r.k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: r.titulo, cant: 1, uni: uk, f, casaId: r.casa?.id || null, precio: null }; VD.lineas.push(l); }
-  l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; limpiarBusqueda();
+  l.precio = precioUnidad(r, l.cant, f); if (VD.pago === "listo") VD.pago = null; guardarVD();
+  /* el + suma uno cada vez: la lista queda abierta; se limpia recién al escribir otra búsqueda */
+  $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop(); ajustarCuenta(); VD.limpiarAlEscribir = true;
   $$(`[data-encuenta="${CSS.escape(k)}"]`).forEach(b => { const n = enCuenta(k); b.textContent = n ? `${fmtCant(n, "u")} en la cuenta` : ""; b.closest(".vd-fila")?.classList.toggle("en", !!n); });
-  const lin = $$(".vd-linea")[VD.lineas.indexOf(l)]; if (lin) { lin.classList.remove("flash"); void lin.offsetWidth; lin.classList.add("flash"); }
+  const lin = $$(".vd-linea")[VD.lineas.indexOf(l)]; if (lin) { lin.classList.remove("flash"); void lin.offsetWidth; lin.classList.add("flash"); lin.scrollIntoView({ block: "nearest" }); }
 }
 Object.assign(X, {
   "vd-mas1": el => sumarUno(el.dataset.k),
@@ -3704,7 +3708,7 @@ function cuentasGuia(fila, colPrecio, hojaCel) {
 X["vd-alt"] = el => { const r = rDeK(el.dataset.k); const a = r?.alts?.[+el.dataset.i]; if (!a) return;
   const k = r.k + "#" + el.dataset.i; let l = VD.lineas.find(x => x.k === k);
   if (l) l.cant = Math.round((l.cant + 1) * 1000) / 1000; else { l = { k, tipo: r.tipo, id: r.id, codigo: r.codigo, titulo: `${r.titulo} (${a.e || "otro precio"})`, cant: 1, uni: "u", f: 1, casaId: r.casa?.id || null, precio: a.p, fijo: true }; VD.lineas.push(l); }
-  if (VD.pago === "listo") VD.pago = null; limpiarBusqueda(); toast(`${a.e || "Otro precio"}: ${plata2(a.p)}`); };
+  if (VD.pago === "listo") VD.pago = null; guardarVD(); $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop(); ajustarCuenta(); VD.limpiarAlEscribir = true; toast(`${a.e || "Otro precio"}: ${plata2(a.p)}`); };
 
 /* Después de elegir un artículo: se borra lo escrito y la lista se pliega */
 function limpiarBusqueda() { VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const q = $("#vd-q"); if (q) { q.value = ""; q.focus(); } $(".vd-borrar")?.remove(); quietud(); }
@@ -3741,6 +3745,20 @@ async function limpiarPresupuestos() { if (_presLimpios || !esDueno()) return; _
   const lim = new Date(Date.now() - 90 * 864e5).toISOString(); const viejos = D.pedidos.filter(p => p.estado === "presupuesto" && (p.creado || "") < lim);
   for (const p of viejos) await DB.del("pedidos", p.id); if (viejos.length) await cargarTodo(); }
 { const _pt = pintarTop; pintarTop = function () { _pt(); limpiarPresupuestos(); }; }
+
+/* Después de usar el +: al volver al buscador, lo escrito queda marcado y se reemplaza al tipear */
+document.addEventListener("focusin", e => { if (e.target.id === "vd-q" && VD.limpiarAlEscribir) { e.target.select(); VD.limpiarAlEscribir = false; } });
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#vd-q") && VD.limpiarAlEscribir) { setTimeout(() => { $("#vd-q")?.select(); VD.limpiarAlEscribir = false; }, 0); } });
+
+/* La cuenta siempre entra entera en la pantalla (se adapta a la altura de la cabecera) */
+function ajustarCuenta() {
+  const d = $(".vd-der"), t = $("#top-verde"); if (!d || A.vista !== "vender" || innerWidth < 981) { if (d) d.style.height = ""; return; }
+  const th = t ? t.offsetHeight : 0; d.style.top = (th + 16) + "px";
+  const arriba = Math.max(d.getBoundingClientRect().top, th + 16); d.style.height = Math.max(420, innerHeight - arriba - 16) + "px";
+}
+addEventListener("resize", ajustarCuenta); addEventListener("scroll", ajustarCuenta, { passive: true });
+{ const _pp = pintarPanel; pintarPanel = function () { _pp(); requestAnimationFrame(ajustarCuenta); }; }
+{ const _rv = refrescarVender; refrescarVender = function (...a) { _rv(...a); requestAnimationFrame(ajustarCuenta); }; }
 
 /* =====================================================================
    6) ARRANQUE
