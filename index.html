@@ -1131,6 +1131,49 @@ body:not(.en-panel) #top-verde{display:none!important}
 .gu-uso{font-style:normal;color:#C28A00;font-size:14px;margin-right:-2px}
 .gu-cat .gu-uso{color:#FFD866}
 
+.vd-borrar[hidden]{display:none!important}
+.vd-borrar{font-weight:800;letter-spacing:.05em;color:var(--rojo)!important;background:#FBEDEE!important;border:1.5px solid #EBC3C6!important}
+/* medidas: primer paso amarillo, largo en azul (para que se note que cambió) */
+.gu-lar{background:#E6ECF7;border-color:#9FB2D9;box-shadow:0 2px 0 #9FB2D9;color:#1B2A4A}
+.gu-t-lar{color:#2F4E8F!important}
+/* finanzas: carga rápida */
+.fn-v .fn-f{grid-template-columns:minmax(0,1fr) 110px 150px 44px 36px}
+.fn-rapido input{font-size:15px;font-weight:600}
+.fn-rapido input::placeholder{font-weight:500;font-size:13px}
+
+/* guía: elegido, apagado, encontrado */
+.gu-chip.gu-sel{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:0 2px 0 #0F3A24}
+.gu-lar.gu-sel{background:#2F4E8F;border-color:#2F4E8F;color:#fff;box-shadow:0 2px 0 #1B2A4A}
+.gu-apagado{opacity:.5;font-style:italic}
+.gu-listo{margin-top:6px;font-size:17px;font-weight:800;color:var(--verde)}
+.vd-encontrado .vd-fila2{background:#E6ECF7;box-shadow:inset 6px 0 0 #2F4E8F}
+.vd-encontrado .vd-fila2 .vd-t b{color:#1B2A4A}
+.vd-encontrado .vd-fila2:hover{background:#D5E0F3!important}
+
+/* ocultar la guía */
+.gu-ocultar{margin-left:auto;background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:6px 12px;font-size:14.5px;font-weight:700;color:var(--gris)}
+.gu-ocultar:hover{border-color:var(--gris);color:var(--tinta)}
+.gu-migas .gu-ocultar{margin-left:10px}
+.gu-t-cab{display:flex;align-items:center;gap:10px}
+.gu-mostrar{margin:4px 0 10px}.gu-mostrar button{background:none;border:0;color:var(--verde);font-weight:700;font-size:15px;text-decoration:underline;padding:4px 0}
+/* stock: sumar vs contar bien distintos */
+.stk-modo button{flex-direction:row;align-items:center;gap:14px}
+.stk-modo button>span{display:flex;flex-direction:column;gap:2px}
+.stk-modo button i{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:#EEF0EE;color:var(--gris)}
+.stk-modo .stk-m-sumar[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff;box-shadow:0 3px 0 #0F3A24}
+.stk-modo .stk-m-total[aria-pressed="true"]{background:#2F4E8F;border-color:#2F4E8F;color:#fff;box-shadow:0 3px 0 #1B2A4A}
+.stk-modo button[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
+.stk-modo button[aria-pressed="true"] i{background:#fff}
+.stk-modo .stk-m-sumar[aria-pressed="true"] i{color:var(--verde)}
+.stk-modo .stk-m-total[aria-pressed="true"] i{color:#2F4E8F}
+.stk-aviso{margin:-4px 0 14px;padding:10px 14px;border-radius:10px;font-size:16px;background:#E8F1EC;border-left:6px solid var(--verde);color:var(--tinta)}
+.stk-aviso.es-total{background:#E6ECF7;border-left-color:#2F4E8F}
+.stk-acc{flex:none;min-width:112px;text-align:center;padding:12px 14px;border-radius:12px;font-size:17px;font-weight:800;background:var(--verde);color:#fff;box-shadow:0 3px 0 #0F3A24}
+.stk-acc.es-total{background:#2F4E8F;box-shadow:0 3px 0 #1B2A4A}
+.stk-total .vd-busca{border-color:#2F4E8F}
+.vd-fila:has(.stk-acc){grid-template-columns:minmax(0,1fr) auto auto}
+@media (max-width:700px){.vd-fila:has(.stk-acc){grid-template-columns:minmax(0,1fr) auto}.stk-acc{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -2691,7 +2734,7 @@ function teclaCodigos(e) {
    ===================================================================== */
 let VD = ls.get("bg-vd", { casa: "todas", q: "", lineas: [] }); if (!VD.casa) VD.casa = "todas";
 VD.lineas = VD.lineas || []; VD.pago = null; VD.recibido = ""; VD.ver = 60;
-const guardarVD = () => ls.set("bg-vd", { casa: VD.casa, q: VD.q, lineas: VD.lineas, desc: VD.desc || null, presId: VD.presId || null, presNum: VD.presNum || null });
+const guardarVD = () => ls.set("bg-vd", { casa: VD.casa, q: VD.q, lineas: VD.lineas, desc: VD.desc || null, presId: VD.presId || null, presNum: VD.presNum || null, sinGuia: !!VD.sinGuia });
 
 /* Colores de las casas: para reconocerlas de un vistazo */
 const COLORES_CASA = ["#1E4D38", "#1B2A4A", "#8E1B22", "#9A6B12", "#5B3A7A", "#1F6B73", "#6B4A2E", "#4A6B1F", "#7A2E5B", "#2E4A7A"];
@@ -2737,7 +2780,8 @@ function margenCajaCasa(c) { return c?.margen_caja ?? c?.mayor_margen ?? NEG.mar
 function precioFila(l) { const c = provDe(l.proveedor_id); return redondear(costoEf(l) * (1 + num(margenCasa(c)) / 100)); }
 function precioFilaMayor(l) { const c = provDe(l.proveedor_id); if (!(c?.mayor_cant > 1) || c.mayor_margen == null) return null; return redondear(costoEf(l) * (1 + num(c.mayor_margen) / 100)); }
 function rDeProd(p) { const f = famDe(p), ce = costoElegido(p); return { k: "p:" + p.id, tipo: "p", id: p.id, titulo: armarTitulo(p), codigo: p.codigo, casa: ce?.prov || null, extra: [p.marca, p.ubicacion].filter(Boolean).join(" · "), precio: precioCalc(p), mayor: precioMayorCalc(p), mayorCant: f?.mayor_cant, stock: p.stock, uni: unidadProd(p), txt: normH([p.codigo, armarTitulo(p), p.marca, p.modelo, f?.nombre, (p.codigos || []).join(" "), Object.values(p.atributos || {}).join(" ")].join(" ")) }; }
-function rDeFila(l) { const c = provDe(l.proveedor_id); return { k: "l:" + l.id, tipo: "l", id: l.id, titulo: (l.descripcion || l.codigo_prov).trim(), codigo: l.codigo_prov, casa: c, extra: "", precio: precioFila(l), mayor: precioFilaMayor(l), mayorCant: c?.mayor_cant, stock: null, uni: unidadFila(l), txt: normH(l.codigo_prov + " " + l.descripcion) }; }
+function limpiarTit(t) { const ps = t.split(" · "); if (ps.length < 2) return t; const base = x => x.toLowerCase().split(/\s+/).slice(0, 2).join(" "); return ps.filter((x, i) => !(i + 1 < ps.length && base(ps[i + 1]) === base(x) && /[a-záéíóúñ]/i.test(ps[i + 1]))).join(" · "); }
+function rDeFila(l) { const c = provDe(l.proveedor_id); return { k: "l:" + l.id, tipo: "l", id: l.id, titulo: limpiarTit((l.descripcion || l.codigo_prov).trim()), codigo: l.codigo_prov, casa: c, extra: "", precio: precioFila(l), mayor: precioFilaMayor(l), mayorCant: c?.mayor_cant, stock: null, uni: unidadFila(l), txt: normH(l.codigo_prov + " " + l.descripcion) }; }
 { const _rf = rDeFila, _rp = rDeProd;
   rDeFila = function (l) { const r = _rf(l); if (r.uni?.base === "caja" && r.uni.pack > 1 && l.costo != null) { const ef = costoEf(l); r.suelto = ef * (1 + num(margenCasa(r.casa)) / 100); r.precio = redondear(ef * (1 + num(margenCajaCasa(r.casa)) / 100)); r.mayor = null; } return r; };
   rDeProd = function (p) { const r = _rp(p); if (r.uni?.base === "caja" && r.uni.pack > 1 && (p.precio_manual == null || p.precio_manual === "")) { const ce = costoElegido(p); if (ce) { r.suelto = ce.ef * (1 + num(margenDe(p, ce)) / 100); r.precio = redondear(ce.ef * (1 + num(margenCajaCasa(ce.prov)) / 100)); r.mayor = null; } } return r; }; }
@@ -2780,7 +2824,7 @@ function pVender() {
     <div class="vd-elige">${bot("todas", "Buscar en todas las listas", "#1E4D38")}<button class="vd-otra ${VD.verCasas || VD.casa !== "todas" ? "abierta" : ""}" data-x="vd-vercasas">${VD.casa !== "todas" && provDe(VD.casa) ? `En <b>${esc(provDe(VD.casa).nombre)}</b>` : VD.casa === "prod" ? "En <b>Del local</b>" : "Buscar en una casa"} <span aria-hidden="true">${VD.verCasas ? "▴" : "▾"}</span></button></div>
     ${VD.verCasas ? `<div class="vd-casas con-elegida">${D.proveedores.map(c => bot(c.id, c.nombre, colorCasa(c))).join("")}${bot("prod", "Del local", "#5B6168")}</div>` : ""}
     ${htmlListaVieja()}
-    ${VD.casa ? `<div class="vd-busca" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(VD.casa))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q">${VD.q ? `<button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda">Borrar</button>` : ""}</div>
+    ${VD.casa ? `<div class="vd-busca" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(VD.casa))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q"><button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda" ${VD.q ? "" : "hidden"}>BORRAR</button></div>
     <div id="vd-res">${htmlResultados()}</div>` : `<div class="vd-elegi"><b>Elegí una casa para buscar</b><span>o «Buscar en todas» si no sabés de cuál es</span></div>`}
   </section>
   <section class="vd-der" id="vd-cuenta">${htmlCuenta()}</section></div>`;
@@ -3573,13 +3617,14 @@ const stockDeR = r => { if (r.tipo === "p") return num(prod(r.id)?.stock); const
 function pStock() {
   const bot = (k, nombre, color) => `<button class="vd-casa" data-x="stk-casa" data-v="${k}" aria-pressed="${STK.casa === k}" style="--cc:${color}"><span class="vd-casa-color" aria-hidden="true"></span><b>${esc(nombre)}</b></button>`;
   const cap = capital(), sumHoy = STK.hechos.reduce((a, h) => a + num(h.capital), 0);
-  return `<div class="vd">
+  return `<div class="vd stk-${STK.modo}">
   <section class="vd-izq">
     <div class="stk-modo" role="group" aria-label="Qué hacés">
-      <button data-x="stk-modo" data-v="sumar" aria-pressed="${STK.modo === "sumar"}"><b>Llegó mercadería</b><span>Se suma a lo que había</span></button>
-      <button data-x="stk-modo" data-v="total" aria-pressed="${STK.modo === "total"}"><b>Contar lo que hay</b><span>Se pone el número exacto</span></button></div>
+      <button class="stk-m-sumar" data-x="stk-modo" data-v="sumar" aria-pressed="${STK.modo === "sumar"}"><i aria-hidden="true">+</i><span><b>Llegó mercadería</b><span>Se suma a lo que había</span></span></button>
+      <button class="stk-m-total" data-x="stk-modo" data-v="total" aria-pressed="${STK.modo === "total"}"><i aria-hidden="true">=</i><span><b>Contar lo que hay</b><span>Se pone el número exacto</span></span></button></div>
+    <div class="stk-aviso ${STK.modo === "total" ? "es-total" : ""}">${STK.modo === "total" ? "Estás <b>CONTANDO</b>: el número que pongas <b>reemplaza</b> al que había (ej.: había 8, contás 5 → quedan 5)." : "Estás <b>SUMANDO</b> lo que llegó: se <b>agrega</b> a lo que había (ej.: había 8, llegan 5 → quedan 13)."}</div>
     <div class="vd-casas">${D.proveedores.map(c => bot(c.id, c.nombre, colorCasa(c))).join("")}${bot("prod", "Del local", "#5B6168")}${bot("todas", "Buscar en todas", "#16191C")}</div>
-    ${STK.casa ? `<div class="vd-busca" style="--cc:${provDe(STK.casa) ? colorCasa(provDe(STK.casa)) : "var(--verde-2)"}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="stk-q" placeholder="Escribí qué entró, o pasá la pistola" value="${esc(STK.q)}" autocomplete="off" data-c="stk-q">${STK.q ? `<button class="vd-borrar" data-x="stk-limpiar">Borrar</button>` : ""}</div>
+    ${STK.casa ? `<div class="vd-busca" style="--cc:${provDe(STK.casa) ? colorCasa(provDe(STK.casa)) : "var(--verde-2)"}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="stk-q" placeholder="${STK.modo === "total" ? "Escribí qué vas a contar, o pasá la pistola" : "Escribí qué entró, o pasá la pistola"}" value="${esc(STK.q)}" autocomplete="off" data-c="stk-q">${STK.q ? `<button class="vd-borrar" data-x="stk-limpiar">Borrar</button>` : ""}</div>
     <div id="stk-res">${htmlStkRes()}</div>` : `<div class="vd-elegi"><b>Elegí de qué casa es</b><span>Lo buscás en su lista y el precio ya está: sólo ponés cuántos hay</span></div>`}
     <button class="stk-manual" data-x="stk-manual">${PIC.lapiz}<span><b>No está en ninguna lista</b><small>Cargalo a mano: nombre, cuánto costó y cuántos hay</small></span></button>
   </section>
@@ -3599,7 +3644,7 @@ function htmlStkRes() {
   if (!r.length) return `<div class="vd-vacio"><p>No hay nada con «${esc(STK.q)}».</p><p class="sub" style="font-size:17px">Probá con menos palabras, o cargalo a mano abajo.</p></div>`;
   return `${!STK.q ? `<div class="vd-cnt">Escribí una palabra y sumá detalles: <b>acople 1/2</b>, <b>acople 1/2 bronce</b>.</div>` : ""}<div class="vd-lista">${vis.map(x => { const c = costoDeR(x), s = stockDeR(x);
     return `<button class="vd-fila" data-x="stk-elegir" data-k="${x.k}" style="--cc:${x.casa ? colorCasa(x.casa) : "#A7ACB2"}"><span class="vd-t"><b>${esc(x.titulo)}</b><small>${STK.casa === "todas" || STK.casa === "prod" ? chipCasa(x.casa) : ""}${esc(x.codigo)}${c != null ? ` · costo ${plata2(c)}` : ""}</small></span>
-    <span class="vd-p stk-s ${s ? "" : "cero"}">${s ? fmtCant(s, "u") : "0"}<small>hay</small></span><span class="vd-mas" aria-hidden="true">+</span></button>`; }).join("")}</div>`;
+    <span class="vd-p stk-s ${s ? "" : "cero"}">${s ? fmtCant(s, "u") : "0"}<small>hay</small></span>${STK.modo === "total" ? `<span class="stk-acc es-total" aria-hidden="true">= Contar</span>` : `<span class="stk-acc" aria-hidden="true">+ Sumar</span>`}</button>`; }).join("")}</div>`;
 }
 
 /* ¿Cuántos? para stock: sumar o poner el total, con unidades */
@@ -3967,7 +4012,7 @@ X["vd-alt"] = el => { const r = rDeK(el.dataset.k); const a = r?.alts?.[+el.data
   if (VD.pago === "listo") VD.pago = null; guardarVD(); $("#vd-cuenta").innerHTML = htmlCuenta(); pintarTop(); ajustarCuenta(); VD.limpiarAlEscribir = true; toast(`${a.e || "Otro precio"}: ${plata2(a.p)}`); };
 
 /* Después de elegir un artículo: se borra lo escrito y la lista se pliega */
-function limpiarBusqueda() { VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const q = $("#vd-q"); if (q) { q.value = ""; q.focus(); } $(".vd-borrar")?.remove(); quietud(); }
+function limpiarBusqueda() { VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const q = $("#vd-q"); if (q) { q.value = ""; q.focus(); } const bb = $(".vd-borrar"); if (bb) bb.hidden = true; quietud(); }
 
 /* ---------- Volver ---------- */
 X.volver = () => { A.hist = A.hist || []; const v = A.hist.pop() || "vender"; A._volviendo = true; A.vista = v; pintarPanel(); scrollTo(0, 0); };
@@ -4083,38 +4128,52 @@ function opcionesGuia() {
   }
   const res = resultadosVender(); if (res.length < 2) return { res };
   const usadas = new Set(ws), palabras = {}, medidas = {}, largos = {}, uP = {}, uM = {}, U = usoK();
-  const medEnQ = ws.find(w => /\d/.test(w));
+  const medTok = ws.find(w => /\d/.test(w)); const medEnQ = medTok ? medTok.split("x")[0] : null, larSel = medTok && medTok.includes("x") ? medTok.split("x").slice(1).join("x") : null;
+  /* las medidas se calculan sin la medida elegida, así se puede cambiar sin volver atrás */
+  let res0 = res; if (medTok) { const q0 = VD.q; VD.q = ws.filter(w => !/\d/.test(w)).join(" "); res0 = resultadosVender(); VD.q = q0; }
+  res0.forEach(r => { const t = r.txt, ds = new Set(); (t.match(/\d+(?:[.,]\d+)?(?:\/\d+)?(?='?\s*x\s*\d)/g) || []).forEach(d => ds.add(d)); (t.match(/\b\d+\/\d+\b|\b\d+(?:[.,]\d+)?(?:mm|v|ah|cm|mt|kg|lts?)\b/g) || []).forEach(d => ds.add(d)); ds.forEach(d => { medidas[d] = (medidas[d] || 0) + 1; uM[d] = (uM[d] || 0) + (U[r.k] || 0); }); });
+  if (medEnQ) { const re0 = new RegExp(medEnQ.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "'?\\s*x\\s*(\\d+(?:[.,]\\d+)?(?:\\/\\d+)?)", "g"); const resL = larSel ? (() => { const q0 = VD.q; VD.q = ws.filter(w => !/\d/.test(w)).concat(medEnQ).join(" "); const r = resultadosVender(); VD.q = q0; return r; })() : res;
+    resL.forEach(r => { let m; const ls = new Set(); re0.lastIndex = 0; while ((m = re0.exec(r.txt))) ls.add(m[1]); ls.forEach(l => { largos[l] = (largos[l] || 0) + 1; uM['L' + l] = (uM['L' + l] || 0) + (U[r.k] || 0); }); }); }
   res.forEach(r => { const t = r.txt, vistas = new Set();
     (t.match(/[a-zñ][a-zñ.]{2,}/g) || []).forEach(w => { w = w.replace(/\.+$/, ""); if (w.length < 3 || NO_GUIA.has(w) || usadas.has(w) || [...usadas].some(u => w.startsWith(u) || u.startsWith(w))) return; if (!vistas.has(w)) { vistas.add(w); palabras[w] = (palabras[w] || 0) + 1; uP[w] = (uP[w] || 0) + (U[r.k] || 0); } });
-    if (!medEnQ) { const ds = new Set(); (t.match(/\d+(?:[.,]\d+)?(?:\/\d+)?(?='?\s*x\s*\d)/g) || []).forEach(d => ds.add(d)); (t.match(/\b\d+\/\d+\b|\b\d+(?:[.,]\d+)?(?:mm|v|ah|cm|mt|kg|lts?)\b/g) || []).forEach(d => ds.add(d)); ds.forEach(d => { medidas[d] = (medidas[d] || 0) + 1; uM[d] = (uM[d] || 0) + (U[r.k] || 0); }); }
-    else { const re = new RegExp(medEnQ.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "'?\\s*x\\s*(\\d+(?:[.,]\\d+)?(?:\\/\\d+)?)", "g"); let m; const ls = new Set(); while ((m = re.exec(t))) ls.add(m[1]); ls.forEach(l => { largos[l] = (largos[l] || 0) + 1; uM['L' + l] = (uM['L' + l] || 0) + (U[r.k] || 0); }); } });
+  });
   const n = res.length;
   const tipos = Object.entries(palabras).filter(([w, c]) => c < n && c >= Math.min(2, n - 1)).map(([w, c]) => ({ w, n: c, u: uP[w] || 0 })).sort(ordenUso);
-  const meds = Object.entries(medidas).filter(([w, c]) => c < n || Object.keys(medidas).length === 1 ? c < n : true).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w, n: c, u: uM[w] || 0 }));
+  const meds = Object.entries(medidas).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w, n: c, u: uM[w] || 0 }));
   const top = (arr) => { const t = arr.filter(x => x.u).sort((a, b) => b.u - a.u).slice(0, 4); t.forEach(x => x.top = true); return [...t, ...arr.filter(x => !x.top)]; };
   const lars = Object.entries(largos).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w: medEnQ + "x" + w, l: w, n: c, u: uM['L' + w] || 0 }));
-  return { res, tipos, meds: top(meds), lars: top(lars), medEnQ };
+  return { res, tipos, meds: top(meds), lars: top(lars), medEnQ, larSel };
 }
 function htmlGuia() {
+  if (VD.sinGuia) return VD.q ? `<div class="gu-mostrar"><button data-x="gu-ocultar">Mostrar los botones de búsqueda</button></div>` : "";
   const o = opcionesGuia(); if (!o) return "";
+  const ocultar = `<button class="gu-ocultar" data-x="gu-ocultar">Ocultar botones</button>`;
   const ws = normB(VD.q).split(" ").filter(Boolean);
-  const migas = ws.length && !o.cats ? `<div class="gu-migas">${ws.map((w, i) => `<button class="gu-miga" data-x="gu-quitar" data-i="${i}" aria-label="Sacar ${esc(w)}">${esc(lindo(w))} <span aria-hidden="true">×</span></button>`).join("")}<button class="gu-limpiar" data-x="stk-x" data-xx="vd-limpiar-todo">Empezar la búsqueda de nuevo</button></div>` : "";
-  const chips = (arr, tipo, tope) => { const mas = VD.guiaMas === tipo, vis = mas ? arr : arr.slice(0, tope);
-    return vis.map(x => `<button class="gu-chip gu-${tipo}" data-x="gu-elegir" data-w="${esc(x.w)}" data-t="${tipo}">${x.u ? `<i class="gu-uso" title="Se vende seguido">★</i>` : ""}${esc(tipo === "lar" ? x.l : tipo === "med" ? x.w : lindo(x.w))}<small>${x.n}</small></button>`).join("") + (arr.length > tope ? `<button class="gu-mas" data-x="gu-mas" data-t="${tipo}">${mas ? "− menos" : `+ ${arr.length - tope} más`}</button>` : ""); };
-  if (o.cats) return o.cats.length ? `<div class="guia"><div class="gu-t">¿Qué buscás?</div><div class="gu-fila">${chips(o.cats, "cat", 16)}</div></div>` : `<div class="guia"><div class="gu-t">No hay nada que empiece con «${esc(VD.q)}»</div></div>`;
+  const migas = ws.length && !o.cats ? `<div class="gu-migas">${ws.map((w, i) => `<button class="gu-miga" data-x="gu-quitar" data-i="${i}" aria-label="Sacar ${esc(w)}">${esc(lindo(w))} <span aria-hidden="true">×</span></button>`).join("")}<button class="gu-limpiar" data-x="stk-x" data-xx="vd-limpiar-todo">Empezar la búsqueda de nuevo</button>${ocultar}</div>` : "";
+  const TOPE = 12;
+  const chips = (arr, tipo) => { const mas = VD.guiaMas === tipo, vis = mas ? arr : arr.slice(0, TOPE);
+    return vis.map(x => { const sel = (tipo === "med" && x.w === o.medEnQ) || (tipo === "lar" && x.l === o.larSel); return `<button class="gu-chip gu-${tipo}${sel ? " gu-sel" : ""}" data-x="gu-elegir" data-w="${esc(x.w)}" data-t="${tipo}" aria-pressed="${sel}">${x.u && !sel ? `<i class="gu-uso" title="Se vende seguido">★</i>` : ""}${sel ? "✓ " : ""}${esc(tipo === "lar" ? x.l : tipo === "med" ? x.w : lindo(x.w))}</button>`; }).join("") + (arr.length > TOPE ? `<button class="gu-mas" data-x="gu-mas" data-t="${tipo}">${mas ? "− ver menos" : "Ver más…"}</button>` : ""); };
+  if (o.cats) return o.cats.length ? `<div class="guia"><div class="gu-t gu-t-cab">¿Qué buscás?${ocultar}</div><div class="gu-fila">${chips(o.cats, "cat")}</div></div>` : `<div class="guia"><div class="gu-t">No hay nada que empiece con «${esc(VD.q)}»</div></div>`;
   let h = "";
-  if (o.lars?.length) h += `<div class="gu-t">Largo (${esc(o.medEnQ)} x …)</div><div class="gu-fila">${chips(o.lars, "lar", 18)}</div>`;
-  if (o.tipos?.length) h += `<div class="gu-t">Tipo</div><div class="gu-fila">${chips(o.tipos, "tipo", 12)}</div>`;
-  if (o.meds?.length > 1) h += `<div class="gu-t">Medida</div><div class="gu-fila">${chips(o.meds, "med", 18)}</div>`;
+  const pocos = o.res && o.res.length <= 6;
+  if (!pocos && o.tipos?.length > 1 && !o.medEnQ) h += `<div class="gu-t">Tipo</div><div class="gu-fila">${chips(o.tipos, "tipo")}</div>`;
+  if (o.meds?.length > 1 || o.medEnQ) {
+    h += `<div class="gu-t">Medida</div><div class="gu-fila">${chips(o.meds, "med")}</div>`;
+    if (o.medEnQ && o.lars?.length) h += `<div class="gu-t gu-t-lar">Largo (${esc(o.medEnQ)} x …)</div><div class="gu-fila">${chips(o.lars, "lar")}</div>`;
+    else if (!o.medEnQ && !pocos) h += `<div class="gu-t gu-t-lar gu-apagado">Largo: primero tocá la medida</div>`;
+  }
+  if (pocos && !o.medEnQ) h = "";
+  if (pocos) h += `<div class="gu-listo">✓ Encontrado: ${o.res.length === 1 ? "tocalo" : "elegí uno"} acá abajo</div>`;
   return (migas || h) ? `<div class="guia">${migas}${h}</div>` : "";
 }
-{ const _hr = htmlResultados; htmlResultados = function () { const o = VD.q && normB(VD.q).trim(); if (o && o.length <= 2 && /^[a-zñ]+$/.test(o)) return htmlGuia(); return htmlGuia() + _hr(); }; }
-function ponerBusqueda(q) { VD.q = q; VD.plegado = false; VD.guiaMas = null; guardarVD(); const i = $("#vd-q"); if (i) i.value = q; if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); quietud && quietud(); }
+{ const _hr = htmlResultados; htmlResultados = function () { const o = VD.q && normB(VD.q).trim(); if (!VD.sinGuia && o && o.length <= 2 && /^[a-zñ]+$/.test(o)) return htmlGuia(); const g = htmlGuia(), r = _hr(); return g + (g.includes("gu-listo") ? r.replace('class="vd-lista"', 'class="vd-lista vd-encontrado"') : r); }; }
+function ponerBusqueda(q) { VD.q = q; VD.plegado = false; VD.guiaMas = null; guardarVD(); const i = $("#vd-q"); if (i) i.value = q; const bb = $(".vd-borrar"); if (bb) bb.hidden = !q; if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); quietud && quietud(); }
 Object.assign(X, {
   "gu-elegir": el => { const w = el.dataset.w, t = el.dataset.t; let ws = normB(VD.q).split(" ").filter(Boolean);
-    if (t === "cat") ws = [w]; else if (t === "lar") ws = ws.filter(x => !/\d/.test(x)).concat(w); else ws.push(w);
+    if (t === "cat") ws = [w]; else if (t === "lar" || t === "med") { if (el.getAttribute("aria-pressed") === "true") { ws = ws.filter(x => !/\d/.test(x)); if (t === "lar") ws.push(w.split("x")[0]); } else ws = ws.filter(x => !/\d/.test(x)).concat(w); } else ws.push(w);
     ponerBusqueda(ws.join(" ")); },
   "gu-quitar": el => { const ws = normB(VD.q).split(" ").filter(Boolean); ws.splice(+el.dataset.i, 1); ponerBusqueda(ws.join(" ")); $("#vd-q")?.focus(); },
+  "gu-ocultar": () => { VD.sinGuia = !VD.sinGuia; guardarVD(); if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); $("#vd-q")?.focus(); },
   "gu-mas": el => { VD.guiaMas = VD.guiaMas === el.dataset.t ? null : el.dataset.t; if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); },
   "stk-x": el => { if (el.dataset.xx === "vd-limpiar-todo") { ponerBusqueda(""); $("#vd-q")?.focus(); } },
 });
@@ -4123,6 +4182,9 @@ Object.assign(X, {
 { const _rv = resultadosVender; resultadosVender = function () { const r = _rv(), U = usoK(); if (!VD.q || !Object.keys(U).length) return r;
   const ex = normB(VD.q).split(" ").filter(Boolean).map(w => new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\d/.,])"));
   return r.map((x, i) => ({ x, i, s: ex.filter(re => re.test(x.txt)).length, u: U[x.k] || 0 })).sort((a, b) => b.s - a.s || b.u - a.u || a.i - b.i).map(o => o.x); }; }
+
+/* El botón BORRAR del buscador aparece apenas hay algo escrito */
+document.addEventListener("input", e => { if (e.target.id === "vd-q") { const bb = $(".vd-borrar"); if (bb) bb.hidden = !e.target.value; } });
 
 /* =====================================================================
    5i) FINANZAS DEL MES: ganancia de las ventas − gastos = lo que queda
@@ -4175,10 +4237,11 @@ function pFinanzas() {
         <button class="fn-mini" data-x="fn-catmenu" data-t="fijos" data-cat="${esc(c)}" aria-label="Cambiar o borrar ${esc(c)}">⋯</button></div>`; }).join("")}</div>
       <div class="fn-tot"><span>Total fijos</span><b class="num">${plata(k.fijos)}</b></div></section>
     <section class="caja fn-sec"><div class="caja-h"><h2>Gastos variables</h2><div class="der"><button class="b b-3 b-sm" data-x="fn-cat" data-t="vars">+ Agregar</button></div></div>
-      <p class="sub fn-ayuda">Cada vez que gastás, tocá <b>+</b> y anotá el monto. Se va sumando en el mes.</p>
+      <p class="sub fn-ayuda">Escribí el monto en el casillero y apretá <b>Enter</b>: se suma y queda listo para el próximo. Tocando el nombre ves cada gasto y le podés poner nota.</p>
       <div class="fn-lista">${cs.vars.map(c => { const xs = varsDe(c, m), t = xs.reduce((a, x) => a + num(x.monto), 0), ab = FN.abierta === c;
         return `<div class="fn-v ${ab ? "ab" : ""}"><div class="fn-f"><button class="fn-n fn-abre" data-x="fn-abrir" data-cat="${esc(c)}" ${xs.length ? "" : "disabled"}>${esc(c)}${xs.length ? ` <small>(${xs.length}) ${ab ? "▴" : "▾"}</small>` : ""}</button><b class="num fn-vt">${t ? plata(t) : "—"}</b>
-          <button class="fn-add" data-x="fn-gasto" data-cat="${esc(c)}" aria-label="Anotar gasto en ${esc(c)}">+</button><button class="fn-mini" data-x="fn-catmenu" data-t="vars" data-cat="${esc(c)}" aria-label="Cambiar o borrar ${esc(c)}">⋯</button></div>
+          <label class="fn-in fn-rapido"><span>$</span><input type="text" inputmode="decimal" data-c="fn-var" data-cat="${esc(c)}" placeholder="monto + Enter" aria-label="Sumar gasto en ${esc(c)}"></label>
+          <button class="fn-add" data-x="fn-sumar" data-cat="${esc(c)}" aria-label="Sumar en ${esc(c)}">+</button><button class="fn-mini" data-x="fn-catmenu" data-t="vars" data-cat="${esc(c)}" aria-label="Cambiar o borrar ${esc(c)}">⋯</button></div>
           ${ab ? `<ul class="fn-mov">${xs.map(x => `<li><span>${fecha(x.fecha)}</span><span>${esc(x.nota || "")}</span><b class="num">${plata(x.monto)}</b><button class="b-link" data-x="fn-gasto" data-cat="${esc(c)}" data-id="${x.id}">Cambiar</button></li>`).join("")}</ul>` : ""}</div>`; }).join("")}</div>
       <div class="fn-tot"><span>Total variables</span><b class="num">${plata(k.vars)}</b></div></section>
   </div></div>`;
@@ -4316,6 +4379,14 @@ function avisoCuentas(c) {
 X["vh-recibo"] = el => { const box = el.closest(".vh-v").querySelector(".vh-rec"); if (box.innerHTML) { box.innerHTML = ""; el.textContent = "Ver recibo"; return; } const p = D.pedidos.find(x => x.id === el.dataset.id);
   box.innerHTML = htmlRecibo(p) + `<div class="vh-rec-b"><button class="vd-btn vd-claro" data-x="vh-imp" data-id="${p.id}">Imprimir</button>${esDueno() ? `<button class="vd-btn vd-claro" data-x="devolver" data-id="${p.id}">Devolver artículos</button><button class="vd-btn vd-texto" style="color:var(--rojo)" data-x="anular-venta" data-id="${p.id}">Anular venta</button>` : ""}</div>`; el.textContent = "Ocultar recibo"; };
 X["vh-imp"] = el => { const p = D.pedidos.find(x => x.id === el.dataset.id); $("#imprimir").innerHTML = htmlRecibo(p); window.print(); };
+
+/* Variables: se escribe el monto y Enter; se suma y el casillero queda listo para el siguiente */
+async function sumarVar(inp) { const cat = inp.dataset.cat, mo = num(String(inp.value).replace(/\./g, "").replace(",", ".")); if (!mo) return;
+  inp.value = ""; await guardarFin({ tipo: "var", cat, mes: FN.mes, fecha: FN.mes === hoy().slice(0, 7) ? hoy() : FN.mes + "-01", monto: mo, nota: "" });
+  pintarPanel(); toast(`${cat}: +${plata(mo)}`); setTimeout(() => { const n = [...document.querySelectorAll('[data-c="fn-var"]')].find(x => x.dataset.cat === cat); if (n) n.focus(); }, 30); }
+document.addEventListener("keydown", e => { if (e.target?.dataset?.c === "fn-var" && e.key === "Enter") { e.preventDefault(); sumarVar(e.target); } });
+document.addEventListener("input", e => { const el = e.target; if (el?.dataset?.c !== "fn-var" && el?.dataset?.c !== "fn-fijo") return; const d = el.value.replace(/[^\d,]/g, ""); const [a, b] = d.split(","); el.value = (a ? Number(a).toLocaleString("es-AR") : "") + (b !== undefined ? "," + b.slice(0, 2) : ""); });
+X["fn-sumar"] = el => { const inp = [...document.querySelectorAll('[data-c="fn-var"]')].find(x => x.dataset.cat === el.dataset.cat); if (inp && inp.value) sumarVar(inp); else gastoVar(el.dataset.cat); };
 
 /* =====================================================================
    6) ARRANQUE
