@@ -1077,6 +1077,60 @@ body:not(.en-panel) #top-verde{display:none!important}
 .sec-tbl input.sec-in{width:90px;padding:6px 8px;font-size:15px}
 .sec-tbl select{padding:6px;font-size:14px}
 
+/* Cuenta de cada fila de la lista */
+.cta-c{white-space:normal;min-width:170px}
+.cta{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.cta-menos{background:#E7EAF1;color:var(--azul)}
+.cta-mas{background:#FFF1D6;color:#7A4F00}
+.cta-gan{background:#E8F1EC;color:var(--verde)}
+.cta-otro{background:#F1EFEA;color:var(--gris);font-weight:600}
+.pv{font-size:17px;color:var(--verde)}
+.aviso-ctas{background:#FFF7E0;border:2px solid #EBCB8B;border-radius:12px;padding:12px 16px;margin:6px 0 12px;color:#5C4200}
+.aviso-ctas b{font-size:16.5px}
+.aviso-ctas ul{margin:8px 0 6px;padding:0;list-style:none}
+.aviso-ctas li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed #E5CF94;font-size:14.5px}
+.aviso-ctas em{font-style:normal;font-weight:700}
+.aviso-ctas small{font-size:13.5px}
+.nota-casa{margin:0 0 10px;font-size:14px}
+/* recibo dentro de Ventas de hoy */
+.vh-rec:empty{display:none}
+.vh-rec{padding:12px 14px;background:#FAFAF8;border-top:1px solid var(--linea-2)}
+.vh-rec .hoja{box-shadow:none;margin:0 auto;max-width:640px}
+.vh-rec-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+/* Cuentas de la lista, a la vista */
+.cuentas-vista{margin:6px 0 14px;overflow:hidden}
+.cv-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:14px 16px;background:#F7F6F2;border-bottom:1px solid var(--linea-2)}
+.cv-cab b{display:block;font-size:18px}.cv-cab span{font-size:14px;color:var(--gris)}
+.cv-red{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+.cv-red select{font-size:15px;padding:7px 8px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--tinta)}
+.cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--linea-2)}
+.cg:first-of-type{border-top:0}
+.cg-q b{display:block;font-size:15.5px}.cg-q span{font-size:13.5px;color:var(--gris)}
+.cg-e{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.cg-e label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.cg-e input{width:78px;padding:6px 8px;font-size:15px}.cg-e select{padding:6px;font-size:14px}
+@media (max-width:1100px){.cg{grid-template-columns:1fr}}
+/* Buscador guiado */
+.guia{background:#fff;border:1.5px solid #CFE3D6;border-radius:14px;padding:12px 14px 6px;margin:0 0 12px}
+.gu-t{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--verde);margin:2px 0 8px}
+.gu-fila{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.gu-chip{display:inline-flex;align-items:center;gap:8px;background:#F3F8F4;border:1.5px solid #CFE3D6;color:var(--tinta);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;box-shadow:0 2px 0 #CFE3D6;transition:transform .06s}
+.gu-chip small{font-size:12px;font-weight:700;color:var(--gris);background:#fff;border-radius:999px;padding:1px 7px}
+.gu-chip:hover{background:#E6ECF7;border-color:#9FB2D9;box-shadow:0 2px 0 #9FB2D9}
+.gu-chip:active{transform:translateY(2px);box-shadow:none}
+.gu-cat{font-size:19px;padding:12px 18px;background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:0 3px 0 #0F3A24}
+.gu-cat small{background:rgba(255,255,255,.2);color:#fff}
+.gu-cat:hover{background:#2A6B4A;border-color:#2A6B4A;box-shadow:0 3px 0 #0F3A24}
+.gu-med,.gu-lar{font-family:'IBM Plex Mono',ui-monospace,monospace;background:#FFF7E0;border-color:#EBCB8B;box-shadow:0 2px 0 #EBCB8B}
+.gu-mas{background:none;border:1.5px dashed var(--linea);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;color:var(--gris)}
+.gu-migas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--linea)}
+.gu-miga{background:var(--azul);color:#fff;border:0;border-radius:999px;padding:7px 12px 7px 14px;font-size:15px;font-weight:700}
+.gu-miga span{opacity:.7;margin-left:4px}
+.gu-limpiar{background:none;border:0;color:var(--rojo);font-weight:700;font-size:14.5px;margin-left:auto}
+.gu-uso{font-style:normal;color:#C28A00;font-size:14px;margin-right:-2px}
+.gu-cat .gu-uso{color:#FFD866}
+
 </style>
 </head>
 <body>
@@ -2089,13 +2143,13 @@ function pCasaDet(c) {
   let l = D.lista_precios.filter(x => x.proveedor_id === c.id && q.every(w => norm(x.codigo_prov + " " + x.descripcion).includes(w)));
   if (A.casaF === "sin") l = l.filter(x => !x.producto_id); if (A.casaF === "con") l = l.filter(x => x.producto_id); if (A.casaF === "cambio") l = l.filter(x => x.costo_anterior != null && num(x.costo_anterior) !== num(x.costo));
   const tot = l.length; A._lote = l.filter(x => !x.producto_id); A._filtradas = l; l = l.slice(0, 300);
-  return `<div class="migas" style="margin-bottom:6px"><button class="b-link" data-x="casa" data-id="">‹ Casas</button></div>` + cab(`Casa · ${c.descuento ? `bonificación ${c.descuento}%` : "sin bonificación"} · ${c.suma_iva ? "lista sin IVA" : "lista con IVA"}`, esc(c.nombre), `<button class="b b-3" data-x="ed-casa" data-id="${c.id}">Condiciones</button><button class="b b-1" data-x="importar" data-id="${c.id}">Importar lista (Excel o PDF)</button>`) + `${htmlSecciones(c)}
-  <div class="barra"><input type="search" placeholder="Buscar en la lista…" data-c="casaBusq" value="${esc(A.casaBusq)}" id="casa-busq"><div class="seg">${[["todas", "Todas"], ["sin", "Sin vincular"], ["con", "Vinculadas"], ["cambio", "Cambiaron de precio"]].map(([k, n]) => `<button data-x="casaF" data-v="${k}" aria-pressed="${A.casaF === k}">${n}</button>`).join("")}</div><span class="sub" style="margin-left:auto">${tot.toLocaleString("es-AR")} fila${tot === 1 ? "" : "s"}${tot > 300 ? " · mostrando 300: usá el buscador" : ""}</span>${A._lote.length && (A.casaBusq || A._lote.length <= 300) ? `<button class="b b-2 b-sm" data-x="lote">Crear productos con estas ${A._lote.length} sin vincular</button>` : ""}</div>
+  return `<div class="migas" style="margin-bottom:6px"><button class="b-link" data-x="casa" data-id="">‹ Casas</button></div>` + cab(`Casa · ${c.descuento ? `bonificación ${c.descuento}%` : "sin bonificación"} · ${c.suma_iva ? "lista sin IVA" : "lista con IVA"}`, esc(c.nombre), `<button class="b b-3" data-x="ed-casa" data-id="${c.id}">Condiciones</button><button class="b b-1" data-x="importar" data-id="${c.id}">Importar lista (Excel o PDF)</button>`) + `${htmlSecciones(c)}<p class="sub nota-casa">Para vender no hace falta hacer nada: en Vender se busca directo en esta lista. La última columna sólo sirve si querés ponerlo en la tienda online, imprimirle etiqueta o llevarle el stock.</p>
+  <div class="barra"><input type="search" placeholder="Buscar en la lista…" data-c="casaBusq" value="${esc(A.casaBusq)}" id="casa-busq"><div class="seg">${[["todas", "Todas"], ["cambio", "Cambiaron de precio"]].map(([k, n]) => `<button data-x="casaF" data-v="${k}" aria-pressed="${A.casaF === k}">${n}</button>`).join("")}</div><span class="sub" style="margin-left:auto">${tot.toLocaleString("es-AR")} fila${tot === 1 ? "" : "s"}${tot > 300 ? " · mostrando 300: usá el buscador" : ""}</span>${A._lote.length && (A.casaBusq || A._lote.length <= 300) ? `<button class="b b-3 b-sm" data-x="lote">Pasar estas ${A._lote.length} a mis productos</button>` : ""}</div>
   <div class="barra"><span class="sub">Se vende por:</span><select id="uni-masiva" style="width:auto"><option value="">— cambiar a todas las de esta búsqueda —</option>${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><button class="b b-3 b-sm" data-x="uni-masiva">Aplicar a las ${tot}</button></div>
-  <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th>Se vende por</th><th class="n">Lista</th><th class="n">Antes</th><th class="n">Costo real</th><th class="n">Precio de venta</th><th>En mis productos</th></tr></thead><tbody>
+  <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th>Se vende por</th><th class="n">Precio de lista</th><th>Cuenta que se le hace</th><th class="n">Te cuesta</th><th class="n">Precio de venta</th><th>Tienda / stock</th></tr></thead><tbody>
   ${l.map(x => { const p = x.producto_id ? prod(x.producto_id) : null; const vari = x.costo_anterior != null && num(x.costo_anterior) ? (num(x.costo) - num(x.costo_anterior)) / num(x.costo_anterior) * 100 : null;
-    const un = unidadFila(x); return `<tr><td><b>${esc(x.codigo_prov)}</b></td><td>${esc(x.descripcion)}</td><td><select data-c="uni-fila" data-id="${x.id}" style="width:auto;padding:5px 6px;font-size:13.5px">${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}" ${un.base === k ? "selected" : ""}>${n}${k === "caja" && un.base === "caja" && un.pack ? " x" + un.pack : ""}</option>`).join("")}</select></td><td class="n">${plata2(x.costo)}</td><td class="n">${x.costo_anterior != null ? `${plata2(x.costo_anterior)}${vari ? `<div class="sub ${vari > 0 ? "neg" : "pos"}">${vari > 0 ? "+" : ""}${pct(vari)}</div>` : ""}` : "—"}</td><td class="n">${plata2(costoEf(x))}</td><td class="n">${(v => v != null ? plata2(v) : "—")(precioFila(x))}<div class="sub" style="font-size:12.5px">${origenPrecio(x)}</div></td>
-    <td style="white-space:nowrap">${p ? `<button class="b-link" data-x="ed-prod" data-id="${p.id}">${esc(p.codigo)}</button>` : `<button class="b b-2 b-sm" data-x="crear-de-lista" data-id="${x.id}" title="Lo agrega a tus productos para la tienda online, etiquetas y stock">Pasar a mis productos</button> <button class="b b-3 b-sm" data-x="vincular" data-id="${x.id}" title="Si ya lo tenés cargado con otro nombre, lo unís para que tome este precio">Ya lo tengo</button>`}</td></tr>`; }).join("") || `<tr><td colspan="7" class="vacio">${D.lista_precios.some(x => x.proveedor_id === c.id) ? "Nada con ese filtro." : "Todavía no importaste la lista de esta casa."}</td></tr>`}
+    const un = unidadFila(x); return `<tr><td><b>${esc(x.codigo_prov)}</b></td><td>${esc(x.descripcion)}</td><td><select data-c="uni-fila" data-id="${x.id}" style="width:auto;padding:5px 6px;font-size:13.5px">${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}" ${un.base === k ? "selected" : ""}>${n}${k === "caja" && un.base === "caja" && un.pack ? " x" + un.pack : ""}</option>`).join("")}</select></td><td class="n">${plata2(x.costo)}${vari ? `<div class="sub ${vari > 0 ? "neg" : "pos"}">${vari > 0 ? "subió " : "bajó "}${pct(Math.abs(vari))}</div>` : ""}</td><td class="cta-c">${cuentaChips(x)}</td><td class="n">${plata2(costoEf(x))}</td><td class="n"><b class="pv">${(v => v != null ? plata2(v) : "—")(precioFila(x))}</b></td></td>
+    <td style="white-space:nowrap">${p ? `<button class="b-link" data-x="ed-prod" data-id="${p.id}">✓ Ya está</button>` : `<button class="b b-3 b-sm" data-x="crear-de-lista" data-id="${x.id}" title="Sólo hace falta para venderlo en la tienda online, imprimirle etiqueta o llevarle el stock">+ Agregar</button>`}</td></tr>`; }).join("") || `<tr><td colspan="7" class="vacio">${D.lista_precios.some(x => x.proveedor_id === c.id) ? "Nada con ese filtro." : "Todavía no importaste la lista de esta casa."}</td></tr>`}
   </tbody></table></div>`;
 }
 function edCasa(c0) {
@@ -2795,7 +2849,6 @@ function htmlCuenta() {
   const nPres = D.pedidos.filter(p => p.estado === "presupuesto").length, dsc = descuentoCuenta();
   return `<div class="vd-cab"><h2>La cuenta</h2>${VD.lineas.length && !VD.pago ? `<button class="vd-reset" data-x="vd-vaciar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Empezar de nuevo</button>` : ""}</div>
     ${VD.presId ? `<div class="vd-aviso" style="margin:10px 14px 0;color:var(--azul);background:#E7EAF1">Presupuesto N.º ${esc(VD.presNum || "")} pasado a la cuenta</div>` : ""}
-    ${!VD.lineas.length && VD.ultimaOk ? `<div class="vd-ok"><span class="vd-ok-ic">✓</span><div><b>Venta N.º ${esc(VD.ultimaOk.numero || "")} cobrada</b>${VD.ultimaOk.vuelto > 0 ? `<span>Vuelto: ${plata(VD.ultimaOk.vuelto)}</span>` : ""}</div><button data-x="recibo" data-id="${VD.ultimaOk.id}">Ver recibo</button></div>` : ""}
     ${VD.modoPres ? `<div class="vd-aviso vd-armando">Estás armando un <b>presupuesto nuevo</b>. Agregá los artículos y tocá «Guardar presupuesto».</div>` : ""}
     <div class="vd-lineas">${lineas || `<div class="vd-vacio" style="padding:30px 10px"><p>Tocá un artículo de la lista para agregarlo.</p></div>`}</div>
     ${VD.pago !== "listo" ? htmlParaQuien() : ""}
@@ -2858,7 +2911,7 @@ async function cobrarVender() {
   try { const r = await registrarVenta(venta, { medio: VD.pago === "Mixto" ? "Mixto" : medio, comprobante });
     if (cli) { cli.movs = [...(cli.movs || []), { fecha: hoy(), tipo: "debe", monto: t, nota: `Venta N.º ${r.numero}`, venta_id: r.id, items: VD.lineas.filter(l => l.k).map(l => ({ k: l.k, titulo: l.titulo, cant: l.cant, uni: l.uni || "u", f: l.f || 1, precio: l.precio })) }]; await DB.update("clientes", { id: cli.id, movs: cli.movs }); VD.fcli = null; VD.fq = ""; }
     const efe = pagos.filter(x => x.medio === "Efectivo").reduce((a, x) => a + x.monto, 0);
-    VD.vueltoFinal = VD.pago === "Efectivo" && num(VD.recibido) ? num(VD.recibido) - t : 0; VD.ultimaVenta = r.id; if (VD.presId) { await DB.del("pedidos", VD.presId).catch(() => { }); VD.presId = null; VD.presNum = null; } VD.desc = null; VD.lineas = []; VD.pago = null; VD.ultimaOk = { id: r.id, numero: r.numero, vuelto: VD.vueltoFinal }; VD.q = ""; VD.plegado = true; VD.cliId = null; VD.retiro = ""; VD.verQuien = false; VD.masPagos = false; VD.recibido = ""; VD.medioOtro = null; VD.mix = null; guardarVD(); await cargarTodo(); pintarPanel(); beep(true); }
+    VD.vueltoFinal = VD.pago === "Efectivo" && num(VD.recibido) ? num(VD.recibido) - t : 0; VD.ultimaVenta = r.id; if (VD.presId) { await DB.del("pedidos", VD.presId).catch(() => { }); VD.presId = null; VD.presNum = null; } VD.desc = null; VD.lineas = []; VD.pago = null; VD.ultimaOk = null; VD.q = ""; VD.plegado = true; VD.cliId = null; VD.retiro = ""; VD.verQuien = false; VD.masPagos = false; VD.recibido = ""; VD.medioOtro = null; VD.mix = null; guardarVD(); await cargarTodo(); pintarPanel(); beep(true); }
   catch (e) { toast("No se pudo registrar: " + e.message); }
 }
 const enfocar = sel => setTimeout(() => { const q = $(sel); if (q) { q.focus({ preventScroll: true }); if (q.setSelectionRange && q.type === "text") q.setSelectionRange(q.value.length, q.value.length); } }, 30);
@@ -3998,13 +4051,78 @@ function verVentasHoy() {
   const vs = vendidas().filter(p => diaLocal(p.pagado_en) === hoy()).sort((a, b) => (b.pagado_en || "").localeCompare(a.pagado_en || ""));
   const anul = D.pedidos.filter(p => p.estado === "cancelado" && p.anulado_en && diaLocal(p.anulado_en) === hoy()).length;
   const tot = vs.reduce((a, p) => a + num(p.total), 0);
-  abrirModal(`Ventas de hoy · ${new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}`, vs.length ? `<p class="sub" style="margin:0 0 12px;font-size:15px">${vs.length} venta${vs.length === 1 ? "" : "s"}${esDueno() ? ` · ${plata(tot)}` : ""}${anul ? ` · ${anul} anulada${anul === 1 ? "" : "s"}` : ""}. Tocá «Ver recibo» para corregir o anular.</p>
+  abrirModal(`Ventas de hoy · ${new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}`, vs.length ? `<p class="sub" style="margin:0 0 12px;font-size:15px">${vs.length} venta${vs.length === 1 ? "" : "s"}${esDueno() ? ` · ${plata(tot)}` : ""}${anul ? ` · ${anul} anulada${anul === 1 ? "" : "s"}` : ""}. Tocá «Ver recibo» para verlo, imprimirlo, devolver o anular.</p>
     <div class="vh-lista">${vs.map(p => { const h = new Date(p.pagado_en).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }); const medios = pagosDe(p).map(x => x.medio).join(" + ");
       return `<div class="vh-v"><div class="vh-cab"><span class="vh-hora">${h}</span><b>N.º ${esc(p.numero || "")}</b><span class="vh-med">${esc(medios || p.medio_pago || "")}</span>${p.cliente_nombre ? `<span class="vh-cli">${esc(p.cliente_nombre)}</span>` : ""}${p.vendedor ? `<span class="vh-cli">Atendió ${esc(p.vendedor)}</span>` : ""}<b class="vh-tot num">${plata(p.total)}</b></div>
       <ul>${(p.items || []).map(i => `<li><span>${fmtCant(i.cant, i.uni || "u")}</span><span>${esc(i.titulo || i.codigo)}</span><span class="num">${plata(num(i.precio) * num(i.cant))}</span></li>`).join("")}${num(p.descuento) ? `<li><span></span><span>Descuento</span><span class="num">−${plata(p.descuento)}</span></li>` : ""}</ul>
-      <div class="vh-pie">${p.retiro ? `<span class="sub">Retiró: ${esc(p.retiro)}</span>` : "<span></span>"}<button class="vd-btn vd-claro" data-x="recibo" data-id="${p.id}">Ver recibo</button></div></div>`; }).join("")}</div>` : `<div class="vacio" style="padding:30px">Todavía no hay ventas hoy.</div>`, `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`, true);
+      <div class="vh-pie">${p.retiro ? `<span class="sub">Retiró: ${esc(p.retiro)}</span>` : "<span></span>"}<button class="vd-btn vd-claro" data-x="vh-recibo" data-id="${p.id}">Ver recibo</button></div><div class="vh-rec"></div></div>`; }).join("")}</div>` : `<div class="vacio" style="padding:30px">Todavía no hay ventas hoy.</div>`, `<button class="vd-btn vd-claro" data-x="cerrar">Cerrar</button>`, true);
 }
 X["ventas-hoy"] = () => verVentasHoy();
+
+/* =====================================================================
+   BUSCADOR GUIADO: con la primera letra aparecen botones (Bulón, Arandela…);
+   eligiendo uno aparecen los tipos y después las medidas. Sin escribir.
+   ===================================================================== */
+const NO_GUIA = new Set(["con", "sin", "para", "por", "del", "las", "los", "una", "uno", "cien", "x100", "unidad", "unidades", "caja", "cajas", "pack", "ejemplo", "the", "c/u"]);
+const singular = w => w.length > 5 && w.endsWith("nes") ? w.slice(0, -2) : w.length > 4 && /[aeiou]s$/.test(w) ? w.slice(0, -1) : w;
+const primeraPalabra = r => singular((normB(r.titulo || "").match(/[a-zñ]{3,}/) || [""])[0]);
+const valMedida = t => { const m = String(t).match(/^(\d+)(?:[.,](\d+))?(?:\/(\d+))?/); if (!m) return 1e9; return m[3] ? Number(m[1]) / Number(m[3]) : Number(m[1] + "." + (m[2] || 0)); };
+const lindo = w => w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1);
+/* Cuánto se vendió cada artículo (últimos 6 meses): para mostrar primero lo más usado */
+let _uso = null, _usoN = -1;
+function usoK() { const vs = vendidas(); if (_uso && _usoN === vs.length) return _uso; _uso = {}; _usoN = vs.length; const desde = new Date(Date.now() - 180 * 864e5).toISOString();
+  vs.filter(p => (p.pagado_en || "") >= desde).forEach(p => (p.items || []).forEach(i => { const k = i.producto_id ? "p:" + i.producto_id : i.lista_id ? "l:" + i.lista_id : null; if (k) _uso[k] = (_uso[k] || 0) + 1; })); return _uso; }
+const ordenUso = (a, b) => (b.u || 0) - (a.u || 0) || b.n - a.n;
+function opcionesGuia() {
+  const q = normB(VD.q).trim(), ws = q.split(" ").filter(Boolean);
+  if (!ws.length) return null;
+  /* 1 o 2 letras: las categorías que empiezan así */
+  if (ws.length === 1 && ws[0].length <= 2 && /^[a-zñ]+$/.test(ws[0])) {
+    const cnt = {}, uso = {}, U = usoK(); poolVender().forEach(r => { const p = primeraPalabra(r); if (p.startsWith(ws[0])) { cnt[p] = (cnt[p] || 0) + 1; uso[p] = (uso[p] || 0) + (U[r.k] || 0); } });
+    return { cats: Object.entries(cnt).map(([w, n]) => ({ w, n, u: uso[w] || 0 })).sort(ordenUso) };
+  }
+  const res = resultadosVender(); if (res.length < 2) return { res };
+  const usadas = new Set(ws), palabras = {}, medidas = {}, largos = {}, uP = {}, uM = {}, U = usoK();
+  const medEnQ = ws.find(w => /\d/.test(w));
+  res.forEach(r => { const t = r.txt, vistas = new Set();
+    (t.match(/[a-zñ][a-zñ.]{2,}/g) || []).forEach(w => { w = w.replace(/\.+$/, ""); if (w.length < 3 || NO_GUIA.has(w) || usadas.has(w) || [...usadas].some(u => w.startsWith(u) || u.startsWith(w))) return; if (!vistas.has(w)) { vistas.add(w); palabras[w] = (palabras[w] || 0) + 1; uP[w] = (uP[w] || 0) + (U[r.k] || 0); } });
+    if (!medEnQ) { const ds = new Set(); (t.match(/\d+(?:[.,]\d+)?(?:\/\d+)?(?='?\s*x\s*\d)/g) || []).forEach(d => ds.add(d)); (t.match(/\b\d+\/\d+\b|\b\d+(?:[.,]\d+)?(?:mm|v|ah|cm|mt|kg|lts?)\b/g) || []).forEach(d => ds.add(d)); ds.forEach(d => { medidas[d] = (medidas[d] || 0) + 1; uM[d] = (uM[d] || 0) + (U[r.k] || 0); }); }
+    else { const re = new RegExp(medEnQ.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "'?\\s*x\\s*(\\d+(?:[.,]\\d+)?(?:\\/\\d+)?)", "g"); let m; const ls = new Set(); while ((m = re.exec(t))) ls.add(m[1]); ls.forEach(l => { largos[l] = (largos[l] || 0) + 1; uM['L' + l] = (uM['L' + l] || 0) + (U[r.k] || 0); }); } });
+  const n = res.length;
+  const tipos = Object.entries(palabras).filter(([w, c]) => c < n && c >= Math.min(2, n - 1)).map(([w, c]) => ({ w, n: c, u: uP[w] || 0 })).sort(ordenUso);
+  const meds = Object.entries(medidas).filter(([w, c]) => c < n || Object.keys(medidas).length === 1 ? c < n : true).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w, n: c, u: uM[w] || 0 }));
+  const top = (arr) => { const t = arr.filter(x => x.u).sort((a, b) => b.u - a.u).slice(0, 4); t.forEach(x => x.top = true); return [...t, ...arr.filter(x => !x.top)]; };
+  const lars = Object.entries(largos).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w: medEnQ + "x" + w, l: w, n: c, u: uM['L' + w] || 0 }));
+  return { res, tipos, meds: top(meds), lars: top(lars), medEnQ };
+}
+function htmlGuia() {
+  const o = opcionesGuia(); if (!o) return "";
+  const ws = normB(VD.q).split(" ").filter(Boolean);
+  const migas = ws.length && !o.cats ? `<div class="gu-migas">${ws.map((w, i) => `<button class="gu-miga" data-x="gu-quitar" data-i="${i}" aria-label="Sacar ${esc(w)}">${esc(lindo(w))} <span aria-hidden="true">×</span></button>`).join("")}<button class="gu-limpiar" data-x="stk-x" data-xx="vd-limpiar-todo">Empezar la búsqueda de nuevo</button></div>` : "";
+  const chips = (arr, tipo, tope) => { const mas = VD.guiaMas === tipo, vis = mas ? arr : arr.slice(0, tope);
+    return vis.map(x => `<button class="gu-chip gu-${tipo}" data-x="gu-elegir" data-w="${esc(x.w)}" data-t="${tipo}">${x.u ? `<i class="gu-uso" title="Se vende seguido">★</i>` : ""}${esc(tipo === "lar" ? x.l : tipo === "med" ? x.w : lindo(x.w))}<small>${x.n}</small></button>`).join("") + (arr.length > tope ? `<button class="gu-mas" data-x="gu-mas" data-t="${tipo}">${mas ? "− menos" : `+ ${arr.length - tope} más`}</button>` : ""); };
+  if (o.cats) return o.cats.length ? `<div class="guia"><div class="gu-t">¿Qué buscás?</div><div class="gu-fila">${chips(o.cats, "cat", 16)}</div></div>` : `<div class="guia"><div class="gu-t">No hay nada que empiece con «${esc(VD.q)}»</div></div>`;
+  let h = "";
+  if (o.lars?.length) h += `<div class="gu-t">Largo (${esc(o.medEnQ)} x …)</div><div class="gu-fila">${chips(o.lars, "lar", 18)}</div>`;
+  if (o.tipos?.length) h += `<div class="gu-t">Tipo</div><div class="gu-fila">${chips(o.tipos, "tipo", 12)}</div>`;
+  if (o.meds?.length > 1) h += `<div class="gu-t">Medida</div><div class="gu-fila">${chips(o.meds, "med", 18)}</div>`;
+  return (migas || h) ? `<div class="guia">${migas}${h}</div>` : "";
+}
+{ const _hr = htmlResultados; htmlResultados = function () { const o = VD.q && normB(VD.q).trim(); if (o && o.length <= 2 && /^[a-zñ]+$/.test(o)) return htmlGuia(); return htmlGuia() + _hr(); }; }
+function ponerBusqueda(q) { VD.q = q; VD.plegado = false; VD.guiaMas = null; guardarVD(); const i = $("#vd-q"); if (i) i.value = q; if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); quietud && quietud(); }
+Object.assign(X, {
+  "gu-elegir": el => { const w = el.dataset.w, t = el.dataset.t; let ws = normB(VD.q).split(" ").filter(Boolean);
+    if (t === "cat") ws = [w]; else if (t === "lar") ws = ws.filter(x => !/\d/.test(x)).concat(w); else ws.push(w);
+    ponerBusqueda(ws.join(" ")); },
+  "gu-quitar": el => { const ws = normB(VD.q).split(" ").filter(Boolean); ws.splice(+el.dataset.i, 1); ponerBusqueda(ws.join(" ")); $("#vd-q")?.focus(); },
+  "gu-mas": el => { VD.guiaMas = VD.guiaMas === el.dataset.t ? null : el.dataset.t; if ($("#vd-res")) $("#vd-res").innerHTML = htmlResultados(); },
+  "stk-x": el => { if (el.dataset.xx === "vd-limpiar-todo") { ponerBusqueda(""); $("#vd-q")?.focus(); } },
+});
+
+/* La lista de resultados: a igual coincidencia, primero lo que más se vende */
+{ const _rv = resultadosVender; resultadosVender = function () { const r = _rv(), U = usoK(); if (!VD.q || !Object.keys(U).length) return r;
+  const ex = normB(VD.q).split(" ").filter(Boolean).map(w => new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\d/.,])"));
+  return r.map((x, i) => ({ x, i, s: ex.filter(re => re.test(x.txt)).length, u: U[x.k] || 0 })).sort((a, b) => b.s - a.s || b.u - a.u || a.i - b.i).map(o => o.x); }; }
 
 /* =====================================================================
    5i) FINANZAS DEL MES: ganancia de las ventas − gastos = lo que queda
@@ -4111,7 +4229,7 @@ document.addEventListener("keydown", e => { if (e.target?.dataset?.c === "fn-fij
 /* =====================================================================
    CUENTAS POR SECCIÓN de cada lista: qué se le sumó o quitó, y cambiarlo
    ===================================================================== */
-const secDe = l => String(l.descripcion || "").split(" · ")[0].trim() || "General";
+const secDe = l => { const d = String(l.descripcion || ""); return d.includes(" · ") ? d.split(" · ")[0].trim() : "Toda la lista"; };
 const ovDe = l => { const o = provDe(l.proveedor_id)?.secciones?.[secDe(l)]; return o && (o.desc != null || o.iva != null || o.margen != null) ? o : null; };
 { const _ce = costoEf, _pf = precioFila, _rf = rDeFila;
   costoEf = l => { const o = ovDe(l); if (!o) return _ce(l); const c = provDe(l.proveedor_id) || {}; return num(l.costo) * (1 - num(o.desc ?? c.descuento) / 100) * ((o.iva ?? !!c.suma_iva) ? 1.21 : 1); };
@@ -4123,22 +4241,52 @@ function origenPrecio(l) {
   if (!c?.calcula && l.precios?.length) { const m = l.precios[0].m; return `de tu Excel${m ? ` (+${pct((m - 1) * 100)})` : ""}`; }
   return `margen de la casa ${pct(margenCasa(c))}`;
 }
-function htmlSecciones(c) {
-  const filas = D.lista_precios.filter(l => l.proveedor_id === c.id); if (!filas.length) return "";
-  const g = {}; filas.forEach(l => { const s = secDe(l); (g[s] = g[s] || []).push(l); });
-  const secs = Object.entries(g).sort((a, b) => b[1].length - a[1].length);
-  const ab = A.verSecs === c.id;
-  const fila = ([s, ls]) => { const o = c.secciones?.[s] || {}, tieneOv = o.desc != null || o.iva != null || o.margen != null;
-    const ms = ls.map(l => l.precios?.[0]?.m).filter(Boolean).sort((a, b) => a - b), med = ms.length ? ms[Math.floor(ms.length / 2)] : null;
-    const ahora = tieneOv ? "Cambiado acá" : (!c.calcula && med) ? `Excel: ${med >= 1 ? "+" : ""}${pct((med - 1) * 100)} sobre el precio de lista` : `Casa: margen ${pct(margenCasa(c))}`;
-    return `<tr><td><b>${esc(s)}</b><div class="sub">${ls.length} artículo${ls.length === 1 ? "" : "s"}</div></td><td>${ahora}</td>
-      <td><input type="text" inputmode="decimal" class="sec-in" data-c="sec" data-k="desc" data-s="${esc(s)}" value="${o.desc ?? ""}" placeholder="${c.descuento ?? 0}"></td>
-      <td><select data-c="sec" data-k="iva" data-s="${esc(s)}"><option value="" ${o.iva == null ? "selected" : ""}>Como la casa (${c.suma_iva ? "suma" : "no suma"})</option><option value="1" ${o.iva === true ? "selected" : ""}>Suma IVA 21%</option><option value="0" ${o.iva === false ? "selected" : ""}>No suma IVA</option></select></td>
-      <td><input type="text" inputmode="decimal" class="sec-in" data-c="sec" data-k="margen" data-s="${esc(s)}" value="${o.margen ?? ""}" placeholder="${(!c.calcula && med) ? "Excel" : margenCasa(c)}"></td>
-      <td>${tieneOv ? `<button class="b-link" data-x="sec-reset" data-s="${esc(s)}" data-id="${c.id}">Volver ${!c.calcula && med ? "al Excel" : "a la casa"}</button>` : ""}</td></tr>`; };
-  return `<div class="caja sec-caja"><button class="sec-cab" data-x="sec-ver" data-id="${c.id}" aria-expanded="${ab}"><b>Cuentas por sección</b><span>${secs.length} secciones · qué % se sumó o se quitó en cada una ${ab ? "▴" : "▾"}</span></button>
-    ${ab ? `<p class="sub" style="margin:0 16px 10px">Si dejás un casillero vacío, usa lo de tu Excel o lo de la casa. Si ponés un número, esa sección se calcula con lo que pusiste.</p><div class="tbl-w"><table class="tbl sec-tbl"><thead><tr><th>Sección</th><th>Ahora</th><th>Bonificación %</th><th>IVA</th><th>Margen %</th><th></th></tr></thead><tbody>${secs.map(fila).join("")}</tbody></table></div>` : ""}</div>`;
+/* Redondeo hacia arriba, por casa (se elige en la misma pantalla de la lista) */
+const REDONDEOS = [["auto5", "Automático: hasta $100 al peso, después de a $5"], ["exacto", "No redondear (con centavos)"], ["1", "Al peso"], ["5", "De a $5"], ["10", "De a $10"], ["50", "De a $50"], ["100", "De a $100"]];
+function redondearCasa(c, n) { if (n == null || !isFinite(n)) return n; const r = c?.redondeo || "auto5";
+  if (r === "exacto") return Math.round(n * 100) / 100; const paso = r === "auto5" ? (n < 100 ? 1 : 5) : num(r); return Math.ceil(n / paso - 1e-9) * paso; }
+{ const _pf = precioFila, _rf = rDeFila;
+  precioFila = l => redondearCasa(provDe(l.proveedor_id), _pf(l));
+  rDeFila = l => { const r = _rf(l), c = provDe(l.proveedor_id); if (r.precio != null) r.precio = redondearCasa(c, r.precio); if (r.mayor != null) r.mayor = redondearCasa(c, r.mayor); if (r.alts) r.alts = r.alts.map(a => ({ ...a, p: redondearCasa(c, num(a.p)) })); return r; }; }
+
+/* Las cuentas de la lista, a la vista y agrupadas: secciones con la misma cuenta van juntas */
+function gruposCuentas(c) {
+  const g = {}; D.lista_precios.filter(l => l.proveedor_id === c.id).forEach(l => { const s = secDe(l); (g[s] = g[s] || []).push(l); });
+  const grupos = {};
+  Object.entries(g).forEach(([s, ls]) => { const k = cuentaPartes(ls[0]).filter(x => x[0] !== "otro").map(x => x[1]).join(" · ");
+    const G = grupos[k] = grupos[k] || { k, secs: [], n: 0, muestra: ls[0], ov: !!ovDe(ls[0]) }; G.secs.push(s); G.n += ls.length; });
+  return Object.values(grupos).sort((a, b) => b.n - a.n);
 }
+function htmlSecciones(c) {
+  if (!D.lista_precios.some(l => l.proveedor_id === c.id)) return "";
+  const gs = gruposCuentas(c);
+  const fila = (G, i) => { const o = c.secciones?.[G.secs[0]] || {}, partes = cuentaPartes(G.muestra);
+    const nombres = G.secs[0] === "Toda la lista" ? "Toda la lista" : G.secs.slice(0, 4).join(" · ") + (G.secs.length > 4 ? ` y ${G.secs.length - 4} más` : "");
+    return `<div class="cg"><div class="cg-q"><b>${esc(nombres)}</b><span>${G.n.toLocaleString("es-AR")} artículo${G.n === 1 ? "" : "s"}${G.secs.length > 1 ? ` · ${G.secs.length} secciones` : ""}</span></div>
+      <div class="cg-c">${partes.filter(x => x[0] !== "otro").map(([t, s]) => `<span class="cta cta-${t}">${s}</span>`).join("")}</div>
+      <div class="cg-e"><label>Bonif. %<input type="text" inputmode="decimal" data-c="grp" data-k="desc" data-g="${i}" value="${o.desc ?? ""}" placeholder="${c.descuento ?? 0}"></label>
+        <label>IVA<select data-c="grp" data-k="iva" data-g="${i}"><option value="" ${o.iva == null ? "selected" : ""}>${c.suma_iva ? "Suma" : "No suma"}</option><option value="1" ${o.iva === true ? "selected" : ""}>Suma 21%</option><option value="0" ${o.iva === false ? "selected" : ""}>No suma</option></select></label>
+        <label>Ganancia %<input type="text" inputmode="decimal" data-c="grp" data-k="margen" data-g="${i}" value="${o.margen ?? ""}" placeholder="${G.muestra.precios?.[0]?.m && !c.calcula ? Math.round((G.muestra.precios[0].m - 1) * 1000) / 10 : margenCasa(c)}"></label>
+        ${G.ov ? `<button class="b-link" data-x="grp-reset" data-g="${i}">Volver ${G.muestra.precios?.length && !c.calcula ? "al Excel" : "a la casa"}</button>` : ""}</div></div>`; };
+  A._grupos = gs;
+  return `<div class="caja cuentas-vista"><div class="cv-cab"><div><b>Cuentas de esta lista</b><span>${gs.length === 1 ? "Todos los artículos tienen la misma cuenta." : `${gs.length} cuentas distintas, agrupadas.`} Cambiás un número y se recalcula todo ese grupo.</span></div>
+    <label class="cv-red">Redondear hacia arriba<select data-c="casa-red">${REDONDEOS.map(([k, n]) => `<option value="${k}" ${(c.redondeo || "auto5") === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    ${gs.map(fila).join("")}</div>`;
+}
+X["grp-reset"] = async el => { const c = provDe(A.casa), G = A._grupos?.[+el.dataset.g]; if (!c || !G) return; const s = { ...(c.secciones || {}) }; G.secs.forEach(x => delete s[x]); c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast("Ese grupo vuelve a como estaba"); };
+document.addEventListener("change", async e => {
+  const el = e.target, c = A.casa && provDe(A.casa); if (!c) return;
+  if (el.dataset?.c === "casa-red") { c.redondeo = el.value; await DB.update("proveedores", { id: c.id, redondeo: el.value }); await cargarTodo(); pintarPanel(); return toast("Redondeo actualizado"); }
+  if (el.dataset?.c !== "grp") return; const G = A._grupos?.[+el.dataset.g]; if (!G) return;
+  const s = { ...(c.secciones || {}) }, k = el.dataset.k; let v;
+  if (k === "iva") v = el.value === "" ? null : el.value === "1"; else { const t = String(el.value).trim(); v = t === "" ? null : num(t.replace(",", ".")); }
+  G.secs.forEach(x => { s[x] = { ...(s[x] || {}), [k]: v }; }); c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast(`Cuenta cambiada en ${G.n.toLocaleString("es-AR")} artículos`);
+});
+/* Bulonería General: Clara confirmó que el costo es el precio de lista (sin bonificación ni IVA) */
+async function migrarBG() { if (NEG.mig_bg_lista || !esDueno()) return; const c = D.proveedores.find(p => /bulon[eé]r[ií]a general/i.test(p.nombre));
+  if (c && (num(c.descuento) || c.suma_iva)) { c.descuento = 0; c.suma_iva = false; await DB.update("proveedores", { id: c.id, descuento: 0, suma_iva: false }); }
+  NEG = { ...NEG, mig_bg_lista: true }; await DB.saveNegocio(NEG); }
+{ const _pp = pintarPanel; pintarPanel = function () { _pp(); if (!NEG.mig_bg_lista && D.proveedores?.length) migrarBG().then(() => pintarPanel()); }; }
 X["sec-ver"] = el => { A.verSecs = A.verSecs === el.dataset.id ? null : el.dataset.id; pintarPanel(); };
 X["sec-reset"] = async el => { const c = provDe(el.dataset.id); const s = { ...(c.secciones || {}) }; delete s[el.dataset.s]; c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast("Esa sección vuelve a como estaba"); };
 document.addEventListener("change", async e => {
@@ -4147,6 +4295,27 @@ document.addEventListener("change", async e => {
   if (k === "iva") o.iva = el.value === "" ? null : el.value === "1"; else { const v = String(el.value).trim(); o[k] = v === "" ? null : num(v.replace(",", ".")); }
   s[el.dataset.s] = o; c.secciones = s; await DB.update("proveedores", { id: c.id, secciones: s }); await cargarTodo(); pintarPanel(); toast(`Sección «${el.dataset.s}» actualizada`);
 });
+
+/* La cuenta de cada fila, en palabras cortas: −16,65% · +IVA 21% · +40% */
+function cuentaPartes(l) {
+  const c = provDe(l.proveedor_id) || {}, o = ovDe(l), P = [];
+  if (o) { const d = o.desc ?? c.descuento; if (num(d)) P.push(["menos", `−${pct(d)} bonif.`]); if (o.iva ?? !!c.suma_iva) P.push(["mas", "+IVA 21%"]); P.push(["gan", `+${pct(o.margen ?? margenCasa(c))} ganancia`]); return P; }
+  if (!c.calcula && l.precios?.length) { if (l.costo_guia != null && num(l.costo)) { const k = num(l.costo_guia) / num(l.costo); P.push(["menos", `lista ×${k.toLocaleString("es-AR", { maximumFractionDigits: 4 })}`]); }
+    const m = l.precios[0].m; P.push(["gan", m ? `${m >= 1 ? "+" : ""}${pct((m - 1) * 100)} (tu Excel)` : "precio de tu Excel"]); if (l.precios.length > 1) P.push(["otro", `${l.precios.length - 1} precio${l.precios.length > 2 ? "s" : ""} más`]); return P; }
+  if (num(c.coef) > 0) P.push(["menos", `lista ×${num(c.coef).toLocaleString("es-AR")}`]); else { if (num(c.descuento)) P.push(["menos", `−${pct(c.descuento)} bonif.`]); if (c.suma_iva) P.push(["mas", "+IVA 21%"]); }
+  P.push(["gan", `+${pct(margenCasa(c))} ganancia`]); return P;
+}
+const cuentaChips = l => cuentaPartes(l).map(([t, s]) => `<span class="cta cta-${t}">${s}</span>`).join("");
+function avisoCuentas(c) {
+  const g = {}; D.lista_precios.filter(l => l.proveedor_id === c.id).forEach(l => { const k = cuentaPartes(l).filter(x => x[0] !== "otro").map(x => x[1]).join(" · "); g[k] = (g[k] || 0) + 1; });
+  const ks = Object.entries(g).sort((a, b) => b[1] - a[1]); if (ks.length < 2) return "";
+  return `<div class="aviso-ctas"><b>Ojo: esta lista tiene ${ks.length} cuentas distintas</b><ul>${ks.slice(0, 6).map(([k, n]) => `<li><span>${esc(k)}</span><em>${n.toLocaleString("es-AR")} artículo${n === 1 ? "" : "s"}</em></li>`).join("")}${ks.length > 6 ? `<li><span>y ${ks.length - 6} más…</span></li>` : ""}</ul><small>Mirá y cambiá cada una en «Cuentas por sección», acá abajo.</small></div>`;
+}
+
+/* Ventas de hoy: el recibo se ve ahí mismo, dentro de cada venta */
+X["vh-recibo"] = el => { const box = el.closest(".vh-v").querySelector(".vh-rec"); if (box.innerHTML) { box.innerHTML = ""; el.textContent = "Ver recibo"; return; } const p = D.pedidos.find(x => x.id === el.dataset.id);
+  box.innerHTML = htmlRecibo(p) + `<div class="vh-rec-b"><button class="vd-btn vd-claro" data-x="vh-imp" data-id="${p.id}">Imprimir</button>${esDueno() ? `<button class="vd-btn vd-claro" data-x="devolver" data-id="${p.id}">Devolver artículos</button><button class="vd-btn vd-texto" style="color:var(--rojo)" data-x="anular-venta" data-id="${p.id}">Anular venta</button>` : ""}</div>`; el.textContent = "Ocultar recibo"; };
+X["vh-imp"] = el => { const p = D.pedidos.find(x => x.id === el.dataset.id); $("#imprimir").innerHTML = htmlRecibo(p); window.print(); };
 
 /* =====================================================================
    6) ARRANQUE
