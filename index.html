@@ -974,6 +974,23 @@ body:not(.en-panel) #top-verde{display:none!important}
 #modales input[type=number]::-webkit-inner-spin-button,#modales input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #modales input[type=number]{-moz-appearance:textfield}
 
+/* La cuenta: los artículos se destacan por sobre los botones */
+.vd-der .vd-lineas{background:#F3F8F4;margin:10px 12px 0;border:1.5px solid #CFE3D6;border-radius:14px;overflow:hidden}
+.vd-der .vd-lineas .vd-vacio{background:transparent}
+.vd-lineas .vd-linea{background:#fff;border-bottom:1px solid #E2ECE5}
+.vd-lineas .vd-linea:last-child{border-bottom:0}
+.vd-lt b{font-size:18.5px;font-weight:700;color:var(--tinta)}
+.vd-ls{font-size:23px;font-weight:800;color:var(--verde)}
+.vd-extra .vd-btn{min-height:42px;font-size:15.5px;font-weight:600;background:transparent;border:1.5px solid var(--linea);color:var(--gris)}
+.vd-extra .vd-btn:hover{border-color:var(--verde-2);color:var(--verde)}
+/* Empezar de nuevo más notorio */
+.vd-reset{display:inline-flex;align-items:center;gap:8px;background:#FBEDEE;color:var(--rojo);border:1.5px solid #EBC3C6;border-radius:10px;padding:9px 14px;font-size:15.5px;font-weight:700}
+.vd-reset:hover{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+/* Lista: el artículo señalado con el mouse se sombrea en azul */
+.vd-fila2{transition:background .12s,box-shadow .12s}
+.vd-fila2:hover{background:#E6ECF7!important;box-shadow:inset 6px 0 0 #2F4E8F}
+.vd-fila2:hover .vd-t b{color:#1B2A4A}
+
 </style>
 </head>
 <body>
@@ -2680,7 +2697,7 @@ function htmlCuenta() {
       <button class="vd-btn vd-verde vd-grande" data-x="vd-cobrar" ${falta ? "disabled" : ""}>Listo, cobrado</button>${volver}</div>`; }
   if (VD.pago === "Fiado") pago = htmlFiado(t);
   const nPres = D.pedidos.filter(p => p.estado === "presupuesto").length, dsc = descuentoCuenta();
-  return `<div class="vd-cab"><h2>La cuenta</h2>${VD.lineas.length && !VD.pago ? `<button class="vd-btn vd-texto" data-x="vd-vaciar">Empezar de nuevo</button>` : ""}</div>
+  return `<div class="vd-cab"><h2>La cuenta</h2>${VD.lineas.length && !VD.pago ? `<button class="vd-reset" data-x="vd-vaciar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Empezar de nuevo</button>` : ""}</div>
     ${VD.presId ? `<div class="vd-aviso" style="margin:10px 14px 0;color:var(--azul);background:#E7EAF1">Presupuesto N.º ${esc(VD.presNum || "")} pasado a la cuenta</div>` : ""}
     ${VD.modoPres ? `<div class="vd-aviso vd-armando">Estás armando un <b>presupuesto nuevo</b>. Agregá los artículos y tocá «Guardar presupuesto».</div>` : ""}
     <div class="vd-lineas">${lineas || `<div class="vd-vacio" style="padding:30px 10px"><p>Tocá un artículo de la lista para agregarlo.</p></div>`}</div>
