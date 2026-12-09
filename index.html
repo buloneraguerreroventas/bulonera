@@ -1174,6 +1174,20 @@ body:not(.en-panel) #top-verde{display:none!important}
 .vd-fila:has(.stk-acc){grid-template-columns:minmax(0,1fr) auto auto}
 @media (max-width:700px){.vd-fila:has(.stk-acc){grid-template-columns:minmax(0,1fr) auto}.stk-acc{grid-column:1/-1}}
 
+/* Casas y listas: tarjetas */
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:6px 0 22px}
+.cl-t{background:#fff;border:1px solid var(--linea);border-top:8px solid var(--cc);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 var(--linea)}
+.cl-cab b{display:block;font-size:22px}.cl-cab span{font-size:15px;color:var(--gris)}.cl-cab em{color:var(--rojo);font-style:normal;font-weight:700}
+.cl-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.cl-subir{flex:1;background:var(--cc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cl-subir:hover{filter:brightness(1.1)}
+.cl-ver{flex:1;background:#fff;border:2px solid var(--linea);border-radius:12px;padding:12px;font-size:16px;font-weight:700;color:var(--tinta)}
+.cl-ver:hover{border-color:var(--cc)}
+.cl-nueva{--cc:var(--verde);border:2.5px dashed #9FC5AF;border-top:2.5px dashed #9FC5AF;background:#F3F8F4;align-items:center;justify-content:center;text-align:center;min-height:150px;color:var(--verde);cursor:pointer}
+.cl-nueva span{font-size:44px;font-weight:300;line-height:1}.cl-nueva b{font-size:20px}.cl-nueva small{font-size:14.5px;color:var(--gris)}
+.cl-nueva:hover{background:#E8F1EC}
+.cl-tabla{margin-bottom:18px}.cl-tabla summary{cursor:pointer;font-weight:700;color:var(--gris);padding:8px 0;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -1393,6 +1407,8 @@ const Remoto = {
 };
 const DEMO = !CONFIG.supabaseUrl || !CONFIG.supabaseKey;
 const DB = DEMO ? Local : Remoto;
+/* Al conectarse por internet, se borra lo de prueba que quedó guardado en esta compu */
+if (!DEMO) { try { if (!localStorage.getItem("bg-conectado")) { ["bg-v3", "bg-v2-sesion", "bg-vd", "bg-stk"].forEach(k => localStorage.removeItem(k)); localStorage.setItem("bg-conectado", "1"); } } catch (e) {} }
 let NEG = { ...NEG_DEF };
 
 /* ---------- Datos de ejemplo (sólo modo prueba) ---------- */
@@ -1779,7 +1795,7 @@ function pintarPanel() {
   pintarLat(); avisoRed();
   const V = { finanzas: pFinanzas, stock: pStock, faltantes: pFaltantes, clientes: pClientes, vender: pVender, inventario: pInventario, etiquetas: pEtiquetas, resumen: pResumen, mostrador: pMostrador, pedidos: pPedidos, productos: pProductos, familias: pFamilias, casas: pCasas, caja: pCaja, ajustes: pAjustes };
   A.hist = A.hist || []; if (A._ult && A._ult !== A.vista && !A._volviendo) { A.hist.push(A._ult); if (A.hist.length > 20) A.hist.shift(); } A._ult = A.vista; A._volviendo = false;
-  const atras = A.hist[A.hist.length - 1] || "vender", nomAtras = (VISTAS.find(v => v[0] === atras) || [, "Vender"])[1];
+  const atras = A.vista === "casas" && A.casa ? "casas" : (A.hist[A.hist.length - 1] || "vender"), nomAtras = A.vista === "casas" && A.casa ? "todas las listas" : (VISTAS.find(v => v[0] === atras) || [, "Vender"])[1];
   $("#cont").innerHTML = (DEMO ? `<div class="demo" style="margin:-26px -32px 20px">Modo prueba · los datos quedan sólo en este navegador</div>` : "") + (A.vista !== "vender" ? `<div class="barra-volver"><button class="volver" data-x="volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver<span>a ${esc(nomAtras)}</span></button>${atras !== "vender" ? `<button class="volver-ventas" data-x="ir-ventas">VENTAS</button>` : ""}</div>` : "") + vistaConPortada(A.vista, V[A.vista]);
   if (A.vista === "mostrador") setTimeout(() => $("#pos-q")?.focus(), 30);
   if (A.vista === "vender" && !VD.pago) enfocar("#vd-q");
@@ -2166,6 +2182,13 @@ function edFamilia(f0) {
 }
 
 /* ---------- Casas y listas ---------- */
+function tarjetasCasas() {
+  return `<div class="cl-grid">${D.proveedores.map(c => { const l = D.lista_precios.filter(x => x.proveedor_id === c.id).length; const vieja = c.actualizado && Date.now() - new Date(c.actualizado) > 30 * 864e5;
+    return `<div class="cl-t" style="--cc:${colorCasa(c)}"><div class="cl-cab"><b>${esc(c.nombre)}</b><span>${l ? `${miles(l)} artículos` : "Sin lista todavía"}${c.actualizado ? ` · lista del ${fecha(c.actualizado)}` : ""}${vieja ? ` · <em>vieja</em>` : ""}</span></div>
+    <div class="cl-acc"><button class="cl-subir" data-x="importar" data-id="${c.id}">${l ? "Subir lista nueva" : "Subir su lista"}</button>${l ? `<button class="cl-ver" data-x="casa" data-id="${c.id}">Ver lista y cuentas</button>` : ""}</div></div>`; }).join("")}
+    <button class="cl-t cl-nueva" data-x="ed-casa"><span aria-hidden="true">+</span><b>Casa nueva</b><small>Ponés el nombre y subís su lista</small></button></div>`;
+}
+
 function pCasas() {
   if (A.casa) return pCasaDet(provDe(A.casa));
   const multi = D.productos.filter(p => costos(p).length > 1);
@@ -2210,7 +2233,7 @@ function edCasa(c0) {
     `${c.id ? `<button class="b b-3 b-x izq" id="ec-del">Borrar casa</button>` : ""}<button class="b b-3" data-x="cerrar">Cancelar</button><button class="b b-1" id="ec-ok">Guardar</button>`);
   $$("[data-col]").forEach(b => b.onclick = () => { c.color = b.dataset.col; $$("[data-col]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   $("#ec-ok").onclick = async () => { c.color = c.color || colorCasa(c); c.nombre = $("#ec-n").value.trim(); if (!c.nombre) return toast("Poné el nombre"); c.contacto = $("#ec-c").value.trim(); c.telefono = $("#ec-t").value.trim(); c.descuento = num($("#ec-d").value); c.coef = nOrNull(String($("#ec-coef").value).replace(",", ".")); c.margen = nOrNull($("#ec-m").value); c.mayor_cant = nOrNull($("#ec-mc").value); c.mayor_margen = nOrNull($("#ec-mm").value); c.margen_caja = nOrNull($("#ec-mcj").value); c.suma_iva = $("#ec-iva").checked; c.notas = $("#ec-no").value.trim();
-    await DB.save("proveedores", c); await cargarTodo(); await recalcularPrecios(true); cerrarModal(); pintarPanel(); toast("Casa guardada · precios recalculados"); };
+    const eraNueva = !c.id; await DB.save("proveedores", c); await cargarTodo(); await recalcularPrecios(true); cerrarModal(); pintarPanel(); toast("Casa guardada · precios recalculados"); if (eraNueva && await confirmar(`¿Subís ahora la lista de ${c.nombre}?`, "Sí, subir la lista")) modalImportar(c.id); };
   if ($("#ec-del")) $("#ec-del").onclick = async () => { if (!await confirmar(`¿Borrar ${c.nombre} y toda su lista? Los productos quedan, sin este costo.`)) return; await DB.del("proveedores", c.id); A.casa = null; cerrarModal(); await cargarTodo(); await recalcularPrecios(true); pintarPanel(); };
 }
 function vincularFila(lid) {
@@ -2742,7 +2765,7 @@ const colorCasa = c => c?.color || COLORES_CASA[Math.max(0, D.proveedores.findIn
 
 /* Búsqueda tolerante: 1" = 1' = 1 pulgada · 9 mm = 9mm · 1/4x1 = 1/4*1 */
 const normB = s => norm(s).replace(/[’´`"”″]/g, "'").replace(/\bpulg(adas?)?\.?/g, "'").replace(/(\d)\s+'/g, "$1'")
-  .replace(/\*/g, "x").replace(/(\d)\s*x\s*(?=[\d/])/g, "$1x").replace(/\bmts\b/g, "mt").replace(/\s+/g, " ").trim();
+  .replace(/\*/g, "x").replace(/(\d)\s*x\s*(?=[\d/])/g, "$1x").replace(/\bmts\b/g, "mt").replace(/(^|\s)[^a-z0-9ñ\s]+(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
 /* en el texto de la lista también se pegan número y unidad («9 mm» → «9mm») para que «9mm» lo encuentre */
 const normH = s => normB(s).replace(/(\d)\s+(mm|cm|mt|metros?|kg|kgs|kilos?|lts?|litros?|gr|grs|cc|ml|v|ah|w)\b/g, "$1$2 $1 $2");
 
@@ -3035,7 +3058,7 @@ function portadaHTML(v, P) {
       <span class="pt-top"><span class="pt-ic">${PIC[t.ic] || ""}</span><span class="pt-etq">${t.etq}</span>${t.x ? `<span class="pt-flecha" aria-hidden="true">›</span>` : ""}</span><b class="pt-val ${/^[\d$\s.,%—-]+$/.test(String(t.valor).replace(/&nbsp;/g, "")) ? "" : "pt-palabra"}">${t.valor}</b>${t.nota ? `<span class="pt-nota">${t.nota}</span>` : ""}</${t.x ? "button" : "div"}>`;
   const accion = a => `<button class="pt-acc ${a.primario ? "pt-prim" : ""}" data-x="${a.x}" ${a.attrs || ""}>${PIC[a.ic] || ""}<span>${a.txt}</span></button>`;
   return `<header class="pt-cab"><h1>${P.titulo}</h1><p>${P.frase}</p></header>
-    ${P.tarjetas?.length ? `<div class="pt-cards">${P.tarjetas.map(tarjeta).join("")}</div>` : ""}
+    ${P.html ? P.html : P.tarjetas?.length ? `<div class="pt-cards">${P.tarjetas.map(tarjeta).join("")}</div>` : ""}
     ${P.extra || ""}
     ${P.acciones?.length ? `<div class="pt-accs">${P.acciones.map(accion).join("")}</div>` : ""}
     ${P.sinDetalle && !abierto ? "" : `<button class="pt-det" data-x="det" data-v="${v}" aria-expanded="${abierto}"><span>${abierto ? "Ocultar el detalle" : P.det || "Ver detalle"}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate(${abierto ? 180 : 0}deg)"><path d="m6 9 6 6 6-6"/></svg></button>`}`;
@@ -3085,10 +3108,8 @@ const PORTADAS = {
   familias: () => ({ titulo: "Familias de productos", frase: "Cada familia tiene su ficha: todos sus productos se cargan y se ven igual. Tocá una para cambiarla.", det: "Ver la tabla completa",
       tarjetas: D.familias.map(f => ({ ic: null, etq: f.online ? "Se ve en la web" : "Sólo en el local", valor: esc(f.nombre), nota: `${D.productos.filter(p => p.familia_id === f.id).length} productos · margen ${pct(f.margen ?? NEG.margen)}`, tono: f.online ? "verde" : "gris", x: "ed-fam", attrs: `data-id="${f.id}"` })).map(t => ({ ...t, ic: "caja2" })),
       acciones: [{ ic: "mas", txt: "Nueva familia", x: "ed-fam", primario: true }] }),
-  casas: () => ({ titulo: "Casas y listas de precios", frase: "Tus proveedores. Tocá una casa para ver su lista o subir la nueva cuando cambien los precios.", det: "Comparar precios entre casas",
-      tarjetas: D.proveedores.map(c => { const n = D.lista_precios.filter(l => l.proveedor_id === c.id).length, vieja = !c.actualizado || Date.now() - new Date(c.actualizado) > 30 * 864e5;
-        return { ic: "casa", etq: n ? `${n.toLocaleString("es-AR")} artículos` : "Sin lista todavía", valor: esc(c.nombre), nota: c.actualizado ? `Lista del ${fecha(c.actualizado)}${vieja ? " · ¡vieja!" : ""}` : "Subí la lista", tono: !n ? "rojo" : vieja ? "ambar" : "verde", x: "casa", attrs: `data-id="${c.id}" style="--c:${colorCasa(c)};--t:${colorCasa(c)}1F"` }; }),
-      acciones: [{ ic: "mas", txt: "Nueva casa", x: "ed-casa", primario: true }] }),
+  casas: () => ({ titulo: "Casas y listas de precios", frase: "Tus proveedores. Subí la lista nueva de cada casa cuando cambien los precios, o agregá una casa nueva.", det: "Comparar precios entre casas",
+      html: tarjetasCasas(), acciones: [] }),
   caja: () => { const vh = vendHoy(), mh = D.movimientos.filter(m => m.fecha === hoy()), efe = sumaMedio(vh, "Efectivo") + S$(mh.filter(m => m.tipo === "ingreso" && m.medio === "Efectivo"), "monto"), gEfe = S$(mh.filter(m => m.tipo === "egreso" && m.medio === "Efectivo"), "monto"), gastos = S$(mh.filter(m => m.tipo === "egreso"), "monto");
     return { titulo: "Caja y ventas", frase: `El balance de hoy, ${new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}. Abajo podés ver cada venta, otros días y el mes.`, det: "Ver cada venta, otros días y el mes",
       tarjetas: [
@@ -4015,7 +4036,7 @@ X["vd-alt"] = el => { const r = rDeK(el.dataset.k); const a = r?.alts?.[+el.data
 function limpiarBusqueda() { VD.q = ""; VD.plegado = true; guardarVD(); refrescarVender(); const q = $("#vd-q"); if (q) { q.value = ""; q.focus(); } const bb = $(".vd-borrar"); if (bb) bb.hidden = true; quietud(); }
 
 /* ---------- Volver ---------- */
-X.volver = () => { A.hist = A.hist || []; const v = A.hist.pop() || "vender"; A._volviendo = true; A.vista = v; pintarPanel(); scrollTo(0, 0); };
+X.volver = () => { if (A.vista === "casas" && A.casa) { A.casa = null; pintarPanel(); return scrollTo(0, 0); } A.hist = A.hist || []; const v = A.hist.pop() || "vender"; A._volviendo = true; A.vista = v; pintarPanel(); scrollTo(0, 0); };
 
 /* ---------- Para quién es la venta (particular o empresa) y quién retiró ---------- */
 function htmlParaQuien() {
