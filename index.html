@@ -1188,6 +1188,134 @@ body:not(.en-panel) #top-verde{display:none!important}
 .cl-nueva:hover{background:#E8F1EC}
 .cl-tabla{margin-bottom:18px}.cl-tabla summary{cursor:pointer;font-weight:700;color:var(--gris);padding:8px 0;font-size:15px}
 
+/* =====================================================================
+   PIEL NUEVA: textura, profundidad y detalles (dic 2026)
+   ===================================================================== */
+:root{
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 0 0.1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  --hilo:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px);
+  --carta:linear-gradient(180deg,#FFFFFF 0%,#FDFCF9 60%,#FAF8F3 100%);
+  --borde-s:rgba(30,40,32,.09);
+  --som-1:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(20,30,24,.05),0 6px 18px -10px rgba(20,45,32,.22);
+  --som-2:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(20,30,24,.06),0 14px 32px -14px rgba(20,45,32,.30);
+}
+/* fondo: papel con grano y una luz suave arriba */
+body{background-color:#F2EFE8;background-image:radial-gradient(1200px 520px at 15% -8%,rgba(255,255,255,.85),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(214,228,218,.45),transparent 65%),var(--grano);background-attachment:fixed}
+
+/* franja verde: tornasol + trama fina + brillo */
+#top-verde,.vd-cab,.t-cab{position:relative;isolation:isolate}
+#top-verde::before,.t-cab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--hilo),linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%,rgba(0,0,0,.12)),var(--grano);mix-blend-mode:normal;opacity:.9}
+
+/* tarjetas y paneles: blanco cálido con relieve */
+.pt-card,.cl-t,.caja,.kpis,.panel,.vd-der>*,.guia,.vd-lista,.md-acc,.tj,.stk-c2,.fn-f,.modal,.dlg-caja,.cuentas-vista,.vd-casa{background-image:var(--carta)}
+.pt-card,.cl-t,.caja,.panel,.guia,.vd-lista,.md-acc,.tj,.modal,.dlg-caja,.cuentas-vista{border-color:var(--borde-s)!important;box-shadow:var(--som-1)}
+.pt-card,.cl-t,.md-acc,.tj{transition:transform .15s ease,box-shadow .15s ease}
+.pt-card:hover,.cl-t:hover,.md-acc:hover,.tj:hover{transform:translateY(-2px);box-shadow:var(--som-2)}
+.guia,.vd-lista,.caja,.panel{border-radius:16px}
+.modal{border-radius:18px;overflow:hidden}
+.modal-h{background:linear-gradient(180deg,#fff,#F8F6F1);border-bottom:1px solid var(--borde-s)}
+.modal-f{background:linear-gradient(180deg,#FAF8F3,#F3F0E9)}
+
+/* tarjetas de casa: banda de color con brillo y trama */
+.cl-t{border-top:0!important;position:relative;overflow:hidden;padding-top:26px}
+.cl-t::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--hilo),linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.12)),var(--cc)}
+.cl-t::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cc) 14%,transparent),transparent 70%);pointer-events:none}
+.cl-nueva::before,.cl-nueva::after{display:none}
+
+/* botones principales: degradé, luz arriba, canto abajo */
+.b-1,.vd-verde,.cl-subir,.pt-prim,.dlg-si,.stk-acc,.vd-ok{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%,rgba(0,0,0,.10))!important;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 3px 8px -2px rgba(15,40,28,.35)!important;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.b-1:hover,.vd-verde:hover,.cl-subir:hover,.pt-prim:hover{filter:brightness(1.08)}
+.b-1:active,.vd-verde:active,.cl-subir:active,.vd-mas:active{transform:translateY(1px);box-shadow:0 1px 2px rgba(0,0,0,.25) inset!important}
+.vd-mas{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.30),transparent 55%),linear-gradient(180deg,#2B6A4C,#173F2D)!important;box-shadow:0 -3px 0 rgba(0,0,0,.25) inset,0 4px 10px -3px rgba(15,40,28,.5)!important}
+.b-3,.vd-claro,.cl-ver,.vd-cantb,.gu-ocultar,.pt-acc:not(.pt-prim){background-image:linear-gradient(180deg,#fff,#F6F4EF)!important;box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(20,30,24,.07)}
+
+/* botones de casa (Vender / Stock): volumen */
+.vd-casa,.vd-casas button,.stk-casas button{background-image:var(--hilo),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.14))!important}
+
+/* chips de la búsqueda guiada */
+.gu-chip{background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))!important;box-shadow:0 1px 0 #fff inset,0 2px 0 rgba(0,0,0,.06),0 2px 6px -3px rgba(0,0,0,.18)!important}
+.gu-chip:hover{transform:translateY(-1px)}
+.gu-chip.gu-sel{background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08))!important}
+.gu-t{display:flex;align-items:center;gap:10px}
+.gu-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--linea),transparent)}
+.gu-t-cab::after{display:none}
+
+/* buscador: hundido, con foco luminoso */
+.vd-busca,.busca,#vd-q{box-shadow:0 2px 3px rgba(20,30,24,.06) inset}
+.vd-busca{background-image:linear-gradient(180deg,#FBFAF7,#fff)}
+.vd-busca:focus-within{box-shadow:0 0 0 4px rgba(37,96,63,.14),0 2px 3px rgba(20,30,24,.06) inset}
+
+/* filas de resultados y de la cuenta */
+.vd-fila2{background-image:linear-gradient(90deg,color-mix(in srgb,var(--cc) 5%,transparent),transparent 30%)}
+.vd-fila2:nth-child(even){background-color:rgba(250,248,243,.7)}
+.vd-doc{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:1px 8px 1px 6px;border-radius:999px;background:#F1EEE6;border:1px solid #E4DFD3;color:#5B6168;font-size:.92em;font-weight:600;vertical-align:1px}
+.vd-doc svg{opacity:.7}
+.vd-linea{background-image:var(--carta)}
+
+/* Mi día */
+.md-ic,.md-img{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2px 6px -2px rgba(0,0,0,.15)}
+
+/* tablas */
+.tbl thead th{background:linear-gradient(180deg,#F8F6F1,#F1EEE7)!important}
+.tbl tbody tr:hover td{background:#F7F9F7}
+
+/* importar: zona para soltar, pestañas por archivo */
+.im-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:26px 16px;border:2.5px dashed #B9CFC1;border-radius:16px;background:var(--hilo),linear-gradient(180deg,#F6FAF7,#EEF5F0);color:var(--verde);text-align:center;cursor:pointer;transition:.15s}
+.im-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.im-drop b{font-size:19px}.im-drop span{font-size:15px;color:var(--gris)}
+.im-drop:hover,.im-drop.sobre{border-color:var(--verde);background-color:#E4F0E8;transform:scale(1.005)}
+.im-drop.sobre{box-shadow:0 0 0 5px rgba(37,96,63,.15)}
+.im-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.im-tab{display:flex;align-items:center;gap:7px;padding:8px 10px 8px 12px;border-radius:12px;border:1.5px solid var(--linea);background:linear-gradient(180deg,#fff,#F7F5F0);font-size:15px;max-width:100%}
+.im-tab span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.im-tab small{color:var(--gris);font-size:13px;white-space:nowrap}
+.im-tab i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:var(--gris);font-size:16px}
+.im-tab i:hover{background:var(--rojo-tinte);color:var(--rojo)}
+.im-tab.on{border-color:var(--verde);background:linear-gradient(180deg,#F3F8F4,#E6F0E9);box-shadow:0 0 0 3px rgba(37,96,63,.12)}
+.im-tab.mal{border-color:#E7B9BC;background:var(--rojo-tinte)}
+.im-uno{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:15.5px;color:var(--gris)}.im-uno b{color:var(--tinta)}
+
+/* casas: documentos y soltar */
+.cl-docs{list-style:none;margin:-4px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.cl-docs li{display:flex;align-items:center;gap:7px;font-size:14.5px;padding:6px 10px;border-radius:9px;background:#F5F3EE;border:1px solid #ECE8DF}
+.cl-docs li span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-docs li small{color:var(--gris);font-variant-numeric:tabular-nums}
+.cl-docs li svg{color:var(--cc);flex:none}
+.cl-docs .cl-sin span{font-weight:500;font-style:italic;color:var(--gris)}
+.cl-soltar{display:none}
+.cl-t.sobre{outline:3px dashed var(--cc);outline-offset:-3px}
+.cl-t.sobre .cl-soltar{display:flex;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:19px;font-weight:800;color:var(--cc);background:color-mix(in srgb,#fff 88%,var(--cc))}
+.cl-tip{margin:-8px 0 18px;color:var(--gris);font-size:15px}
+.cd-docs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.cd-docs span{font-weight:700;color:var(--gris);margin-right:2px}
+.cd-docs button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--linea);background:linear-gradient(180deg,#fff,#F6F4EF);font-weight:600;font-size:15px}
+.cd-docs button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+
+/* títulos de pantalla con detalle */
+.pt-cab h1{position:relative;padding-bottom:6px}
+.pt-cab h1::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,var(--verde) 0 33%,var(--rojo) 33% 66%,var(--azul) 66%)}
+.cl-t::after{display:none}
+.cl-nueva{border:2.5px dashed #A9C8B5!important;background:var(--hilo),linear-gradient(180deg,#F5FAF6,#ECF4EF)!important;box-shadow:none!important}
+.cl-nueva:hover{border-color:var(--verde)!important}
+.pt-det{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2));border:1.5px dashed #CFC9BC!important;border-radius:14px}
+/* importar: simple a la vista, lo demás plegado */
+.im-res{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#F3F8F4,#E9F2EC);border:1px solid #CFE1D5}
+.im-res-ok{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;font-size:22px;font-weight:800;box-shadow:0 -2px 0 rgba(0,0,0,.2) inset}
+.im-res b{display:block;font-size:19px}.im-res small{font-size:15px;color:var(--gris)}
+.im-copiar{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px 16px;border-radius:14px;border:2px solid var(--linea);background:linear-gradient(180deg,#fff,#F8F6F1);cursor:pointer}
+.im-copiar.on{border-color:var(--verde)}
+.im-copiar input{width:24px;height:24px;margin-top:2px;accent-color:var(--verde);flex:none}
+.im-copiar b{display:block;font-size:17px}.im-copiar small{font-size:15px;color:var(--gris)}
+.im-pcts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--ambar-tinte);border:1px solid #EBD9AE}
+.im-pcts label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14.5px}
+.im-pcts input,.im-pcts select{padding:11px 12px;border:1.5px solid #DCCB9F;border-radius:10px;background:#fff;font-size:18px;font-weight:700}
+.im-pcts p{grid-column:1/-1;margin:0;font-size:15px;color:var(--gris)}.im-pcts p b{color:var(--tinta)}
+.im-mas{margin-top:14px;border:1px solid var(--linea);border-radius:14px;background:#fff}
+.im-mas>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--gris);list-style:none;display:flex;align-items:center;gap:8px}
+.im-mas>summary::before{content:"▸";transition:transform .15s}.im-mas[open]>summary::before{transform:rotate(90deg)}
+.im-mas>summary::-webkit-details-marker{display:none}
+.im-mas-b{padding:0 16px 14px}
+
 </style>
 </head>
 <body>
@@ -2183,11 +2311,19 @@ function edFamilia(f0) {
 
 /* ---------- Casas y listas ---------- */
 function tarjetasCasas() {
-  return `<div class="cl-grid">${D.proveedores.map(c => { const l = D.lista_precios.filter(x => x.proveedor_id === c.id).length; const vieja = c.actualizado && Date.now() - new Date(c.actualizado) > 30 * 864e5;
-    return `<div class="cl-t" style="--cc:${colorCasa(c)}"><div class="cl-cab"><b>${esc(c.nombre)}</b><span>${l ? `${miles(l)} artículos` : "Sin lista todavía"}${c.actualizado ? ` · lista del ${fecha(c.actualizado)}` : ""}${vieja ? ` · <em>vieja</em>` : ""}</span></div>
-    <div class="cl-acc"><button class="cl-subir" data-x="importar" data-id="${c.id}">${l ? "Subir lista nueva" : "Subir su lista"}</button>${l ? `<button class="cl-ver" data-x="casa" data-id="${c.id}">Ver lista y cuentas</button>` : ""}</div></div>`; }).join("")}
-    <button class="cl-t cl-nueva" data-x="ed-casa"><span aria-hidden="true">+</span><b>Casa nueva</b><small>Ponés el nombre y subís su lista</small></button></div>`;
+  return `<div class="cl-grid">${D.proveedores.map(c => { const filas = D.lista_precios.filter(x => x.proveedor_id === c.id), l = filas.length; const vieja = c.actualizado && Date.now() - new Date(c.actualizado) > 30 * 864e5;
+    const docs = {}; filas.forEach(f => { const k = f.lista || ""; docs[k] = (docs[k] || 0) + 1; }); const nd = Object.keys(docs).filter(Boolean);
+    return `<div class="cl-t" data-cid="${c.id}" style="--cc:${colorCasa(c)}"><div class="cl-cab"><b>${esc(c.nombre)}</b><span>${l ? `${miles(l)} artículos` : "Sin lista todavía"}${c.actualizado ? ` · actualizada el ${fecha(c.actualizado)}` : ""}${vieja ? ` · <em>vieja</em>` : ""}</span></div>
+    ${nd.length ? `<ul class="cl-docs">${nd.map(k => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg><span>${esc(k)}</span><small>${miles(docs[k])}</small></li>`).join("")}${docs[""] ? `<li class="cl-sin"><span>Cargadas antes (sin nombre)</span><small>${miles(docs[""])}</small></li>` : ""}</ul>` : ""}
+    <div class="cl-acc"><button class="cl-subir" data-x="importar" data-id="${c.id}">${l ? "Subir listas" : "Subir sus listas"}</button>${l ? `<button class="cl-ver" data-x="casa" data-id="${c.id}">Ver lista y cuentas</button>` : ""}</div>
+    <div class="cl-soltar">Soltá acá las listas de ${esc(c.nombre)}</div></div>`; }).join("")}
+    <button class="cl-t cl-nueva" data-x="ed-casa"><span aria-hidden="true">+</span><b>Casa nueva</b><small>Ponés el nombre y subís sus listas</small></button></div>
+    <p class="cl-tip">Podés arrastrar los archivos de Excel o PDF directo sobre la tarjeta de cada casa: uno o varios a la vez.</p>`;
 }
+/* Arrastrar listas sobre la tarjeta de una casa */
+document.addEventListener("dragover", e => { const t = e.target.closest?.(".cl-t[data-cid]"); document.querySelectorAll(".cl-t.sobre").forEach(x => x !== t && x.classList.remove("sobre")); if (e.dataTransfer?.types?.includes("Files")) { e.preventDefault(); if (t) t.classList.add("sobre"); } });
+document.addEventListener("dragleave", e => { const t = e.target.closest?.(".cl-t[data-cid]"); if (t && !t.contains(e.relatedTarget)) t.classList.remove("sobre"); });
+document.addEventListener("drop", e => { if (e.dataTransfer?.types?.includes("Files")) e.preventDefault(); const t = e.target.closest?.(".cl-t[data-cid]"); if (!t) return; t.classList.remove("sobre"); if (e.dataTransfer.files.length) modalImportar(t.dataset.cid, e.dataTransfer.files); });
 
 function pCasas() {
   if (A.casa) return pCasaDet(provDe(A.casa));
@@ -2207,10 +2343,11 @@ function pCasaDet(c) {
   if (!c) { A.casa = null; return pCasas(); }
   const q = norm(A.casaBusq).split(/\s+/).filter(Boolean);
   let l = D.lista_precios.filter(x => x.proveedor_id === c.id && q.every(w => norm(x.codigo_prov + " " + x.descripcion).includes(w)));
+  const docsC = [...new Set(D.lista_precios.filter(x => x.proveedor_id === c.id).map(x => x.lista || ""))]; if (A.casaDoc != null && !docsC.includes(A.casaDoc)) A.casaDoc = null; if (A.casaDoc != null) l = l.filter(x => (x.lista || "") === A.casaDoc);
   if (A.casaF === "sin") l = l.filter(x => !x.producto_id); if (A.casaF === "con") l = l.filter(x => x.producto_id); if (A.casaF === "cambio") l = l.filter(x => x.costo_anterior != null && num(x.costo_anterior) !== num(x.costo));
   const tot = l.length; A._lote = l.filter(x => !x.producto_id); A._filtradas = l; l = l.slice(0, 300);
   return `<div class="migas" style="margin-bottom:6px"><button class="b-link" data-x="casa" data-id="">‹ Casas</button></div>` + cab(`Casa · ${c.descuento ? `bonificación ${c.descuento}%` : "sin bonificación"} · ${c.suma_iva ? "lista sin IVA" : "lista con IVA"}`, esc(c.nombre), `<button class="b b-3" data-x="ed-casa" data-id="${c.id}">Condiciones</button><button class="b b-1" data-x="importar" data-id="${c.id}">Importar lista (Excel o PDF)</button>`) + `${htmlSecciones(c)}<p class="sub nota-casa">Para vender no hace falta hacer nada: en Vender se busca directo en esta lista. La última columna sólo sirve si querés ponerlo en la tienda online, imprimirle etiqueta o llevarle el stock.</p>
-  <div class="barra"><input type="search" placeholder="Buscar en la lista…" data-c="casaBusq" value="${esc(A.casaBusq)}" id="casa-busq"><div class="seg">${[["todas", "Todas"], ["cambio", "Cambiaron de precio"]].map(([k, n]) => `<button data-x="casaF" data-v="${k}" aria-pressed="${A.casaF === k}">${n}</button>`).join("")}</div><span class="sub" style="margin-left:auto">${tot.toLocaleString("es-AR")} fila${tot === 1 ? "" : "s"}${tot > 300 ? " · mostrando 300: usá el buscador" : ""}</span>${A._lote.length && (A.casaBusq || A._lote.length <= 300) ? `<button class="b b-3 b-sm" data-x="lote">Pasar estas ${A._lote.length} a mis productos</button>` : ""}</div>
+  ${docsC.length > 1 ? `<div class="cd-docs"><span>Listas:</span><button data-x="casaDoc" data-v="" aria-pressed="${A.casaDoc == null}">Todas</button>${docsC.map(d => `<button data-x="casaDoc" data-v="${esc(d)}" data-sin="${d ? "" : "1"}" aria-pressed="${A.casaDoc === d}">${d ? esc(d) : "Cargadas antes"}</button>`).join("")}</div>` : ""}<div class="barra"><input type="search" placeholder="Buscar en la lista…" data-c="casaBusq" value="${esc(A.casaBusq)}" id="casa-busq"><div class="seg">${[["todas", "Todas"], ["cambio", "Cambiaron de precio"]].map(([k, n]) => `<button data-x="casaF" data-v="${k}" aria-pressed="${A.casaF === k}">${n}</button>`).join("")}</div><span class="sub" style="margin-left:auto">${tot.toLocaleString("es-AR")} fila${tot === 1 ? "" : "s"}${tot > 300 ? " · mostrando 300: usá el buscador" : ""}</span>${A._lote.length && (A.casaBusq || A._lote.length <= 300) ? `<button class="b b-3 b-sm" data-x="lote">Pasar estas ${A._lote.length} a mis productos</button>` : ""}</div>
   <div class="barra"><span class="sub">Se vende por:</span><select id="uni-masiva" style="width:auto"><option value="">— cambiar a todas las de esta búsqueda —</option>${[["u", "Unidad"], ["kg", "Kilo"], ["m", "Metro"], ["l", "Litro"], ["cien", "Cien"], ["caja", "Caja / pack"]].map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><button class="b b-3 b-sm" data-x="uni-masiva">Aplicar a las ${tot}</button></div>
   <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th>Se vende por</th><th class="n">Precio de lista</th><th>Cuenta que se le hace</th><th class="n">Te cuesta</th><th class="n">Precio de venta</th><th>Tienda / stock</th></tr></thead><tbody>
   ${l.map(x => { const p = x.producto_id ? prod(x.producto_id) : null; const vari = x.costo_anterior != null && num(x.costo_anterior) ? (num(x.costo) - num(x.costo_anterior)) / num(x.costo_anterior) * 100 : null;
@@ -2272,12 +2409,16 @@ function csvFilas(t, sep) { const out = []; let f = [], c = "", q = false; for (
 /* Lee una celda como precio: "$ 1,079.60", "10.960,50", "Consultar" → NaN */
 const precioCelda = v => { const s = String(v ?? "").trim(); if (!/\d/.test(s) || /[a-df-z]{3,}/i.test(s.replace(/\$/g, ""))) return NaN; return parseAR(s); };
 const esPrecio = v => { const n = precioCelda(v); return !isNaN(n) && n > 0; };
-function modalImportar(cid) {
-  const c = provDe(cid); let datos = null, hoja = null;
-  let cfg = { enc: 0, cod: 0, desc: 1, precio: 2, guia: false, todas: false }; let copiar = !c.calcula;
-  abrirModal(`Importar lista · ${c.nombre}`, `<div class="pila"><div class="nota">Subí la lista tal cual te la manda la casa: <b>Excel</b> (.xlsx, .xls, .xlsb), <b>CSV</b> o <b>PDF</b>. Si es una guía por hojas sin códigos (una hoja por tipo de bulón, con la medida en la primera columna), el sistema arma el código con la hoja y la medida.</div>
-    <label class="f"><span>Archivo</span><input type="file" id="im-f" accept=".xlsx,.xls,.xlsb,.xlsm,.ods,.csv,.txt,.pdf"></label><div id="im-cfg"></div></div>`,
+function modalImportar(cid, archivosIni) {
+  const c = provDe(cid); let datos = null, hoja = null; const F = []; let cur = 0;
+  let cfg = { enc: 0, cod: 0, desc: 1, precio: 2, guia: false, todas: false }; let copiar = true, verMas = false; const P = { d: c.descuento ?? 0, i: !!c.suma_iva, m: c.margen ?? NEG.margen ?? 50 };
+  abrirModal(`Subir listas · ${c.nombre}`, `<div class="pila">
+    <label class="im-drop" id="im-drop"><input type="file" id="im-f" multiple accept=".xlsx,.xls,.xlsb,.xlsm,.ods,.csv,.txt,.pdf"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><b>Arrastrá acá las listas</b><span>Excel, CSV o PDF · una o varias a la vez · o tocá para elegirlas</span></label>
+    <div id="im-tabs"></div><div id="im-cfg"></div></div>`,
     `<button class="b b-3" data-x="cerrar">Cancelar</button><button class="b b-1" id="im-ok" disabled>Importar</button>`, true);
+  const nombreDoc = f => f.name.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
+  const guardarEst = () => { if (F[cur]) Object.assign(F[cur], { datos, hoja, cfg, copiar }); };
+  const usarEst = i => { cur = i; ({ datos, hoja, cfg } = F[i]); };
   const hojasUsables = () => Object.keys(datos.hojas).filter(h => !/^(indice|índice|index)$/i.test(h.trim()) && datos.hojas[h].some(r => r.some(esPrecio)));
   const filas = (h = hoja) => (datos.hojas[h] || []);
   const adivinar = () => {
@@ -2318,7 +2459,10 @@ function modalImportar(cid) {
     const nuevas = ps.filter(x => !ex.has(x.cod)).length, cambian = ps.filter(x => ex.has(x.cod) && num(ex.get(x.cod).costo) !== x.costo);
     const prom = cambian.length ? cambian.reduce((a, x) => a + (x.costo - num(ex.get(x.cod).costo)) / num(ex.get(x.cod).costo) * 100, 0) / cambian.length : 0;
     const nh = hojasUsables().length;
-    $("#im-cfg").innerHTML = `<div class="g3" style="margin-top:6px">
+    $("#im-cfg").innerHTML = `<div class="im-res"><span class="im-res-ok">✓</span><div><b>${ps.length.toLocaleString("es-AR")} artículos con precio</b><small>${nuevas.toLocaleString("es-AR")} nuevos · ${cambian.length.toLocaleString("es-AR")} cambian de precio${cambian.length ? ` (promedio ${prom > 0 ? "+" : ""}${pct(prom)})` : ""}${cfg.guia && cfg.todas ? ` · de ${nh} hojas` : ""}</small></div></div>
+      ${(() => { const cg = ps.filter(x => x.precios?.length).length; return `<label class="im-copiar ${copiar ? "on" : ""}"><input type="checkbox" id="im-copiar" ${copiar ? "checked" : ""}><span><b>Usar las mismas cuentas de la lista</b><small>${copiar ? (cg ? `Se copian los precios de venta tal cual tu Excel en ${cg.toLocaleString("es-AR")} artículos.${cg < ps.length ? ` Los otros ${(ps.length - cg).toLocaleString("es-AR")} usan los % de abajo.` : ""}` : "Este archivo trae sólo precios de lista: se usan los % de la casa.") : "Destildado: el precio sale de los % que pongas acá abajo."}</small></span></label>`; })()}
+      ${!copiar || !ps.some(x => x.precios?.length) ? `<div class="im-pcts"><label><span>Bonificación %</span><input type="text" inputmode="decimal" id="im-p-d" value="${P.d}"></label><label><span>IVA</span><select id="im-p-i"><option value="1" ${P.i ? "selected" : ""}>Suma 21%</option><option value="0" ${P.i ? "" : "selected"}>No suma (ya lo trae)</option></select></label><label><span>Ganancia %</span><input type="text" inputmode="decimal" id="im-p-m" value="${P.m}"></label><p>Ejemplo: lista $1.000 → te cuesta <b id="im-p-ej1"></b> → precio de venta <b id="im-p-ej2"></b></p></div>` : ""}
+      <details class="im-mas" ${verMas ? "open" : ""}><summary>Revisar columnas y ver ejemplos</summary><div class="im-mas-b"><div class="g3" style="margin-top:6px">
         <label class="f"><span>Hoja${cfg.guia && cfg.todas ? " (para ver columnas)" : ""}</span><select id="im-h">${Object.keys(datos.hojas).map(h => `<option ${h === hoja ? "selected" : ""}>${esc(h)}</option>`).join("")}</select></label>
         <label class="chk" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="im-guia" ${cfg.guia ? "checked" : ""}> Sin códigos: usar hoja + medida</label>
         ${nh > 1 ? `<label class="chk" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="im-todas" ${cfg.todas ? "checked" : ""}> Importar todas las hojas (${nh})</label>` : "<span></span>"}</div>
@@ -2327,33 +2471,54 @@ function modalImportar(cid) {
         ${cfg.guia ? `<span></span>` : `<label class="f"><span>Código</span><select id="im-cod">${opt(cfg.cod)}</select></label>`}
         <label class="f"><span>${cfg.guia ? "Medida / descripción" : "Descripción"}</span><select id="im-desc">${opt(cfg.desc)}</select></label>
         <label class="f"><span>Precio de costo / lista</span><select id="im-pre">${opt(cfg.precio)}</select></label></div>
-      <label class="chk imp-copiar"><input type="checkbox" id="im-copiar" ${copiar ? "checked" : ""}> <span><b>Copiar las cuentas de mi Excel</b> (precio de venta tal cual el archivo). Destildalo sólo si querés que el sistema haga las cuentas con los márgenes de esta casa.</span></label>
-      ${(() => { if (!copiar) return `<div class="nota" style="margin-top:8px">El sistema va a calcular los precios con el margen de ${esc(c.nombre)} (lo cambiás en la ficha de la casa).</div>`; const cg = ps.filter(x => x.precios?.length).length; return cg ? `<div class="nota" style="margin-top:8px;background:var(--verde-tinte);border-color:#B9D3C2">✓ Encontré tus cuentas en <b>${cg.toLocaleString("es-AR")}</b> filas: se copian los precios de venta tal cual tu Excel (con sus distintos márgenes, precio por unidad, por caja, por metro…).${cg < ps.length ? ` Las ${(ps.length - cg).toLocaleString("es-AR")} filas sin cuenta se calculan con el margen de la casa.` : ""}</div>` : `<div class="nota" style="margin-top:8px">Este archivo no trae cuentas (sólo precios de lista): el sistema calcula con el margen de ${esc(c.nombre)}.</div>`; })()}
-      <div class="kpis" style="margin-top:14px"><div class="kpi"><span class="ceja">Filas con precio</span><b>${ps.length.toLocaleString("es-AR")}</b>${cfg.guia && cfg.todas ? `<small>de ${nh} hojas</small>` : ""}</div><div class="kpi"><span class="ceja">Nuevas</span><b>${nuevas.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Cambian de precio</span><b>${cambian.length.toLocaleString("es-AR")}</b><small>${cambian.length ? `Promedio ${prom > 0 ? "+" : ""}${pct(prom)}` : ""}</small></div></div>
       <div class="caja tbl-w"><table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th class="n">Costo / lista</th><th class="n">Antes</th></tr></thead><tbody>${ps.slice(0, 14).map(x => `<tr><td style="white-space:nowrap">${esc(x.cod)}</td><td>${esc(x.desc)}</td><td class="n">${plata2(x.costo)}</td><td class="n sub">${ex.has(x.cod) ? plata2(ex.get(x.cod).costo) : "nueva"}</td></tr>`).join("") || `<tr><td colspan="4" class="vacio">No se reconocen filas con precio. Cambiá las columnas.</td></tr>`}</tbody></table></div>
       ${ps.length > 14 ? `<p class="sub">… y ${(ps.length - 14).toLocaleString("es-AR")} filas más. Los renglones sin precio («Consultar», «$ -») se saltean.</p>` : ""}
-      <p class="sub" style="margin-top:6px">Acordate de cargar en <b>Condiciones</b> de la casa la bonificación y si la lista es sin IVA: el costo real se calcula con eso.</p>`;
-    $("#im-ok").disabled = !ps.length; $("#im-ok").textContent = ps.length ? `Importar ${ps.length.toLocaleString("es-AR")} filas` : "Importar";
+      <p class="sub" style="margin-top:6px">Acordate de cargar en <b>Condiciones</b> de la casa la bonificación y si la lista es sin IVA: el costo real se calcula con eso.</p>
+      </div></details>`;
+    guardarEst(); const listos = F.filter(x => x.datos); const tot = listos.reduce((a, x, i) => { const j = cur; usarEst(F.indexOf(x)); const n = parseadas().length; x.n = n; usarEst(j); return a + n; }, 0);
+    $("#im-tabs").innerHTML = F.length > 1 || F[0]?.err ? `<div class="im-tabs">${F.map((x, i) => `<button class="im-tab ${i === cur ? "on" : ""} ${x.err ? "mal" : ""}" data-i="${i}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg><span>${esc(x.nombre)}</span><small>${x.err ? "no se pudo leer" : x.datos ? (x.n || 0).toLocaleString("es-AR") + " filas" : "leyendo…"}</small><i data-quitar="${i}" title="Sacar este archivo">×</i></button>`).join("")}</div><p class="sub" style="margin:4px 0 0">Tocá cada archivo para revisar sus columnas. Cada uno queda guardado con su nombre, y al buscar un producto se ve de qué lista sale.</p>` : `<div class="im-uno"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg>Lista: <b>${esc(F[0]?.nombre || "")}</b></div>`;
+    $("#im-tabs").querySelectorAll(".im-tab").forEach(b => b.onclick = e => { const q = e.target.closest("[data-quitar]"); if (q) { F.splice(+q.dataset.quitar, 1); if (!F.length) { $("#im-tabs").innerHTML = ""; $("#im-cfg").innerHTML = ""; $("#im-ok").disabled = true; return; } usarEst(Math.min(cur, F.length - 1)); if (!datos) return render2(); return render(); } if (!F[+b.dataset.i].datos) return; usarEst(+b.dataset.i); render(); });
+    $("#im-ok").disabled = !tot; $("#im-ok").textContent = tot ? `Importar ${tot.toLocaleString("es-AR")} filas${listos.length > 1 ? ` de ${listos.length} listas` : ""}` : "Importar";
     $("#im-h").onchange = e => { hoja = e.target.value; const g = cfg.guia, t = cfg.todas; adivinar(); if (g) { cfg.guia = true; cfg.todas = t; cfg.desc = 0; } render(); };
     $("#im-guia").onchange = e => { cfg.guia = e.target.checked; if (cfg.guia) { cfg.desc = 0; cfg.todas = hojasUsables().length > 1; } else { const t = hoja; adivinar(); cfg.guia = false; cfg.todas = false; } render(); };
-    if ($("#im-copiar")) $("#im-copiar").onchange = async e => { copiar = e.target.checked; c.calcula = !copiar; await DB.update("proveedores", { id: c.id, calcula: c.calcula }); render(); };
+    if ($("#im-copiar")) $("#im-copiar").onchange = e => { copiar = e.target.checked; render(); };
+    $(".im-mas").ontoggle = e => { verMas = e.target.open; };
+    const ejP = () => { if (!$("#im-p-d")) return; const d = num(String($("#im-p-d").value).replace(",", ".")), iv = $("#im-p-i").value === "1", m = num(String($("#im-p-m").value).replace(",", ".")); P.d = d; P.i = iv; P.m = m; const co = 1000 * (1 - d / 100) * (iv ? 1.21 : 1); $("#im-p-ej1").textContent = plata2(co); $("#im-p-ej2").textContent = plata(redondear(co * (1 + m / 100))); };
+    ["#im-p-d", "#im-p-i", "#im-p-m"].forEach(k => { if ($(k)) $(k).oninput = ejP; }); ejP();
     if ($("#im-todas")) $("#im-todas").onchange = e => { cfg.todas = e.target.checked; render(); };
     if ($("#im-enc")) $("#im-enc").onchange = e => { cfg.enc = +e.target.value; render(); };
     [["#im-cod", "cod"], ["#im-desc", "desc"], ["#im-pre", "precio"]].forEach(([s, k]) => { if ($(s)) $(s).onchange = e => { cfg[k] = +e.target.value; render(); }; });
   };
-  $("#im-f").onchange = async e => { const f = e.target.files[0]; if (!f) return; $("#im-cfg").innerHTML = `<div class="vacio">Leyendo ${esc(f.name)}…</div>`;
-    try { datos = await leerArchivoLista(f); const us = hojasUsables(); hoja = us[0] || Object.keys(datos.hojas)[0]; adivinar(); render(); } catch (ex) { $("#im-cfg").innerHTML = `<div class="err">No se pudo leer el archivo: ${esc(ex.message)}</div>`; } };
+  const render2 = () => { const i = F.findIndex(x => x.datos); if (i >= 0) { usarEst(i); render(); } };
+  const agregar = async lista => { const nuevos = [...lista].filter(f => /\.(xlsx|xls|xlsb|xlsm|ods|csv|txt|pdf)$/i.test(f.name)); if (!nuevos.length) return toast("Esos archivos no son listas (Excel, CSV o PDF)");
+    guardarEst(); const ini = F.length; nuevos.forEach(f => F.push({ f, nombre: nombreDoc(f) }));
+    if (!F.some(x => x.datos)) $("#im-cfg").innerHTML = `<div class="vacio">Leyendo ${nuevos.length > 1 ? nuevos.length + " listas" : esc(nuevos[0].name)}…</div>`;
+    for (let i = ini; i < F.length; i++) { const x = F[i];
+      try { x.datos = await leerArchivoLista(x.f); datos = x.datos; const us = hojasUsables(); hoja = us[0] || Object.keys(datos.hojas)[0]; adivinar(); x.hoja = hoja; x.cfg = cfg; cur = i; }
+      catch (ex) { x.err = ex.message; } }
+    usarEst(F[ini]?.datos ? ini : Math.max(0, F.findIndex(x => x.datos))); if (datos) render(); else $("#im-cfg").innerHTML = `<div class="err">No se pudo leer: ${esc(F[ini]?.err || "")}</div>`; };
+  $("#im-f").onchange = e => { if (e.target.files.length) agregar(e.target.files); e.target.value = ""; };
+  const dz = $("#im-drop"); ["dragenter", "dragover"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add("sobre"); }));
+  ["dragleave", "drop"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove("sobre"); }));
+  dz.addEventListener("drop", e => agregar(e.dataTransfer.files));
+  if (archivosIni?.length) agregar(archivosIni);
   $("#im-ok").onclick = async () => {
-    const ps = parseadas(); const b = $("#im-ok"); b.disabled = true; b.textContent = "Importando…";
-    const ex = new Map(D.lista_precios.filter(l => l.proveedor_id === cid).map(l => [l.codigo_prov, l])); const ahora = new Date().toISOString(); const filasG = []; let nuevas = 0, camb = 0; const vistos = new Set();
-    for (const x of ps) { if (vistos.has(x.cod)) continue; vistos.add(x.cod); const l = ex.get(x.cod);
-      const guia = { costo_guia: x.costo_guia ?? null, precios: x.precios || null };
-      if (l) { const cambioG = JSON.stringify(l.precios || null) !== JSON.stringify(guia.precios) || (l.costo_guia ?? null) !== guia.costo_guia;
-        if (num(l.costo) !== x.costo) { camb++; filasG.push({ ...l, ...guia, costo_anterior: l.costo, costo: x.costo, descripcion: x.desc || l.descripcion, actualizado: ahora }); }
-        else if (cambioG) filasG.push({ ...l, ...guia, actualizado: ahora }); }
-      else { nuevas++; filasG.push({ id: uid(), proveedor_id: cid, codigo_prov: x.cod, descripcion: x.desc, costo: x.costo, costo_anterior: null, actualizado: ahora, producto_id: null, ...guia }); } }
+    const pD = $("#im-p-d"), pI = $("#im-p-i"), pM = $("#im-p-m"); guardarEst(); const b = $("#im-ok"); b.disabled = true; b.textContent = "Importando…";
+    c.calcula = !copiar; if (pD) { c.descuento = P.d; c.suma_iva = P.i; c.margen = P.m; }
+    const mias = D.lista_precios.filter(l => l.proveedor_id === cid); const ahora = new Date().toISOString(); const filasG = []; let nuevas = 0, camb = 0;
+    const porCod = new Map(); mias.forEach(l => { if (!porCod.has(l.codigo_prov)) porCod.set(l.codigo_prov, []); porCod.get(l.codigo_prov).push(l); });
+    for (const [i, arch] of F.entries()) { if (!arch.datos) continue; usarEst(i); const ps = parseadas(), lista = arch.nombre, vistos = new Set();
+      for (const x of ps) { if (vistos.has(x.cod)) continue; vistos.add(x.cod);
+        const cands = porCod.get(x.cod) || []; const l = cands.find(z => z.lista === lista) || cands.find(z => !z.lista);
+        const guia = { costo_guia: x.costo_guia ?? null, precios: x.precios || null };
+        if (l) { if (!l.lista) l._toma = true; const cambioG = JSON.stringify(l.precios || null) !== JSON.stringify(guia.precios) || (l.costo_guia ?? null) !== guia.costo_guia;
+          if (num(l.costo) !== x.costo) { camb++; filasG.push({ ...l, ...guia, lista, costo_anterior: l.costo, costo: x.costo, descripcion: x.desc || l.descripcion, actualizado: ahora }); }
+          else if (cambioG || l.lista !== lista) filasG.push({ ...l, ...guia, lista, actualizado: ahora });
+          l.lista = lista; }
+        else { nuevas++; const nu = { id: uid(), proveedor_id: cid, codigo_prov: x.cod, descripcion: x.desc, costo: x.costo, costo_anterior: null, actualizado: ahora, producto_id: null, lista, ...guia }; filasG.push(nu); if (!porCod.has(x.cod)) porCod.set(x.cod, []); porCod.get(x.cod).push(nu); } } }
+    filasG.forEach(f => delete f._toma);
     try { await DB.saveMany("lista_precios", filasG); await DB.save("proveedores", { ...c, actualizado: ahora }); await cargarTodo(); const n = await recalcularPrecios(true);
-      cerrarModal(); if (A.vista === "vender") { VD.casa = cid; VD.q = ""; guardarVD(); } else { A.vista = "casas"; A.casa = cid; A.casaBusq = ""; A.casaF = camb ? "cambio" : "sin"; } pintarPanel();
+      cerrarModal(); if (A.vista === "vender") { VD.casa = cid; VD.q = ""; guardarVD(); } else { A.vista = "casas"; A.casa = cid; A.casaBusq = ""; A.casaF = camb ? "cambio" : "todas"; A.casaDoc = null; } pintarPanel();
       abrirModal("Lista importada", `<div class="kpis"><div class="kpi"><span class="ceja">Nuevas</span><b>${nuevas.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Cambiaron de precio</span><b>${camb.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Precios de venta actualizados</span><b>${n}</b></div></div><p class="sub">Las filas nuevas quedan «sin vincular». Podés crear los productos de a uno, o buscar un grupo (por ejemplo «zincado 1/4») y crearlos todos juntos.</p>`, `<button class="b b-1" data-x="cerrar">Listo</button>`);
     } catch (e) { toast("Error: " + e.message); b.disabled = false; b.textContent = "Importar"; }
   };
@@ -2524,8 +2689,9 @@ const X = {
   "ver-ped": el => modalPedido(D.pedidos.find(p => p.id === el.dataset.id)),
   "ed-fam": el => edFamilia(D.familias.find(f => f.id === el.dataset.id)),
   "ed-casa": el => edCasa(provDe(el.dataset.id)),
-  casa: el => { A.casa = el.dataset.id || null; A.casaBusq = ""; A.casaF = "todas"; pintarPanel(); scrollTo(0, 0); },
+  casa: el => { A.casa = el.dataset.id || null; A.casaBusq = ""; A.casaF = "todas"; A.casaDoc = null; pintarPanel(); scrollTo(0, 0); },
   casaF: el => { A.casaF = el.dataset.v; pintarPanel(); },
+  casaDoc: el => { A.casaDoc = el.dataset.sin ? "" : (el.dataset.v || null); pintarPanel(); },
   importar: el => modalImportar(el.dataset.id),
   "crear-de-lista": el => { const l = D.lista_precios.find(x => x.id === el.dataset.id); edProducto(null, { codigo: l.codigo_prov, titulo: l.descripcion, lista: l }); },
   vincular: el => vincularFila(el.dataset.id),
@@ -2804,7 +2970,7 @@ function precioFila(l) { const c = provDe(l.proveedor_id); return redondear(cost
 function precioFilaMayor(l) { const c = provDe(l.proveedor_id); if (!(c?.mayor_cant > 1) || c.mayor_margen == null) return null; return redondear(costoEf(l) * (1 + num(c.mayor_margen) / 100)); }
 function rDeProd(p) { const f = famDe(p), ce = costoElegido(p); return { k: "p:" + p.id, tipo: "p", id: p.id, titulo: armarTitulo(p), codigo: p.codigo, casa: ce?.prov || null, extra: [p.marca, p.ubicacion].filter(Boolean).join(" · "), precio: precioCalc(p), mayor: precioMayorCalc(p), mayorCant: f?.mayor_cant, stock: p.stock, uni: unidadProd(p), txt: normH([p.codigo, armarTitulo(p), p.marca, p.modelo, f?.nombre, (p.codigos || []).join(" "), Object.values(p.atributos || {}).join(" ")].join(" ")) }; }
 function limpiarTit(t) { const ps = t.split(" · "); if (ps.length < 2) return t; const base = x => x.toLowerCase().split(/\s+/).slice(0, 2).join(" "); return ps.filter((x, i) => !(i + 1 < ps.length && base(ps[i + 1]) === base(x) && /[a-záéíóúñ]/i.test(ps[i + 1]))).join(" · "); }
-function rDeFila(l) { const c = provDe(l.proveedor_id); return { k: "l:" + l.id, tipo: "l", id: l.id, titulo: limpiarTit((l.descripcion || l.codigo_prov).trim()), codigo: l.codigo_prov, casa: c, extra: "", precio: precioFila(l), mayor: precioFilaMayor(l), mayorCant: c?.mayor_cant, stock: null, uni: unidadFila(l), txt: normH(l.codigo_prov + " " + l.descripcion) }; }
+function rDeFila(l) { const c = provDe(l.proveedor_id); return { k: "l:" + l.id, tipo: "l", id: l.id, titulo: limpiarTit((l.descripcion || l.codigo_prov).trim()), codigo: l.codigo_prov, casa: c, lista: l.lista || "", extra: "", precio: precioFila(l), mayor: precioFilaMayor(l), mayorCant: c?.mayor_cant, stock: null, uni: unidadFila(l), txt: normH(l.codigo_prov + " " + l.descripcion) }; }
 { const _rf = rDeFila, _rp = rDeProd;
   rDeFila = function (l) { const r = _rf(l); if (r.uni?.base === "caja" && r.uni.pack > 1 && l.costo != null) { const ef = costoEf(l); r.suelto = ef * (1 + num(margenCasa(r.casa)) / 100); r.precio = redondear(ef * (1 + num(margenCajaCasa(r.casa)) / 100)); r.mayor = null; } return r; };
   rDeProd = function (p) { const r = _rp(p); if (r.uni?.base === "caja" && r.uni.pack > 1 && (p.precio_manual == null || p.precio_manual === "")) { const ce = costoElegido(p); if (ce) { r.suelto = ce.ef * (1 + num(margenDe(p, ce)) / 100); r.precio = redondear(ce.ef * (1 + num(margenCajaCasa(ce.prov)) / 100)); r.mayor = null; } } return r; }; }
@@ -2863,7 +3029,7 @@ function htmlResultados() {
   return `${ayuda}<div class="vd-lista">${vis.map(x => { const u = x.uni.base !== "u" ? `<em class="vd-uni">${x.uni.base === "caja" ? (x.uni.pack ? `pack x${x.uni.pack}` : "por caja") : "por " + ({ kg: "kilo", m: "metro", l: "litro", cien: "cien" }[x.uni.base])}</em>` : "";
     const ec = enCuenta(x.k);
     return `<div class="vd-fila vd-fila2 ${ec ? "en" : ""}" style="--cc:${x.casa ? colorCasa(x.casa) : "#A7ACB2"}">
-    <button class="vd-t" data-x="vd-mas1" data-k="${x.k}"><b>${esc(x.titulo)}</b><small>${VD.casa === "todas" || VD.casa === "prod" ? chipCasa(x.casa) : ""}${esc(x.codigo)}${x.extra ? " · " + esc(x.extra) : ""}${x.stock != null ? ` · stock ${x.stock}` : ""}</small><em class="vd-ec" data-encuenta="${x.k}">${ec ? `${fmtCant(ec, "u")} en la cuenta` : ""}</em></button>
+    <button class="vd-t" data-x="vd-mas1" data-k="${x.k}"><b>${esc(x.titulo)}</b><small>${VD.casa === "todas" || VD.casa === "prod" ? chipCasa(x.casa) : ""}${esc(x.codigo)}${x.lista ? `<span class="vd-doc" title="Lista de donde sale el precio"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg>${esc(x.lista)}</span>` : ""}${x.extra ? " · " + esc(x.extra) : ""}${x.stock != null ? ` · stock ${x.stock}` : ""}</small><em class="vd-ec" data-encuenta="${x.k}">${ec ? `${fmtCant(ec, "u")} en la cuenta` : ""}</em></button>
     <span class="vd-p">${x.precio == null ? `<small>sin precio</small>` : `${x.precio < 1000 && x.precio % 1 ? plata2(x.precio) : plata(x.precio)}${x.etq ? `<small class="vd-etq">${esc(x.etq)}</small>` : ""}${(x.alts || []).map((a, i) => `<button class="vd-alt" data-x="vd-alt" data-k="${x.k}" data-i="${i}">${esc(a.e || "otro precio")}: <b>${a.p < 1000 && a.p % 1 ? plata2(a.p) : plata(a.p)}</b> +</button>`).join("")}${u}${x.suelto != null ? `<small>suelto: ${plata2(x.suelto / x.uni.pack)} c/u</small>` : ""}${x.mayor != null && x.mayor < x.precio ? `<small>x${x.mayorCant}: ${plata(x.mayor)} c/u</small>` : ""}`}</span>
     <button class="vd-cantb" data-x="vd-elegir" data-cero="1" data-k="${x.k}" aria-label="Escribir la cantidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18.5h2M12 18.5h2M16 15v3.5"/></svg>Cantidad</button>
     <button class="vd-mas" data-x="vd-mas1" data-k="${x.k}" aria-label="Sumar uno">+</button></div>`; }).join("")}</div>
