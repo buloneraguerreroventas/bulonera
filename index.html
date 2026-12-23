@@ -2504,6 +2504,7 @@ function modalImportar(cid, archivosIni) {
   if (archivosIni?.length) agregar(archivosIni);
   $("#im-ok").onclick = async () => {
     const pD = $("#im-p-d"), pI = $("#im-p-i"), pM = $("#im-p-m"); guardarEst(); const b = $("#im-ok"); b.disabled = true; b.textContent = "Importando…";
+    try { await cargarTodo(); } catch (e) {} /* por si un intento anterior quedó a medias */
     c.calcula = !copiar; if (pD) { c.descuento = P.d; c.suma_iva = P.i; c.margen = P.m; }
     const mias = D.lista_precios.filter(l => l.proveedor_id === cid); const ahora = new Date().toISOString(); const filasG = []; let nuevas = 0, camb = 0;
     const porCod = new Map(); mias.forEach(l => { if (!porCod.has(l.codigo_prov)) porCod.set(l.codigo_prov, []); porCod.get(l.codigo_prov).push(l); });
