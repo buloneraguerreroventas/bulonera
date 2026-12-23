@@ -1315,6 +1315,23 @@ body{background-color:#F2EFE8;background-image:radial-gradient(1200px 520px at 1
 .im-mas>summary::before{content:"▸";transition:transform .15s}.im-mas[open]>summary::before{transform:rotate(90deg)}
 .im-mas>summary::-webkit-details-marker{display:none}
 .im-mas-b{padding:0 16px 14px}
+.cl-nuevas{display:flex;flex-direction:column;gap:12px}
+.cl-nuevas .cl-nueva{min-height:0;flex:1;padding:14px}
+.cl-nuevas .cl-nueva span{font-size:32px}
+.cl-suelta{border-color:#C9CDD2!important;background:var(--hilo),linear-gradient(180deg,#F7F7F8,#EEF0F2)!important;color:#4B535C}
+.cl-cab b{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.cl-renom{font-size:13.5px;font-weight:600;color:var(--gris);padding:2px 8px;border-radius:8px;border:1px solid transparent}
+.cl-renom:hover{border-color:var(--linea);background:#fff;color:var(--tinta)}
+.cl-borrar{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--gris-2);font-size:17px;line-height:1;margin-left:2px}
+.cl-borrar:hover{background:var(--rojo-tinte);color:var(--rojo)}
+.cl-desp{margin-top:-4px}
+.cl-desp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:#F5F3EE;border:1px solid #ECE8DF;font-weight:700;font-size:15px;color:var(--tinta)}
+.cl-desp>summary::-webkit-details-marker{display:none}
+.cl-desp>summary::before{content:"▸";color:var(--cc);transition:transform .15s}
+.cl-desp[open]>summary::before{transform:rotate(90deg)}
+.cl-desp[open]>summary{margin-bottom:6px}
+.cl-desp .cl-docs{margin:0;max-height:260px;overflow:auto;padding-right:2px}
+.cl-grid{align-items:start}.cl-grid>.cl-t{min-height:210px}
 
 </style>
 </head>
@@ -1471,8 +1488,8 @@ const Local = {
   w(d) { if (!ls.set(this.k, d)) toast("El navegador se quedó sin espacio (modo prueba): usá fotos más chicas o conectá Supabase"); },
   async getNegocio() { return { ...NEG_DEF, ...this.d().config }; },
   async saveNegocio(n) { const d = this.d(); d.config = n; this.w(d); },
-  async all(t, publico) {
-    let r = [...(this.d()[t] || [])];
+  async all(t, publico, filtro) {
+    let r = [...(this.d()[t] || [])]; if (filtro) r = r.filter(x => Object.entries(filtro).every(([k, v]) => (x[k] ?? null) === v));
     if (publico && t === "productos") r = r.filter(p => p.online && p.activo);
     if (publico && t === "familias") r = r.filter(f => f.online);
     return r;
@@ -1485,7 +1502,8 @@ const Local = {
     else { if (t === "pedidos") { d.seq = (d.seq || 0) + 1; row.numero = d.seq; row.creado = row.creado || new Date().toISOString(); } if (t === "movimientos") row.creado = new Date().toISOString(); d[t].push(row); }
     this.w(d); return i > -1 ? d[t][i] : row;
   },
-  async saveMany(t, rows) { const d = this.d(); d[t] = d[t] || []; const idx = new Map(d[t].map((x, i) => [x.id, i])); for (const r of rows) { if (!r.id) r.id = uid(); idx.has(r.id) ? d[t][idx.get(r.id)] = { ...d[t][idx.get(r.id)], ...r } : d[t].push(r); } this.w(d); },
+  async delWhere(t, filtro) { const d = this.d(); d[t] = (d[t] || []).filter(x => !Object.entries(filtro).every(([k, v]) => (x[k] ?? null) === v)); this.w(d); },
+  async saveMany(t, rows, avance) { const d = this.d(); d[t] = d[t] || []; const idx = new Map(d[t].map((x, i) => [x.id, i])); for (const r of rows) { if (!r.id) r.id = uid(); idx.has(r.id) ? d[t][idx.get(r.id)] = { ...d[t][idx.get(r.id)], ...r } : d[t].push(r); } this.w(d); },
   async update(t, row) { return this.save(t, row); },
   async updateMany(t, rows) { return this.saveMany(t, rows); },
   async del(t, id) { const d = this.d(); d[t] = (d[t] || []).filter(x => x.id !== id); if (t === "productos") (d.lista_precios || []).forEach(l => { if (l.producto_id === id) l.producto_id = null; }); if (t === "proveedores") d.lista_precios = (d.lista_precios || []).filter(l => l.proveedor_id !== id); this.w(d); },
@@ -1508,17 +1526,21 @@ const Remoto = {
   ok(r) { if (r.error) throw new Error(r.error.message); return r.data; },
   async getNegocio() { const r = await this.sb.from("config").select("negocio").eq("id", 1).maybeSingle(); return { ...NEG_DEF, ...(this.ok(r)?.negocio || {}) }; },
   async saveNegocio(n) { this.ok(await this.sb.from("config").upsert({ id: 1, negocio: n })); },
-  async all(t, publico) {
-    const out = []; const cols = publico && t === "productos" ? COLS_PUB : "*";
-    for (let i = 0; ; i += 1000) {
-      let q = this.sb.from(t).select(cols).range(i, i + 999);
-      if (publico && t === "productos") q = q.eq("online", true).eq("activo", true);
-      const r = this.ok(await q); out.push(...r); if (r.length < 1000) break;
-    }
+  async all(t, publico, filtro) {
+    /* Primera página + cuántas hay; el resto se pide en paralelo (mucho más rápido con listas grandes) */
+    const cols = publico && t === "productos" ? COLS_PUB : "*", P = 1000;
+    const base = (opt) => { let q = this.sb.from(t).select(cols, opt); if (publico && t === "productos") q = q.eq("online", true).eq("activo", true); if (filtro) Object.entries(filtro).forEach(([k, v]) => { q = v === null ? q.is(k, null) : q.eq(k, v); }); return q; };
+    const r0 = await base({ count: "exact" }).order("id").range(0, P - 1); const out = [...this.ok(r0)]; const tot = r0.count ?? out.length;
+    const rangos = []; for (let i = P; i < tot; i += P) rangos.push(i);
+    for (let k = 0; k < rangos.length; k += 6) { const rs = await Promise.all(rangos.slice(k, k + 6).map(i => base().order("id").range(i, i + P - 1))); rs.forEach(r => out.push(...this.ok(r))); }
     return out;
   },
-  async save(t, row) { if (!row.id) row.id = uid(); return this.ok(await this.sb.from(t).upsert(row).select().single()); },
-  async saveMany(t, rows) { for (let i = 0; i < rows.length; i += 400) { const ch = rows.slice(i, i + 400).map(r => (r.id ? r : { ...r, id: uid() })); this.ok(await this.sb.from(t).upsert(ch)); } },
+  /* Si la base no tiene alguna columna (falta correr el SQL), se guarda igual sin esa columna */
+  async conReintento(fn, rows) { let rs = rows; for (let k = 0; k < 8; k++) { const r = await fn(rs); const m = r.error && /could not find the '([^']+)' column|column "?([a-z_]+)"? of relation .* does not exist/i.exec(r.error.message || ""); if (!m) return this.ok(r); const col = m[1] || m[2]; console.warn("Falta la columna", col, "— correr supabase.sql"); rs = rs.map(x => { const { [col]: _, ...o } = x; return o; }); } },
+  async save(t, row) { if (!row.id) row.id = uid(); const limpio = Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith("_"))); return this.conReintento(rs => this.sb.from(t).upsert(rs[0]).select().single(), [limpio]); },
+  async saveMany(t, rows, avance) { const L = rows.map(r => Object.fromEntries(Object.entries(r.id ? r : { ...r, id: uid() }).filter(([k]) => !k.startsWith("_")))); const ch = []; for (let i = 0; i < L.length; i += 500) ch.push(L.slice(i, i + 500)); let hecho = 0;
+    for (let k = 0; k < ch.length; k += 4) { await Promise.all(ch.slice(k, k + 4).map(async c => { await this.conReintento(rs => this.sb.from(t).upsert(rs), c); hecho += c.length; avance?.(hecho, L.length); })); } },
+  async delWhere(t, filtro) { let q = this.sb.from(t).delete(); Object.entries(filtro).forEach(([k, v]) => { q = v === null ? q.is(k, null) : q.eq(k, v); }); this.ok(await q); },
   async update(t, row) { const { id, ...rest } = row; return this.ok(await this.sb.from(t).update(rest).eq("id", id).select().single()); },
   async updateMany(t, rows) { for (let i = 0; i < rows.length; i += 25) await Promise.all(rows.slice(i, i + 25).map(r => this.update(t, r))); },
   async del(t, id) { this.ok(await this.sb.from(t).delete().eq("id", id)); },
@@ -1535,6 +1557,8 @@ const Remoto = {
 };
 const DEMO = !CONFIG.supabaseUrl || !CONFIG.supabaseKey;
 const DB = DEMO ? Local : Remoto;
+/* Ningún error queda mudo: se muestra abajo */
+addEventListener("unhandledrejection", e => { const m = e.reason?.message || String(e.reason || ""); if (m && typeof toast === "function") toast("No se pudo guardar: " + m); });
 /* Al conectarse por internet, se borra lo de prueba que quedó guardado en esta compu */
 if (!DEMO) { try { if (!localStorage.getItem("bg-conectado")) { ["bg-v3", "bg-v2-sesion", "bg-vd", "bg-stk"].forEach(k => localStorage.removeItem(k)); localStorage.setItem("bg-conectado", "1"); } } catch (e) {} }
 let NEG = { ...NEG_DEF };
@@ -2310,14 +2334,17 @@ function edFamilia(f0) {
 }
 
 /* ---------- Casas y listas ---------- */
+const SUELTAS = "Listas sueltas";
+async function casaSueltas() { let c = D.proveedores.find(p => p.nombre === SUELTAS); if (!c) { c = { nombre: SUELTAS, contacto: "", telefono: "", descuento: 0, suma_iva: false, margen: null, notas: "Listas que no son de ninguna casa", color: "#5E6670" }; await DB.save("proveedores", c); D.proveedores.push(c); } return c; }
 function tarjetasCasas() {
   return `<div class="cl-grid">${D.proveedores.map(c => { const filas = D.lista_precios.filter(x => x.proveedor_id === c.id), l = filas.length; const vieja = c.actualizado && Date.now() - new Date(c.actualizado) > 30 * 864e5;
     const docs = {}; filas.forEach(f => { const k = f.lista || ""; docs[k] = (docs[k] || 0) + 1; }); const nd = Object.keys(docs).filter(Boolean);
-    return `<div class="cl-t" data-cid="${c.id}" style="--cc:${colorCasa(c)}"><div class="cl-cab"><b>${esc(c.nombre)}</b><span>${l ? `${miles(l)} artículos` : "Sin lista todavía"}${c.actualizado ? ` · actualizada el ${fecha(c.actualizado)}` : ""}${vieja ? ` · <em>vieja</em>` : ""}</span></div>
-    ${nd.length ? `<ul class="cl-docs">${nd.map(k => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg><span>${esc(k)}</span><small>${miles(docs[k])}</small></li>`).join("")}${docs[""] ? `<li class="cl-sin"><span>Cargadas antes (sin nombre)</span><small>${miles(docs[""])}</small></li>` : ""}</ul>` : ""}
+    return `<div class="cl-t" data-cid="${c.id}" style="--cc:${colorCasa(c)}"><div class="cl-cab"><b>${esc(c.nombre)}<button class="cl-renom" data-x="renombrar-casa" data-id="${c.id}" title="Cambiar el nombre">✎ cambiar nombre</button></b><span>${l ? `${miles(l)} artículos` : "Sin lista todavía"}${c.actualizado ? ` · actualizada el ${fecha(c.actualizado)}` : ""}${vieja ? ` · <em>vieja</em>` : ""}</span></div>
+    ${nd.length ? `${nd.length + (docs[""] ? 1 : 0) > 3 ? `<details class="cl-desp"><summary>Ver sus ${nd.length + (docs[""] ? 1 : 0)} listas</summary>` : ""}<ul class="cl-docs">${nd.map(k => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg><span>${esc(k)}</span><small>${miles(docs[k])}</small><button class="cl-borrar" data-x="borrar-lista" data-cid="${c.id}" data-l="${esc(k)}" title="Borrar esta lista">×</button></li>`).join("")}${docs[""] ? `<li class="cl-sin"><span>Cargadas antes (sin nombre)</span><small>${miles(docs[""])}</small><button class="cl-borrar" data-x="borrar-lista" data-cid="${c.id}" data-l="" title="Borrar estas">×</button></li>` : ""}</ul>${nd.length + (docs[""] ? 1 : 0) > 3 ? `</details>` : ""}` : ""}
     <div class="cl-acc"><button class="cl-subir" data-x="importar" data-id="${c.id}">${l ? "Subir listas" : "Subir sus listas"}</button>${l ? `<button class="cl-ver" data-x="casa" data-id="${c.id}">Ver lista y cuentas</button>` : ""}</div>
     <div class="cl-soltar">Soltá acá las listas de ${esc(c.nombre)}</div></div>`; }).join("")}
-    <button class="cl-t cl-nueva" data-x="ed-casa"><span aria-hidden="true">+</span><b>Casa nueva</b><small>Ponés el nombre y subís sus listas</small></button></div>
+    <div class="cl-nuevas"><button class="cl-t cl-nueva" data-x="ed-casa"><span aria-hidden="true">+</span><b>Casa nueva</b><small>Ponés el nombre y subís sus listas</small></button>
+    ${D.proveedores.some(p => p.nombre === SUELTAS) ? "" : `<button class="cl-t cl-nueva cl-suelta" data-x="lista-suelta"><span aria-hidden="true">+</span><b>Lista suelta</b><small>Una lista que no es de ninguna casa</small></button>`}</div></div>
     <p class="cl-tip">Podés arrastrar los archivos de Excel o PDF directo sobre la tarjeta de cada casa: uno o varios a la vez.</p>`;
 }
 /* Arrastrar listas sobre la tarjeta de una casa */
@@ -2370,7 +2397,7 @@ function edCasa(c0) {
     `${c.id ? `<button class="b b-3 b-x izq" id="ec-del">Borrar casa</button>` : ""}<button class="b b-3" data-x="cerrar">Cancelar</button><button class="b b-1" id="ec-ok">Guardar</button>`);
   $$("[data-col]").forEach(b => b.onclick = () => { c.color = b.dataset.col; $$("[data-col]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   $("#ec-ok").onclick = async () => { c.color = c.color || colorCasa(c); c.nombre = $("#ec-n").value.trim(); if (!c.nombre) return toast("Poné el nombre"); c.contacto = $("#ec-c").value.trim(); c.telefono = $("#ec-t").value.trim(); c.descuento = num($("#ec-d").value); c.coef = nOrNull(String($("#ec-coef").value).replace(",", ".")); c.margen = nOrNull($("#ec-m").value); c.mayor_cant = nOrNull($("#ec-mc").value); c.mayor_margen = nOrNull($("#ec-mm").value); c.margen_caja = nOrNull($("#ec-mcj").value); c.suma_iva = $("#ec-iva").checked; c.notas = $("#ec-no").value.trim();
-    const eraNueva = !c.id; await DB.save("proveedores", c); await cargarTodo(); await recalcularPrecios(true); cerrarModal(); pintarPanel(); toast("Casa guardada · precios recalculados"); if (eraNueva && await confirmar(`¿Subís ahora la lista de ${c.nombre}?`, "Sí, subir la lista")) modalImportar(c.id); };
+    const eraNueva = !c.id, bt = $("#ec-ok"); bt.disabled = true; bt.textContent = "Guardando…"; try { await DB.save("proveedores", c); const i = D.proveedores.findIndex(x => x.id === c.id); if (i >= 0) D.proveedores[i] = { ...D.proveedores[i], ...c }; else D.proveedores.push({ ...c }); recalcularPrecios(true).catch(e => toast("No se pudieron actualizar los precios: " + e.message)); } catch (e) { bt.disabled = false; bt.textContent = "Guardar"; if (eraNueva) delete c.id; return toast("No se pudo guardar: " + e.message); } cerrarModal(); pintarPanel(); toast("Casa guardada"); if (eraNueva && await confirmar(`¿Subís ahora la lista de ${c.nombre}?`, "Sí, subir la lista")) modalImportar(c.id); };
   if ($("#ec-del")) $("#ec-del").onclick = async () => { if (!await confirmar(`¿Borrar ${c.nombre} y toda su lista? Los productos quedan, sin este costo.`)) return; await DB.del("proveedores", c.id); A.casa = null; cerrarModal(); await cargarTodo(); await recalcularPrecios(true); pintarPanel(); };
 }
 function vincularFila(lid) {
@@ -2504,7 +2531,7 @@ function modalImportar(cid, archivosIni) {
   if (archivosIni?.length) agregar(archivosIni);
   $("#im-ok").onclick = async () => {
     const pD = $("#im-p-d"), pI = $("#im-p-i"), pM = $("#im-p-m"); guardarEst(); const b = $("#im-ok"); b.disabled = true; b.textContent = "Importando…";
-    try { await cargarTodo(); } catch (e) {} /* por si un intento anterior quedó a medias */
+    try { const frescas = await DB.all("lista_precios", false, { proveedor_id: cid }); D.lista_precios = D.lista_precios.filter(l => l.proveedor_id !== cid).concat(frescas); } catch (e) {} /* por si un intento anterior quedó a medias */
     c.calcula = !copiar; if (pD) { c.descuento = P.d; c.suma_iva = P.i; c.margen = P.m; }
     const mias = D.lista_precios.filter(l => l.proveedor_id === cid); const ahora = new Date().toISOString(); const filasG = []; let nuevas = 0, camb = 0;
     const porCod = new Map(); mias.forEach(l => { if (!porCod.has(l.codigo_prov)) porCod.set(l.codigo_prov, []); porCod.get(l.codigo_prov).push(l); });
@@ -2512,13 +2539,13 @@ function modalImportar(cid, archivosIni) {
       for (const x of ps) { if (vistos.has(x.cod)) continue; vistos.add(x.cod);
         const cands = porCod.get(x.cod) || []; const l = cands.find(z => z.lista === lista) || cands.find(z => !z.lista);
         const guia = { costo_guia: x.costo_guia ?? null, precios: x.precios || null };
-        if (l) { if (!l.lista) l._toma = true; const cambioG = JSON.stringify(l.precios || null) !== JSON.stringify(guia.precios) || (l.costo_guia ?? null) !== guia.costo_guia;
+        if (l) { const cambioG = JSON.stringify(l.precios || null) !== JSON.stringify(guia.precios) || (l.costo_guia ?? null) !== guia.costo_guia;
           if (num(l.costo) !== x.costo) { camb++; filasG.push({ ...l, ...guia, lista, costo_anterior: l.costo, costo: x.costo, descripcion: x.desc || l.descripcion, actualizado: ahora }); }
           else if (cambioG || l.lista !== lista) filasG.push({ ...l, ...guia, lista, actualizado: ahora });
           l.lista = lista; }
         else { nuevas++; const nu = { id: uid(), proveedor_id: cid, codigo_prov: x.cod, descripcion: x.desc, costo: x.costo, costo_anterior: null, actualizado: ahora, producto_id: null, lista, ...guia }; filasG.push(nu); if (!porCod.has(x.cod)) porCod.set(x.cod, []); porCod.get(x.cod).push(nu); } } }
-    filasG.forEach(f => delete f._toma);
-    try { await DB.saveMany("lista_precios", filasG); await DB.save("proveedores", { ...c, actualizado: ahora }); await cargarTodo(); const n = await recalcularPrecios(true);
+    try { await DB.saveMany("lista_precios", filasG, (h, t) => { b.textContent = `Guardando ${Math.round(h / t * 100)}%…`; }); await DB.save("proveedores", { ...c, actualizado: ahora }); c.actualizado = ahora;
+      const idx = new Map(D.lista_precios.map((l, i) => [l.id, i])); filasG.forEach(f => idx.has(f.id) ? D.lista_precios[idx.get(f.id)] = { ...D.lista_precios[idx.get(f.id)], ...f } : D.lista_precios.push(f)); indexar(); const n = await recalcularPrecios(true);
       cerrarModal(); if (A.vista === "vender") { VD.casa = cid; VD.q = ""; guardarVD(); } else { A.vista = "casas"; A.casa = cid; A.casaBusq = ""; A.casaF = camb ? "cambio" : "todas"; A.casaDoc = null; } pintarPanel();
       abrirModal("Lista importada", `<div class="kpis"><div class="kpi"><span class="ceja">Nuevas</span><b>${nuevas.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Cambiaron de precio</span><b>${camb.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Precios de venta actualizados</span><b>${n}</b></div></div><p class="sub">Las filas nuevas quedan «sin vincular». Podés crear los productos de a uno, o buscar un grupo (por ejemplo «zincado 1/4») y crearlos todos juntos.</p>`, `<button class="b b-1" data-x="cerrar">Listo</button>`);
     } catch (e) { toast("Error: " + e.message); b.disabled = false; b.textContent = "Importar"; }
@@ -2755,6 +2782,12 @@ function teclaPanel(e) {
     if (pareceCodigoBarras(crudo)) { beep(false); e.target.value = ""; A.posQ = ""; asociarCodigo(limpiarCod(crudo), p => { tkAdd(p.id); setTimeout(() => $("#pos-q")?.focus(), 30); }); return; }
     const ex = D.productos.find(p => p.activo && norm(p.codigo) === q); const r = ex || (() => { const b = $("#pos-res [data-x='tk-add']"); return b ? prod(b.dataset.id) : null; })(); if (r) { tkAdd(r.id); e.target.select(); } }
 }
+/* Casas: borrar lista, cambiar nombre, listas sueltas */
+X["lista-suelta"] = async () => { try { const c = await casaSueltas(); pintarPanel(); modalImportar(c.id); } catch (e) { toast("No se pudo: " + e.message); } };
+X["renombrar-casa"] = async el => { const c = provDe(el.dataset.id); const n = await preguntar("Nuevo nombre de la casa", c.nombre); if (!n || !n.trim() || n.trim() === c.nombre) return; c.nombre = n.trim(); try { await DB.update("proveedores", { id: c.id, nombre: c.nombre }); pintarPanel(); toast("Nombre cambiado"); } catch (e) { toast("No se pudo: " + e.message); } };
+X["borrar-lista"] = async el => { const c = provDe(el.dataset.cid), l = el.dataset.l; const filas = D.lista_precios.filter(x => x.proveedor_id === c.id && (x.lista || "") === l);
+  if (!await confirmar(`¿Borrar la lista «${l || "cargadas antes"}» de ${c.nombre}? Son ${miles(filas.length)} artículos. Las otras listas de la casa no se tocan.`)) return;
+  try { toast("Borrando…"); await DB.delWhere("lista_precios", { proveedor_id: c.id, lista: l || null }); if (!l) await DB.delWhere("lista_precios", { proveedor_id: c.id, lista: "" }).catch(() => {}); const ids = new Set(filas.map(x => x.id)); D.lista_precios = D.lista_precios.filter(x => !ids.has(x.id)); indexar(); pintarPanel(); toast("Lista borrada"); recalcularPrecios(true).catch(() => {}); } catch (e) { toast("No se pudo borrar: " + e.message); } };
 
 /* =====================================================================
    5b) CÓDIGOS DE BARRAS · INVENTARIO · ETIQUETAS
@@ -3030,7 +3063,7 @@ function htmlResultados() {
   return `${ayuda}<div class="vd-lista">${vis.map(x => { const u = x.uni.base !== "u" ? `<em class="vd-uni">${x.uni.base === "caja" ? (x.uni.pack ? `pack x${x.uni.pack}` : "por caja") : "por " + ({ kg: "kilo", m: "metro", l: "litro", cien: "cien" }[x.uni.base])}</em>` : "";
     const ec = enCuenta(x.k);
     return `<div class="vd-fila vd-fila2 ${ec ? "en" : ""}" style="--cc:${x.casa ? colorCasa(x.casa) : "#A7ACB2"}">
-    <button class="vd-t" data-x="vd-mas1" data-k="${x.k}"><b>${esc(x.titulo)}</b><small>${VD.casa === "todas" || VD.casa === "prod" ? chipCasa(x.casa) : ""}${esc(x.codigo)}${x.lista ? `<span class="vd-doc" title="Lista de donde sale el precio"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg>${esc(x.lista)}</span>` : ""}${x.extra ? " · " + esc(x.extra) : ""}${x.stock != null ? ` · stock ${x.stock}` : ""}</small><em class="vd-ec" data-encuenta="${x.k}">${ec ? `${fmtCant(ec, "u")} en la cuenta` : ""}</em></button>
+    <button class="vd-t" data-x="vd-mas1" data-k="${x.k}"><b>${esc(x.titulo)}</b><small>${(VD.casa === "todas" || VD.casa === "prod") && x.casa?.nombre !== "Listas sueltas" ? chipCasa(x.casa) : ""}${esc(x.codigo)}${x.lista ? `<span class="vd-doc" title="Lista de donde sale el precio"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/></svg>${esc(x.lista)}</span>` : ""}${x.extra ? " · " + esc(x.extra) : ""}${x.stock != null ? ` · stock ${x.stock}` : ""}</small><em class="vd-ec" data-encuenta="${x.k}">${ec ? `${fmtCant(ec, "u")} en la cuenta` : ""}</em></button>
     <span class="vd-p">${x.precio == null ? `<small>sin precio</small>` : `${x.precio < 1000 && x.precio % 1 ? plata2(x.precio) : plata(x.precio)}${x.etq ? `<small class="vd-etq">${esc(x.etq)}</small>` : ""}${(x.alts || []).map((a, i) => `<button class="vd-alt" data-x="vd-alt" data-k="${x.k}" data-i="${i}">${esc(a.e || "otro precio")}: <b>${a.p < 1000 && a.p % 1 ? plata2(a.p) : plata(a.p)}</b> +</button>`).join("")}${u}${x.suelto != null ? `<small>suelto: ${plata2(x.suelto / x.uni.pack)} c/u</small>` : ""}${x.mayor != null && x.mayor < x.precio ? `<small>x${x.mayorCant}: ${plata(x.mayor)} c/u</small>` : ""}`}</span>
     <button class="vd-cantb" data-x="vd-elegir" data-cero="1" data-k="${x.k}" aria-label="Escribir la cantidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18.5h2M12 18.5h2M16 15v3.5"/></svg>Cantidad</button>
     <button class="vd-mas" data-x="vd-mas1" data-k="${x.k}" aria-label="Sumar uno">+</button></div>`; }).join("")}</div>
