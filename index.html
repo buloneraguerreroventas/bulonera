@@ -1401,6 +1401,12 @@ body{background-color:#F2EFE8;background-image:radial-gradient(1200px 520px at 1
 .cd-o{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:14px;margin:2px 0}.cd-o::before,.cd-o::after{content:"";flex:1;height:1px;background:var(--linea)}
 #aviso-listas{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;background:#163B2B;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #aviso-listas button{margin-left:8px;background:#fff;color:var(--verde);border-radius:8px;padding:3px 10px;font-weight:700}
+/* Buscando en una casa o lista: se nota a simple vista */
+.vd-filtro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 -6px;padding:10px 12px 16px 14px;border-radius:14px 14px 0 0;background:var(--hilo),linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.08)),var(--cc);color:#fff;font-size:15px;box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
+.vd-filtro b{font-size:19px;text-shadow:0 1px 0 rgba(0,0,0,.2)}.vd-filtro small{opacity:.85}
+.vd-filtro-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2)}
+.vd-filtro button{margin-left:auto;background:#fff;color:var(--tinta);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px}
+.vd-busca.vd-busca-filtro{border-color:var(--cc)!important;border-width:3px!important;background:color-mix(in srgb,var(--cc) 7%,#fff)!important;position:relative}
 
 </style>
 </head>
@@ -3150,7 +3156,8 @@ function pVender() {
     <div class="vd-elige">${bot("todas", "Buscar en todas las listas", "#1E4D38")}<button class="vd-otra ${VD.verCasas || VD.casa !== "todas" ? "abierta" : ""}" data-x="vd-vercasas">${vdLista() ? `En la lista <b>${esc(vdLista().lista)}</b>` : VD.casa !== "todas" && provDe(VD.casa) ? `En <b>${esc(provDe(VD.casa).nombre)}</b>` : VD.casa === "prod" ? "En <b>Del local</b>" : "Buscar en una casa"} <span aria-hidden="true">${VD.verCasas ? "▴" : "▾"}</span></button></div>
     ${VD.verCasas ? `<div class="vd-casas con-elegida">${D.proveedores.filter(c => c.nombre !== "Listas sueltas").map(c => bot(c.id, c.nombre, colorCasa(c))).join("")}${bot("prod", "Del local", "#5B6168")}</div>${(() => { const ls = {}; D.lista_precios.forEach(l => { if (l.lista) ls[l.proveedor_id + "|" + l.lista] = l; }); const ks = Object.keys(ls).sort((a, b) => a.split("|").slice(1).join("|").localeCompare(b.split("|").slice(1).join("|"))); return ks.length ? `<div class="vd-listas-t">O elegí una lista</div><div class="vd-listas">${ks.map(k => { const pid = k.split("|")[0], nom = k.split("|").slice(1).join("|"), c = provDe(pid); return `<button class="vd-lst" data-x="vd-casa" data-v="${esc("L:" + k)}" aria-pressed="${VD.casa === "L:" + k}" style="--cc:${c ? colorCasa(c) : "#5E6670"}">${esc(nom)}${c && c.nombre !== "Listas sueltas" ? `<small>${esc(c.nombre)}</small>` : ""}</button>`; }).join("")}</div>` : ""; })()}` : ""}
     ${htmlListaVieja()}
-    ${VD.casa ? `<div class="vd-busca" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(vdProvId()))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q"><button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda" ${VD.q ? "" : "hidden"}>BORRAR</button></div>
+    ${VD.casa && VD.casa !== "todas" ? (() => { const vl = vdLista(), c = provDe(vdProvId()), nom = vl ? vl.lista : VD.casa === "prod" ? "Del local" : c?.nombre || ""; const col = VD.casa === "prod" ? "#5B6168" : c ? colorCasa(c) : "#5E6670"; return `<div class="vd-filtro" style="--cc:${col}"><span class="vd-filtro-ic">${IC.lupa.replace('width="18" height="18"', 'width="20" height="20"')}</span><span>Buscando solo en ${vl ? "la lista" : ""}</span><b>${esc(nom)}</b>${vl && c && c.nombre !== "Listas sueltas" ? `<small>${esc(c.nombre)}</small>` : ""}<button data-x="vd-casa" data-v="todas">✕ Buscar en todas</button></div>`; })() : ""}
+    ${VD.casa ? `<div class="vd-busca ${VD.casa !== "todas" ? "vd-busca-filtro" : ""}" style="--cc:${VD.casa === "todas" || VD.casa === "prod" ? "var(--verde-2)" : colorCasa(provDe(vdProvId()))}">${IC.lupa.replace('width="18" height="18"', 'width="28" height="28"')}<input type="text" id="vd-q" placeholder="Escribí qué buscás y agregá detalles: medida, material, marca…" value="${esc(VD.q)}" autocomplete="off" data-c="vd-q"><button class="vd-borrar" data-x="vd-limpiar" aria-label="Borrar búsqueda" ${VD.q ? "" : "hidden"}>BORRAR</button></div>
     <div id="vd-res">${htmlResultados()}</div>` : `<div class="vd-elegi"><b>Elegí una casa para buscar</b><span>o «Buscar en todas» si no sabés de cuál es</span></div>`}
   </section>
   <section class="vd-der" id="vd-cuenta">${htmlCuenta()}</section></div>`;
@@ -4451,7 +4458,7 @@ const MATERIALES = /^(hierro|fe|acero|ac|inox|inoxidable|bronce|bce|brce|laton|c
 const TERMINACION = /^(negr[oa]s?|blanc[oa]s?|zincad[oa]s?|zinc|galvanizad[oa]s?|galv|pavonad[oa]s?|cromad[oa]s?|bicromatad[oa]s?|dorad[oa]s?|platead[oa]s?|roj[oa]s?|azul(es)?|verdes?|amarill[oa]s?|gris(es)?|natural(es)?|crudo|pintad[oa]s?|brillante|mate|amarillo)$/;
 const NO_GUIA = new Set(["con", "sin", "para", "por", "del", "las", "los", "una", "uno", "cien", "x100", "unidad", "unidades", "caja", "cajas", "pack", "ejemplo", "the", "c/u"]);
 const singular = w => w.length > 5 && w.endsWith("nes") ? w.slice(0, -2) : w.length > 4 && /[aeiou]s$/.test(w) ? w.slice(0, -1) : w;
-const primeraPalabra = r => singular((normB(r.titulo || "").match(/[a-zñ]{3,}/) || [""])[0]);
+const primeraPalabra = r => { if (r._pw != null) return r._pw; const ws = normB(r.titulo || "").match(/[a-zñ]{3,}/g) || []; const w = ws.find(x => !(typeof esRuido === "function" && esRuido(x, r._l))) || ""; try { r._pw = singular(w); } catch (e) { } return singular(w); };
 const valMedida = t => { const m = String(t).match(/^(\d+)(?:[.,](\d+))?(?:\/(\d+))?/); if (!m) return 1e9; return m[3] ? Number(m[1]) / Number(m[3]) : Number(m[1] + "." + (m[2] || 0)); };
 const lindo = w => w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1);
 /* Cuánto se vendió cada artículo (últimos 6 meses): para mostrar primero lo más usado */
@@ -4465,6 +4472,9 @@ function opcionesGuia() {
   /* 1 o 2 letras: las categorías que empiezan así */
   if (ws.length === 1 && ws[0].length <= 2 && /^[a-zñ]+$/.test(ws[0])) {
     const cnt = {}, uso = {}, U = usoK(); poolVender().forEach(r => { const p = primeraPalabra(r); if (p.startsWith(ws[0])) { cnt[p] = (cnt[p] || 0) + 1; uso[p] = (uso[p] || 0) + (U[r.k] || 0); } });
+    /* «torn», «tca», «abraz» van al botón de la palabra completa */
+    const ck = Object.keys(cnt).sort((a, b) => b.length - a.length);
+    Object.keys(cnt).filter(w => w.length <= 6).forEach(w => { const f = ck.filter(f => f !== w && cnt[f] && f.length > w.length && ((ABREV[f] || []).includes(w) || (f.startsWith(w) && (cnt[f] >= cnt[w] || w.length <= 3 || /[^aeios]$/.test(w))))).sort((a, b) => cnt[b] - cnt[a])[0]; if (f) { cnt[f] += cnt[w]; uso[f] = (uso[f] || 0) + (uso[w] || 0); delete cnt[w]; } });
     const lsts = {}; D.lista_precios.forEach(l => { if (l.lista && normB(l.lista).startsWith(ws[0])) lsts[l.proveedor_id + "|" + l.lista] = 1; });
     return { cats: Object.entries(cnt).map(([w, n]) => ({ w, n, u: uso[w] || 0 })).sort(ordenUso), listas: Object.keys(lsts).sort() };
   }
@@ -4477,12 +4487,18 @@ function opcionesGuia() {
   if (medEnQ) { const re0 = new RegExp(medEnQ.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "'?\\s*x\\s*(\\d+(?:[.,]\\d+)?(?:\\/\\d+)?)", "g"); const resL = larSel ? (() => { const q0 = VD.q; VD.q = ws.filter(w => !/\d/.test(w)).concat(medEnQ).join(" "); const r = resultadosVender(); VD.q = q0; return r; })() : res;
     resL.forEach(r => { let m; const ls = new Set(); re0.lastIndex = 0; while ((m = re0.exec(r.txt))) ls.add(m[1]); ls.forEach(l => { largos[l] = (largos[l] || 0) + 1; uM['L' + l] = (uM['L' + l] || 0) + (U[r.k] || 0); }); }); }
   res.forEach(r => { const t = r.txt, vistas = new Set();
-    (t.match(/[a-zñ][a-zñ.]{2,}/g) || []).forEach(w => { w = w.replace(/\.+$/, ""); if (w.length < 3 || NO_GUIA.has(w) || usadas.has(w) || [...usadas].some(u => w.startsWith(u) || u.startsWith(w))) return; if (!vistas.has(w)) { vistas.add(w); palabras[w] = (palabras[w] || 0) + 1; uP[w] = (uP[w] || 0) + (U[r.k] || 0); } });
+    (t.match(/[a-zñ]{3,}/g) || []).forEach(w => { if (w.length < 3 || NO_GUIA.has(w) || esRuido(w, r._l) || usadas.has(w) || [...usadas].some(u => w.startsWith(u) || u.startsWith(w))) return; if (!vistas.has(w)) { vistas.add(w); palabras[w] = (palabras[w] || 0) + 1; uP[w] = (uP[w] || 0) + (U[r.k] || 0); } });
   });
   /* «plana» y «planas» son el mismo botón (buscando la forma corta se encuentran las dos) */
   Object.keys(palabras).forEach(w => { const sg = w.endsWith("es") && palabras[w.slice(0, -2)] ? w.slice(0, -2) : w.endsWith("s") && palabras[w.slice(0, -1)] ? w.slice(0, -1) : null; if (sg) { palabras[sg] += palabras[w]; uP[sg] = (uP[sg] || 0) + (uP[w] || 0); delete palabras[w]; } });
+  /* abreviaturas al botón de la palabra completa (BCE → Bronce, ALUM → Aluminio, HEX → Hexagonal) */
+  const ks = Object.keys(palabras);
+  ks.forEach(w => { if (!palabras[w] || w.length > 5) return; const f = ks.filter(f => f !== w && palabras[f] && f.length > w.length && ((ABREV[f] || []).includes(w) || (w.length >= 3 && f.startsWith(w) && palabras[f] >= palabras[w]))).sort((a, b) => palabras[b] - palabras[a])[0]; if (f) { palabras[f] += palabras[w]; uP[f] = (uP[f] || 0) + (uP[w] || 0); delete palabras[w]; } });
+  /* negro / negra, blanco / blanca: un solo botón que busca las dos */
+  const LBL = {};
+  Object.keys(palabras).forEach(w => { if (!palabras[w] || !/[a-z]{3,}a$/.test(w)) return; const o = w.slice(0, -1) + "o"; if (!palabras[o] || !(/[ai]da$/.test(w) || TERMINACION.test(o) || /^(larg|cort|fin|grues|pesad|livian|redond|cuadrad|plan|chic)a$/.test(w))) return; const st = w.slice(0, -1); palabras[st] = palabras[w] + palabras[o]; uP[st] = (uP[w] || 0) + (uP[o] || 0); LBL[st] = o; delete palabras[w]; delete palabras[o]; });
   const n = res.length;
-  const tipos = Object.entries(palabras).filter(([w, c]) => c < n && c >= Math.min(2, n - 1)).map(([w, c]) => ({ w, n: c, u: uP[w] || 0 })).sort(ordenUso);
+  const tipos = Object.entries(palabras).filter(([w, c]) => c < n && c >= Math.min(2, n - 1)).map(([w, c]) => ({ w, n: c, u: uP[w] || 0, full: LBL[w] || w, lab: LBL[w] ? lindo(LBL[w]) + "/a" : null })).sort(ordenUso);
   const meds = Object.entries(medidas).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w, n: c, u: uM[w] || 0 }));
   const top = (arr) => { const t = arr.filter(x => x.u).sort((a, b) => b.u - a.u).slice(0, 4); t.forEach(x => x.top = true); return [...t, ...arr.filter(x => !x.top)]; };
   const lars = Object.entries(largos).sort((a, b) => valMedida(a[0]) - valMedida(b[0])).map(([w, c]) => ({ w: medEnQ + "x" + w, l: w, n: c, u: uM['L' + w] || 0 }));
@@ -4496,13 +4512,13 @@ function htmlGuia() {
   const migas = ws.length && !o.cats ? `<div class="gu-migas">${ws.map((w, i) => `<button class="gu-miga" data-x="gu-quitar" data-i="${i}" aria-label="Sacar ${esc(w)}">${esc(lindo(w))} <span aria-hidden="true">×</span></button>`).join("")}<button class="gu-limpiar" data-x="stk-x" data-xx="vd-limpiar-todo">Empezar la búsqueda de nuevo</button>${ocultar}</div>` : "";
   const TOPE = 12;
   const chips = (arr, tipo) => { const mas = VD.guiaMas === tipo, vis = mas ? arr : arr.slice(0, TOPE);
-    return vis.map(x => { const sel = (tipo === "med" && x.w === o.medEnQ) || (tipo === "lar" && x.l === o.larSel); return `<button class="gu-chip gu-${tipo}${sel ? " gu-sel" : ""}" data-x="gu-elegir" data-w="${esc(x.w)}" data-t="${tipo}" aria-pressed="${sel}">${x.u && !sel ? `<i class="gu-uso" title="Se vende seguido">★</i>` : ""}${sel ? "✓ " : ""}${esc(tipo === "lar" ? x.l : tipo === "med" ? x.w : lindo(x.w))}</button>`; }).join("") + (arr.length > TOPE ? `<button class="gu-mas" data-x="gu-mas" data-t="${tipo}">${mas ? "− ver menos" : "Ver más…"}</button>` : ""); };
+    return vis.map(x => { const sel = (tipo === "med" && x.w === o.medEnQ) || (tipo === "lar" && x.l === o.larSel); return `<button class="gu-chip gu-${tipo}${sel ? " gu-sel" : ""}" data-x="gu-elegir" data-w="${esc(x.w)}" data-t="${tipo}" aria-pressed="${sel}">${x.u && !sel ? `<i class="gu-uso" title="Se vende seguido">★</i>` : ""}${sel ? "✓ " : ""}${esc(tipo === "lar" ? x.l : tipo === "med" ? x.w : (x.lab || lindo(x.w)))}</button>`; }).join("") + (arr.length > TOPE ? `<button class="gu-mas" data-x="gu-mas" data-t="${tipo}">${mas ? "− ver menos" : "Ver más…"}</button>` : ""); };
   const filaListas = o.listas?.length ? `<div class="gu-t">Listas</div><div class="gu-fila">${o.listas.slice(0, 12).map(k => { const c = provDe(k.split("|")[0]); return `<button class="gu-chip gu-lst" data-x="vd-casa" data-v="${esc("L:" + k)}" style="--cc:${c ? colorCasa(c) : "#5E6670"}">${esc(k.split("|").slice(1).join("|"))}</button>`; }).join("")}</div>` : "";
   if (o.cats) return o.cats.length || filaListas ? `<div class="guia"><div class="gu-t gu-t-cab">¿Qué buscás?${ocultar}</div>${o.cats.length ? `<div class="gu-fila">${chips(o.cats, "cat")}</div>` : ""}${filaListas}</div>` : `<div class="guia"><div class="gu-t">No hay nada que empiece con «${esc(VD.q)}»</div></div>`;
   let h = "";
   const pocos = o.res && o.res.length <= 6;
-  if (!pocos && o.tipos?.length) { const grupo = w => MATERIALES.test(w) ? "mat" : TERMINACION.test(w) ? "ter" : "tipo";
-    const g = { tipo: [], mat: [], ter: [] }; o.tipos.forEach(x => g[grupo(x.w)].push(x));
+  if (!pocos && o.tipos?.length) { const grupo = x => MATERIALES.test(x.full || x.w) ? "mat" : TERMINACION.test(x.full || x.w) ? "ter" : "tipo";
+    const g = { tipo: [], mat: [], ter: [] }; o.tipos.forEach(x => g[grupo(x)].push(x));
     if (g.tipo.length > 1 && !o.medEnQ) h += `<div class="gu-t">Tipo</div><div class="gu-fila">${chips(g.tipo, "tipo")}</div>`;
     if (g.mat.length) h += `<div class="gu-t gu-t-mat">Material</div><div class="gu-fila">${chips(g.mat, "tipo").replace(/gu-tipo/g, "gu-tipo gu-mat")}</div>`;
     if (g.ter.length) h += `<div class="gu-t gu-t-ter">Color / terminación</div><div class="gu-fila">${chips(g.ter, "tipo").replace(/gu-tipo/g, "gu-tipo gu-ter")}</div>`; }
@@ -4924,6 +4940,61 @@ X["pv-editar"] = async el => { const l = D.lista_precios.find(x => x.id === el.d
 
 { let ref = null, len = -1, idx = new Map(); const fila = id => { if (ref !== D.lista_precios || len !== D.lista_precios.length) { ref = D.lista_precios; len = ref.length; idx = new Map(ref.map(l => [l.id, l])); } return idx.get(id); };
   const _rk = rDeK; rDeK = function (k) { if (!k || !k.startsWith("l:")) return _rk(k); const l = fila(k.slice(2)); if (!l) return null; const p = l.producto_id && prod(l.producto_id); return p ? { ...rDeProd(p), casa: provDe(l.proveedor_id) } : rDeFila(l); }; }
+
+/* =====================================================================
+   BÚSQUEDA RÁPIDA CON LISTAS ENORMES + LIMPIEZA DE PALABRAS QUE NO SIRVEN
+   ===================================================================== */
+/* Palabras que nunca son un botón (encabezados de las listas, no productos) */
+const RUIDO_FIJO = new Set("enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre porcentaje descuento descuentos precio precios lista listas iva flete fletes oferta ofertas pagina pag sujeta sujetos cambios cambio previo aviso www com industria argentina bonificacion bonificaciones gremio catalogo vigente vigencia consultar consulte stock pedidos pedido minimo mayorista mayoristas contado distribuidora distribuidor importador importadora web pedi pedir nuestros nuestra nuestro podes productos producto ver email mail whatsapp telefono tel cel fax nro codigo cod articulo articulos descripcion detalle unid und importe valor total subtotal neto final venta publico mas menos sin con desde hasta".split(" "));
+/* Palabras que se repiten en casi todos los renglones de una lista (ej.: «Iva y flete», «Lista sujeta a cambios»): son de la lista, no del producto */
+let _ruido = { ref: null, len: -1, m: new Map() };
+function ruidoDeListas() {
+  if (_ruido.ref === D.lista_precios && _ruido.len === D.lista_precios.length) return _ruido.m;
+  const cnt = new Map(), tot = new Map();
+  for (const l of D.lista_precios) { const k = l.proveedor_id + "|" + (l.lista || ""); tot.set(k, (tot.get(k) || 0) + 1); let c = cnt.get(k); if (!c) cnt.set(k, c = new Map());
+    for (const w of new Set(normB(l.descripcion || "").match(/[a-zñ]{3,}/g) || [])) c.set(w, (c.get(w) || 0) + 1); }
+  const m = new Map(); for (const [k, c] of cnt) { const n = tot.get(k); if (n < 25) continue; const s = new Set(); for (const [w, x] of c) if (x >= n * 0.55) s.add(w); if (s.size) m.set(k, s); }
+  _ruido = { ref: D.lista_precios, len: D.lista_precios.length, m }; return m;
+}
+const esRuido = (w, l) => RUIDO_FIJO.has(w) || (l && ruidoDeListas().get(l.proveedor_id + "|" + (l.lista || ""))?.has(w));
+/* Título limpio: saca los pedazos que son encabezado de la lista, mails, webs y teléfonos */
+function tituloLimpio(l) {
+  const t0 = limpiarTit((l.descripcion || l.codigo_prov || "").trim());
+  const rs = ruidoDeListas().get(l.proveedor_id + "|" + (l.lista || ""));
+  if (!t0.includes(" · ") && !/www\.|@/.test(t0)) return t0;
+  const ps = t0.split(" · ");
+  const util = ps.filter(p => { if (/www\.|@|https?:|whats ?app|tel[\.: ]\s*\d/i.test(p)) return false; const ws = normB(p).match(/[a-zñ]{3,}/g) || []; if (!ws.length) return true; return ws.filter(w => esRuido(w, l)).length / ws.length < 0.6; });
+  return (util.length ? util : ps).join(" · ");
+}
+
+/* Cada renglón de lista se arma una sola vez (texto para buscar, título) y el precio se calcula recién cuando se muestra */
+let VER_P = 1; const nuevaVersionPrecios = () => { VER_P++; };
+{ const _pp = pintarPanel; pintarPanel = function () { nuevaVersionPrecios(); return _pp.apply(this, arguments); }; }
+{ const _rp = recalcularPrecios; recalcularPrecios = async function () { nuevaVersionPrecios(); return _rp.apply(this, arguments); }; }
+const FILA_R = new WeakMap(), LAZY = ["precio", "mayor", "mayorCant", "suelto", "etq", "alts", "uni", "guia", "extra", "stock"];
+let completoFila = null;
+class FilaR {
+  constructor(l, tit) { this.k = "l:" + l.id; this.tipo = "l"; this.id = l.id; this.codigo = l.codigo_prov; this.titulo = tit; this.lista = l.lista || ""; this.txt = normH(l.codigo_prov + " " + tit); this.lst = l.lista ? normH(l.lista) : ""; this._l = l; this._d = l.descripcion; this._c = l.codigo_prov; this._v = 0; this._f = null; }
+  get casa() { return provDe(this._l.proveedor_id); }
+  _full() { if (this._v !== VER_P || !this._f) { this._f = completoFila(this._l); this._v = VER_P; } return this._f; }
+}
+LAZY.forEach(key => Object.defineProperty(FilaR.prototype, key, { get() { return this._full()[key]; }, set(v) { this._full()[key] = v; } }));
+{ const _rf = rDeFila;
+  completoFila = (l) => { const r = _rf(l); if (l.precio_manual != null && l.precio_manual !== "") { r.precio = num(l.precio_manual); r.alts = null; r.etq = ""; r.mayor = null; r.suelto = null; } return r; };
+  rDeFila = function (l) { let o = FILA_R.get(l); if (!o || o._d !== l.descripcion || o._c !== l.codigo_prov) { o = new FilaR(l, tituloLimpio(l)); FILA_R.set(l, o); } return o; };
+}
+/* Se arman de a poco apenas llegan las listas, así la primera búsqueda ya es rápida */
+function precalentarBusqueda() { const L = D.lista_precios; let i = 0; ruidoDeListas();
+  const paso = (dl) => { const fin = Math.min(L.length, i + 4000); for (; i < fin; i++) primeraPalabra(rDeFila(L[i])); if (i < L.length && L === D.lista_precios) setTimeout(paso, 15); };
+  setTimeout(paso, 200); }
+{ const _bl = bajarListas; bajarListas = async function () { await _bl(); precalentarBusqueda(); }; }
+/* El conjunto donde se busca se guarda mientras no cambien las listas, la casa elegida o los productos */
+{ let pc = { key: "", arr: [] }; const _pv = poolVender;
+  poolVender = function () { const key = [VD.casa, D.lista_precios.length, D.productos.length, VER_P].join("¦"); if (pc.key === key && pc.ref === D.lista_precios && pc.prods === D.productos) return pc.arr; const arr = _pv(); pc = { key, ref: D.lista_precios, prods: D.productos, arr }; return arr; };
+  let rc = new Map(); const _rv = resultadosVender;
+  resultadosVender = function () { const key = [VD.casa, normB(VD.q).trim(), D.lista_precios.length, D.productos.length, VER_P].join("¦"); if (rc.has(key)) return rc.get(key); const r = _rv(); if (rc.size > 30) rc = new Map(); rc.set(key, r); return r; }; }
+
+{ let oc = new Map(); const _og = opcionesGuia; opcionesGuia = function () { const key = [VD.casa, normB(VD.q).trim(), D.lista_precios.length, D.productos.length, VER_P].join("¦"); if (oc.has(key)) return oc.get(key); const r = _og(); if (oc.size > 30) oc = new Map(); oc.set(key, r); return r; }; }
 
 /* =====================================================================
    6) ARRANQUE
