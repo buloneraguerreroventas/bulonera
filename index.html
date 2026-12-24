@@ -1601,8 +1601,12 @@ const Remoto = {
   /* Si la base no tiene alguna columna (falta correr el SQL), se guarda igual sin esa columna */
   async conReintento(fn, rows) { let rs = rows; for (let k = 0; k < 8; k++) { const r = await fn(rs); const m = r.error && /could not find the '([^']+)' column|column "?([a-z_]+)"? of relation .* does not exist/i.exec(r.error.message || ""); if (!m) return this.ok(r); const col = m[1] || m[2]; console.warn("Falta la columna", col, "— correr supabase.sql"); rs = rs.map(x => { const { [col]: _, ...o } = x; return o; }); } },
   async save(t, row) { if (!row.id) row.id = uid(); const limpio = Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith("_"))); return this.conReintento(rs => this.sb.from(t).upsert(rs[0]).select().single(), [limpio]); },
-  async saveMany(t, rows, avance) { const L = rows.map(r => Object.fromEntries(Object.entries(r.id ? r : { ...r, id: uid() }).filter(([k]) => !k.startsWith("_")))); const ch = []; for (let i = 0; i < L.length; i += 500) ch.push(L.slice(i, i + 500)); let hecho = 0;
-    for (let k = 0; k < ch.length; k += 4) { await Promise.all(ch.slice(k, k + 4).map(async c => { await this.conReintento(rs => this.sb.from(t).upsert(rs), c); hecho += c.length; avance?.(hecho, L.length); })); } },
+  async saveMany(t, rows, avance) { const L = rows.map(r => Object.fromEntries(Object.entries(r.id ? r : { ...r, id: uid() }).filter(([k]) => !k.startsWith("_")))); const ch = []; for (let i = 0; i < L.length; i += 300) ch.push(L.slice(i, i + 300)); let hecho = 0;
+    /* Cada tanda tiene 45 segundos; si internet se traba, se corta y se vuelve a intentar (hasta 4 veces) */
+    const tanda = async c => { for (let i = 1; ; i++) { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 45000);
+        try { await this.conReintento(rs => this.sb.from(t).upsert(rs).abortSignal(ctl.signal), c); clearTimeout(tm); return; }
+        catch (e) { clearTimeout(tm); if (i >= 4 || !/abort|fetch|network|timeout|failed|502|503|504/i.test(e.message || "")) throw e; avance?.(hecho, L.length, `reintentando (${i})…`); await new Promise(r => setTimeout(r, 1500 * i)); } } };
+    for (let k = 0; k < ch.length; k += 3) { await Promise.all(ch.slice(k, k + 3).map(async c => { await tanda(c); hecho += c.length; avance?.(hecho, L.length); })); } },
   async delWhere(t, filtro) { let q = this.sb.from(t).delete(); Object.entries(filtro).forEach(([k, v]) => { q = v === null ? q.is(k, null) : q.eq(k, v); }); this.ok(await q); },
   async update(t, row) { const { id, ...rest } = row; return this.ok(await this.sb.from(t).update(rest).eq("id", id).select().single()); },
   async updateMany(t, rows) { for (let i = 0; i < rows.length; i += 25) await Promise.all(rows.slice(i, i + 25).map(r => this.update(t, r))); },
@@ -2581,7 +2585,7 @@ function modalImportar(cid, archivosIni) {
   };
   const render2 = () => { const i = F.findIndex(x => x.datos); if (i >= 0) { usarEst(i); render(); } };
   const agregar = async lista => { const nuevos = [...lista].filter(f => /\.(xlsx|xls|xlsb|xlsm|ods|csv|txt|pdf)$/i.test(f.name)); if (!nuevos.length) return toast("Esos archivos no son listas (Excel, CSV o PDF)");
-    guardarEst(); const ini = F.length; nuevos.forEach(f => F.push({ f, nombre: nombreDoc(f) }));
+    guardarEst(); const ini = F.length; nuevos.forEach(f => { let n = nombreDoc(f), k = 2; while (F.some(x => x.nombre === n)) n = `${nombreDoc(f)} (${k++})`; F.push({ f, nombre: n }); });
     if (!F.some(x => x.datos)) $("#im-cfg").innerHTML = `<div class="vacio">Leyendo ${nuevos.length > 1 ? nuevos.length + " listas" : esc(nuevos[0].name)}…</div>`;
     for (let i = ini; i < F.length; i++) { const x = F[i];
       try { x.datos = await leerArchivoLista(x.f); datos = x.datos; const us = hojasUsables(); hoja = us[0] || Object.keys(datos.hojas)[0]; adivinar(); x.hoja = hoja; x.cfg = cfg; cur = i; }
@@ -2607,7 +2611,7 @@ function modalImportar(cid, archivosIni) {
           else if (cambioG || l.lista !== lista) filasG.push({ ...l, ...guia, lista, actualizado: ahora });
           l.lista = lista; }
         else { nuevas++; const nu = { id: uid(), proveedor_id: cid, codigo_prov: x.cod, descripcion: x.desc, costo: x.costo, costo_anterior: null, actualizado: ahora, producto_id: null, lista, ...guia }; filasG.push(nu); if (!porCod.has(x.cod)) porCod.set(x.cod, []); porCod.get(x.cod).push(nu); } } }
-    try { await DB.saveMany("lista_precios", filasG, (h, t) => { b.textContent = `Guardando ${Math.round(h / t * 100)}%…`; }); await DB.save("proveedores", { ...c, actualizado: ahora }); c.actualizado = ahora;
+    try { await DB.saveMany("lista_precios", filasG, (h, t, extra) => { b.textContent = `Guardando ${Math.round(h / t * 100)}% · ${h.toLocaleString("es-AR")} de ${t.toLocaleString("es-AR")}${extra ? " · " + extra : ""}`; }); await DB.save("proveedores", { ...c, actualizado: ahora }); c.actualizado = ahora;
       const idx = new Map(D.lista_precios.map((l, i) => [l.id, i])); filasG.forEach(f => idx.has(f.id) ? D.lista_precios[idx.get(f.id)] = { ...D.lista_precios[idx.get(f.id)], ...f } : D.lista_precios.push(f)); indexar(); const n = await recalcularPrecios(true);
       cerrarModal(); if (A.vista === "vender") { VD.casa = cid; VD.q = ""; guardarVD(); } else { A.vista = "casas"; A.casa = null; A.casaBusq = ""; A.casaF = "todas"; A.casaDoc = null; } scrollTo(0, 0); pintarPanel();
       abrirModal("Lista importada", `<div class="kpis"><div class="kpi"><span class="ceja">Nuevas</span><b>${nuevas.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Cambiaron de precio</span><b>${camb.toLocaleString("es-AR")}</b></div><div class="kpi"><span class="ceja">Precios de venta actualizados</span><b>${n}</b></div></div><p class="sub">Las filas nuevas quedan «sin vincular». Podés crear los productos de a uno, o buscar un grupo (por ejemplo «zincado 1/4») y crearlos todos juntos.</p>`, `<button class="b b-1" data-x="cerrar">Listo</button>`);
